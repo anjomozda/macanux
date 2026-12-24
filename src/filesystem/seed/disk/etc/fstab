@@ -1,0 +1,5 @@
+# device      mount    type       options
+indexeddb     /        macanfs    rw,persist        0 1
+ram           /tmp     tmpfs      rw,forgetful      0 0
+registry      /bin     cmdfs      ro                0 0
+warm-surface  /root    catfs      rw,do-not-move    0 0

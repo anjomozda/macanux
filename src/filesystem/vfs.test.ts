@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { FsError } from './errors.ts';
-import { FileSystem, formatMode } from './vfs.ts';
+import { FileSystem, formatMode, ROOT_USER } from './vfs.ts';
 
 let fs: FileSystem;
 let clock: number;
@@ -115,6 +115,16 @@ describe('permissions', () => {
     expect(code(() => fs.chmod('/etc/hostname', 0o777))).toBe('EPERM');
     expect(formatMode('dir', 0o755)).toBe('drwxr-xr-x');
     expect(formatMode('file', 0o640)).toBe('-rw-r-----');
+  });
+
+  it('hands out the same disk to several users with different rights', () => {
+    const root = fs.as(ROOT_USER);
+    root.writeFile('/etc/shared', 'from the cat');
+    expect(fs.readText('/etc/shared')).toBe('from the cat');
+    expect(fs.stat('/etc/shared').owner).toBe(ROOT_USER);
+    expect(code(() => fs.writeFile('/etc/shared', 'mine now'))).toBe('EACCES');
+    fs.writeFile('/home/anjo/x', '12345');
+    expect(root.used).toBe(fs.used);
   });
 
   it('drops root rights even when the work fails', () => {

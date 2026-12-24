@@ -1,0 +1,7 @@
+NAME="Macanux"
+ID=macanux
+PRETTY_NAME="Macanux 0.1 (First Life)"
+VERSION_CODENAME=first-life
+HOME_URL="https://macanux.web.app"
+BUG_REPORT_URL="https://github.com/anjomozda/macanux/issues"
+LOGO=black-cat

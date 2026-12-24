@@ -87,6 +87,12 @@ export interface FileSystemOptions {
   capacity?: number;
 }
 
+/** What all users of one disk share. */
+interface Disk {
+  root: DirNode;
+  used: number;
+}
+
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
@@ -100,30 +106,41 @@ const byteLength = (data: FileData): number =>
  * writes in the background, so commands never wait for the browser's database.
  */
 export class FileSystem {
-  readonly events = new Emitter<FsEvents>();
+  readonly events: Emitter<FsEvents>;
   readonly capacity: number;
   readonly #now: () => number;
-  readonly #root: DirNode;
-  #actor = DEFAULT_USER;
-  #used = 0;
+  readonly #disk: Disk;
+  #actor: string;
 
-  constructor(options: FileSystemOptions = {}) {
+  constructor(options: FileSystemOptions = {}, view?: { of: FileSystem; user: string }) {
     this.#now = options.now ?? Date.now;
     this.capacity = options.capacity ?? 64 * 1024 * 1024;
-    this.#root = {
-      kind: 'dir',
-      children: new Map(),
-      ...this.#meta('', { mode: 0o755, owner: ROOT_USER }),
-    };
+    this.#actor = view?.user ?? DEFAULT_USER;
+    this.events = view?.of.events ?? new Emitter();
+    this.#disk = view
+      ? view.of.#disk
+      : {
+          used: 0,
+          root: {
+            kind: 'dir',
+            children: new Map(),
+            ...this.#meta('', { mode: 0o755, owner: ROOT_USER }),
+          },
+        };
   }
 
   /** Bytes stored in files. Devices weigh nothing. */
   get used(): number {
-    return this.#used;
+    return this.#disk.used;
   }
 
   get actor(): string {
     return this.#actor;
+  }
+
+  /** The same disk in the hands of another user. */
+  as(user: string): FileSystem {
+    return new FileSystem({ now: this.#now, capacity: this.capacity }, { of: this, user });
   }
 
   /** Runs `work` as the administrator. Used for system files, never for user input. */
@@ -282,13 +299,13 @@ export class FileSystem {
 
   remove(path: string, options: { recursive?: boolean } = {}): void {
     const node = this.#get(path);
-    if (node === this.#root) throw new FsError('EPERM', path);
+    if (node === this.#disk.root) throw new FsError('EPERM', path);
     const parent = this.#getParent(path);
     if (node.kind === 'dir') {
       if (node.children.size > 0 && !options.recursive) throw new FsError('ENOTEMPTY', path);
       this.#requireRemovable(node, path);
     }
-    this.#used -= weigh(node);
+    this.#disk.used -= weigh(node);
     parent.children.delete(node.name);
     this.#touchDir(parent, dirname(path));
     if (!node.volatile) this.events.emit('remove', { path });
@@ -298,7 +315,7 @@ export class FileSystem {
   move(from: string, to: string): void {
     if (from === to) return;
     const node = this.#get(from);
-    if (node === this.#root || (node.kind === 'dir' && isInside(from, to))) {
+    if (node === this.#disk.root || (node.kind === 'dir' && isInside(from, to))) {
       throw new FsError('EINVAL', to);
     }
     const source = this.#getParent(from);
@@ -321,8 +338,8 @@ export class FileSystem {
     const target = this.#getParent(to);
     const clone = this.#clone(node, basename(to), target.volatile, from);
     const weight = weigh(clone);
-    if (this.#used + weight > this.capacity) throw new FsError('ENOSPC', to);
-    this.#used += weight;
+    if (this.#disk.used + weight > this.capacity) throw new FsError('ENOSPC', to);
+    this.#disk.used += weight;
     target.children.set(clone.name, clone);
     this.#touchDir(target, dirname(to));
     this.#announceTree(to, clone);
@@ -369,9 +386,9 @@ export class FileSystem {
         const children = previous?.kind === 'dir' ? previous.children : new Map<string, FsNode>();
         parent.children.set(meta.name, { ...meta, kind: 'dir', children });
       } else {
-        if (previous) this.#used -= weigh(previous);
+        if (previous) this.#disk.used -= weigh(previous);
         const data = record.data ?? '';
-        this.#used += byteLength(data);
+        this.#disk.used += byteLength(data);
         parent.children.set(meta.name, { ...meta, kind: 'file', data });
       }
     }
@@ -416,7 +433,7 @@ export class FileSystem {
   }
 
   #get(path: string): FsNode {
-    let node: FsNode = this.#root;
+    let node: FsNode = this.#disk.root;
     for (const part of segments(path)) {
       if (node.kind !== 'dir') throw new FsError('ENOTDIR', path);
       this.#require(node, EXECUTE, path);
@@ -443,7 +460,7 @@ export class FileSystem {
   }
 
   #ensureParent(path: string): DirNode {
-    let node = this.#root;
+    let node = this.#disk.root;
     for (const part of segments(dirname(path))) {
       let next = node.children.get(part);
       if (next?.kind !== 'dir') {
@@ -469,8 +486,8 @@ export class FileSystem {
 
   #setData(node: FileNode, data: FileData, path: string): void {
     const growth = byteLength(data) - byteLength(node.data);
-    if (this.#used + growth > this.capacity) throw new FsError('ENOSPC', path);
-    this.#used += growth;
+    if (this.#disk.used + growth > this.capacity) throw new FsError('ENOSPC', path);
+    this.#disk.used += growth;
     node.data = data;
   }
 

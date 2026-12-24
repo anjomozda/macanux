@@ -1,0 +1,13 @@
+Welcome to Macanux.
+
+You are anjo. The cat is Macan. He was here first.
+
+  help            what you can do
+  man <command>   how to do it
+  ls -a           everything in a place, also what is hidden
+  neofetch        what you are running on
+  snake           for when you have work to do
+  settings        when the screen is too much, or not enough
+
+Tab finishes your words. The up arrow brings back your past.
+Nothing you write here leaves this browser.
