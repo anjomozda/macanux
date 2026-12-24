@@ -1,0 +1,118 @@
+[
+  {
+    "version": "0.1.0",
+    "name": "First Life",
+    "when": "December 2026",
+    "theme": "A machine that boots, a shell that works, a cat that watches.",
+    "goals": [
+      "Boot sequence, terminal with tabs, history, completion, pipes and redirection",
+      "A disk that remembers, with trash and backup",
+      "Macan: fourteen poses, moods, comments and the first hidden life",
+      "Snake, digital rain, achievements, settings and three themes",
+      "Works offline and on a phone"
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "name": "Second Life",
+    "when": "January 2027",
+    "theme": "Tools within reach.",
+    "goals": [
+      "Small utilities: calc, convert, uuid, dice, random, timestamp, base64, json and more",
+      "Text tools: cut, tr, nl, tac, rev, seq, tee, paste, fold",
+      "Disk tools: stat, file, du, df, diff",
+      "Macan reacts to more of what you do"
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "name": "Third Life",
+    "when": "February 2027",
+    "theme": "Things that remember.",
+    "goals": [
+      "timer, alarm, stopwatch, countdown and pomodoro that survive a reload",
+      "todo, notes and calendar, stored as ordinary files",
+      "Notifications inside the machine",
+      "A screensaver, and the first arcade games next to Snake"
+    ]
+  },
+  {
+    "version": "0.4.0",
+    "name": "Fourth Life",
+    "when": "March 2027",
+    "theme": "A shell you can program.",
+    "goals": [
+      "Scripts with if, for, while and functions",
+      "Developer tools: regex, color, markdown, qrcode, hash, http status codes",
+      "A real pager and a better editor with syntax colours",
+      "Job control: ps, kill, top and commands in the background"
+    ]
+  },
+  {
+    "version": "0.5.0",
+    "name": "Fifth Life",
+    "when": "April 2027",
+    "theme": "The cat gets a life of his own.",
+    "goals": [
+      "Personality, sleep schedule, inventory, experience and rare events",
+      "fish, adopt, gifts and a room that he furnishes",
+      "Fifty achievements, statistics and a profile",
+      "More animations, and a voice made of small beeps"
+    ]
+  },
+  {
+    "version": "0.6.0",
+    "name": "Sixth Life",
+    "when": "May 2027",
+    "theme": "The arcade opens.",
+    "goals": [
+      "Pong, Minesweeper, Sudoku, Memory, Hangman, Blackjack, Maze, 2048 and a space game",
+      "Difficulty levels, statistics and daily challenges",
+      "Replays of your best runs"
+    ]
+  },
+  {
+    "version": "0.7.0",
+    "name": "Seventh Life",
+    "when": "June and July 2027",
+    "theme": "startx.",
+    "goals": [
+      "A desktop with windows, snapping, workspaces and a task bar",
+      "Files, Terminal, Editor, Calculator, Calendar, Notes and Settings as apps",
+      "Tiling mode for people who do not like the mouse"
+    ]
+  },
+  {
+    "version": "0.8.0",
+    "name": "Eighth Life",
+    "when": "August 2027",
+    "theme": "Make it yours.",
+    "goals": [
+      "A theme editor, custom prompts, sounds and boot screens",
+      "Hidden boot modes",
+      "Import and export of everything you changed"
+    ]
+  },
+  {
+    "version": "0.9.0",
+    "name": "Ninth Life",
+    "when": "September and October 2027",
+    "theme": "The whole story.",
+    "goals": [
+      "All nine lives can be found, and there is more than one ending",
+      "Chess, a small role-playing game and a music player",
+      "Productivity apps that talk to each other"
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "name": "What Comes After",
+    "when": "November and December 2027",
+    "theme": "Polish, until it purrs.",
+    "goals": [
+      "Performance, accessibility and offline behaviour reviewed from top to bottom",
+      "A hundred achievements",
+      "Complete documentation"
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to Macanux are written down here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [0.1.0] First Life
+
+### Added
+
+- A boot sequence with a full, a fast and a silent version, plus shutdown, reboot and sleep.
+- A terminal with tabs, history, history search, completion, suggestions, aliases, variables,
+  quotes, globs, braces, pipes, redirection, command substitution and simple scripts.
+- A Unix-like disk that is saved in the browser, with permissions, a trash, backup and restore.
+- Commands for the system, for files, for text and for the cat, each with a manual page.
+- An editor, a pager and a settings screen.
+- Macan, a black cat with fourteen poses, moods, needs, a memory and opinions.
+- Snake, digital rain, twelve achievements and three themes.
+- The first of nine hidden lives.
+- A layout for phones with a row of terminal keys, and offline use as an installable app.
+
+[0.1.0]: https://github.com/anjomozda/macanux/releases/tag/v0.1.0
