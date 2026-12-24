@@ -45,7 +45,7 @@
   background: repeating-linear-gradient(
     to bottom,
     transparent 0 1px,
-    rgb(0 0 0 / calc(var(--scan) * 30%)) 2px 3px
+    rgb(0 0 0 / calc(var(--scan) * 22%)) 2px 3px
   );
 }
 
