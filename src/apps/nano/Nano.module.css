@@ -1,0 +1,48 @@
+.text {
+  min-height: 0;
+  flex: 1;
+  outline: none;
+  overscroll-behavior: contain;
+  padding: var(--edge-y) var(--edge-x);
+  resize: none;
+  tab-size: 2;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  gap: 2ch;
+  padding: 2px var(--edge-x);
+}
+
+.status span:first-child {
+  color: var(--green);
+}
+
+.question {
+  color: var(--warning);
+  padding: 2px var(--edge-x);
+}
+
+.find {
+  display: flex;
+  color: var(--green);
+  gap: 1ch;
+  padding: 2px var(--edge-x);
+}
+
+.find input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  color: var(--text);
+}
+
+/* Below 16px, iOS zooms into the page as soon as somebody wants to type. */
+@media (pointer: coarse) {
+  .text,
+  .find input {
+    font-size: max(16px, 1em);
+  }
+}
