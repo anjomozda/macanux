@@ -28,7 +28,7 @@ export default defineCommand({
   ],
   macan: 'I have checked it. There was a perfectly good box in there.',
   seeAlso: ['rm'],
-  run({ args, fs, print, complain, style, shell }) {
+  run({ args, fs, print, complain, style, shell, system }) {
     const [action = 'list', ...names] = args;
     const entries = listTrash(fs);
     switch (action) {
@@ -55,6 +55,7 @@ export default defineCommand({
         }
         return;
       case 'empty':
+        if (entries.length > 0) system.stats.bump('trash.emptied');
         print(`${plural(emptyTrash(fs), 'thing')} gone for good.`);
         return;
       default:
