@@ -1,0 +1,74 @@
+{
+  "name": "macanux",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A retro-futuristic, Linux-inspired browser operating system featuring an interactive terminal, virtual filesystem, developer tools, games and a mysterious black cat.",
+  "keywords": [
+    "linux",
+    "terminal",
+    "typescript",
+    "react",
+    "web-os",
+    "retro",
+    "pixel-art",
+    "virtual-filesystem",
+    "cat"
+  ],
+  "homepage": "https://macanux.web.app",
+  "bugs": "https://github.com/anjomozda/macanux/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anjomozda/macanux.git"
+  },
+  "license": "MIT",
+  "author": "Anjo (https://github.com/anjomozda)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "e2e": "playwright test",
+    "check": "node scripts/check.ts",
+    "prepare": "node scripts/setup-hooks.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fake-indexeddb": "^6.2.9",
+    "globals": "^17.15.1",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

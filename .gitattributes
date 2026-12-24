@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.webp binary
+*.woff2 binary
+*.ico binary
+docs/commands.md linguist-generated=true
+package-lock.json linguist-generated=true
