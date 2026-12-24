@@ -205,13 +205,6 @@ export class FileSystem {
     for (const child of children) yield* this.walk(child.path);
   }
 
-  /** Total bytes below a path. */
-  sizeOf(path: string): number {
-    let total = 0;
-    for (const stat of this.walk(path)) if (!stat.device) total += stat.size;
-    return total;
-  }
-
   // --- writing ---------------------------------------------------------------------------
 
   writeFile(
