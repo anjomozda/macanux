@@ -1,4 +1,3 @@
-import { byPriority } from './tasks.ts';
 import type { Train, Wagon } from './types.ts';
 
 export interface Choice {
@@ -31,7 +30,7 @@ export function pick(
     } else candidates.push(wagon);
   }
   // The sort is stable, so equal priorities keep the order of the branch.
-  candidates.sort((a, b) => byPriority(byId.get(a.task)!, byId.get(b.task)!));
+  candidates.sort((a, b) => byId.get(a.task)!.priority - byId.get(b.task)!.priority);
 
   const missing = ({ task }: Wagon) => byId.get(task)!.dependencies.filter((id) => !done.has(id));
   while (picked.length < count) {
