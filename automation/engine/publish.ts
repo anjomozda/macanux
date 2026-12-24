@@ -1,5 +1,5 @@
 import { commits, dayOf, landedOn, wagons } from './branch.ts';
-import { Git } from './git.ts';
+import { Git, GitError } from './git.ts';
 import { violations } from './guard.ts';
 import { REFS, type Report } from './land.ts';
 import { loadTrain } from './tasks.ts';
@@ -74,8 +74,13 @@ export function inspect(root: string, report: Report): string[] {
   return problems;
 }
 
-/** Pushes the result. Either everything arrives, or nothing does. */
-export function publish(root: string, report: Report, remote = 'origin'): 'nothing' | 'published' {
+export type Published = 'nothing' | 'published' | 'main only';
+
+/**
+ * Pushes the result, everything at once. When only the other branches are refused, `main` goes
+ * alone: the next train skips what has landed, and puts `next` in order.
+ */
+export function publish(root: string, report: Report, remote = 'origin'): Published {
   const git = new Git(root);
   const { branches } = loadTrain(root).config;
   const head = git.resolve(REFS.main);
@@ -86,16 +91,21 @@ export function publish(root: string, report: Report, remote = 'origin'): 'nothi
   const problems = inspect(root, report);
   if (problems.length > 0) throw new Error(`Nothing was published:\n${problems.join('\n')}`);
 
+  const main = `${REFS.main}:refs/heads/${branches.main}`;
+  const mainLease = `--force-with-lease=refs/heads/${branches.main}:${report.base}`;
   const specs = [
-    ...(head ? [`${REFS.main}:refs/heads/${branches.main}`] : []),
+    ...(head ? [main] : []),
     ...(next ? [`${REFS.next}:refs/heads/${branches.next}`] : []),
     ...parked.map((ref) => `${ref}:refs/heads/${branches.parked}${ref.slice(REFS.parked.length)}`),
   ];
   // Somebody may have pushed in the meantime. Their work is never overwritten.
   const leases = [
-    ...(head ? [`--force-with-lease=refs/heads/${branches.main}:${report.base}`] : []),
+    ...(head ? [mainLease] : []),
     ...(next ? [`--force-with-lease=refs/heads/${branches.next}:${report.next ?? ''}`] : []),
   ];
-  git.run(['push', '--atomic', ...leases, remote, ...specs]);
-  return 'published';
+  const all = git.try(['push', '--atomic', ...leases, remote, ...specs]);
+  if (all.ok) return 'published';
+  // Somebody has pushed to `next` in the meantime, or GitHub protects something on it.
+  if (head && git.try(['push', mainLease, remote, main]).ok) return 'main only';
+  throw new GitError(all.err);
 }

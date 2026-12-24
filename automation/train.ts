@@ -308,7 +308,12 @@ function publishCommand(args: string[]): void {
   }
   const result = publish(root, report);
   const { config } = loadTrain(root);
-  print(result === 'published' ? `Published ${report.landed.length} tasks` : 'Nothing to publish');
+  print(result === 'nothing' ? 'Nothing to publish' : `Published ${report.landed.length} tasks`);
+  if (result === 'main only') {
+    print(
+      `::warning::The branch ${config.branches.next} could not be updated. The next run tries again.`,
+    );
+  }
   output('landed', git.resolve(REFS.main) ? report.landed.length : 0);
   output('attention', needsAttention(report, config));
 }

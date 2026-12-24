@@ -39,6 +39,26 @@ describe('publish', () => {
     expect(server('next')).toBe(next);
   });
 
+  it('lets main go alone when next cannot move, and does not land anything twice', async () => {
+    yard = new Yard([task(1), task(2)]);
+    yard.finish('MX-0001', { 'src/one.txt': '1\n' });
+    yard.push('main', 'next');
+    const report = await yard.land();
+    // Somebody finishes another task while the train is on its way.
+    const theirs = yard.finish('MX-0002', { 'src/two.txt': '2\n' });
+    yard.push('next');
+
+    expect(publish(yard.root, report)).toBe('main only');
+    expect(server('main')).toBe(yard.git.resolve(REFS.main));
+    expect(server('next')).toBe(theirs);
+
+    yard.git.run(['reset', '--quiet', '--hard', 'origin/main']);
+    const later = await yard.land();
+    expect(later.landed.map((wagon) => wagon.task)).toEqual(['MX-0002']);
+    expect(publish(yard.root, later)).toBe('published');
+    expect(yard.subjects('origin/main..origin/next')).toEqual([]);
+  });
+
   it('has nothing to do after a quiet run', async () => {
     yard = new Yard([task(1)]);
     yard.finish('MX-0001', { 'src/one.txt': '1\n' }, 'feat(utilities): add one');

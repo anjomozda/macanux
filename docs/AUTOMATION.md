@@ -42,7 +42,8 @@ For every task, most important first and never before the tasks it depends on:
 5. All of it becomes one commit.
 
 At the end the browser tests run for all of them together. When they fail, the train takes off one
-task after another until they pass. Then everything is pushed at once, or not at all, and published.
+task after another until they pass. Then everything is pushed at once, and published. When
+`next` has changed in the meantime, only `main` moves, and the next run puts `next` in order.
 
 When nothing is ready, nothing is committed. The summary of the run says why.
 
