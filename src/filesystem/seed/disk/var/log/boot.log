@@ -1,0 +1,8 @@
+[    0.000000] Macanux: command line: lives=9 quiet=no
+[    0.000009] BIOS says hello. BIOS is lonely
+[    0.041000] CPU: detected. Slightly warm. Suitable for sleeping
+[    0.090000] Memory: some
+[    0.131000] macanfs: mounted /. Nothing was lost this time
+[    0.190000] cat0: device found under a blanket
+[    0.199000] cat0: refuses to be initialized before breakfast
+[    0.420000] init: pid 1 is macan. He was here before us
