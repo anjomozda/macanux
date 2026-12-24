@@ -1,9 +1,9 @@
 import type { Style } from '../../terminal/ansi.ts';
 
-/** ███████░░░ */
+/** ▄▄▄▄▄▄▄▄▄▄, with the full part brighter. Half blocks leave a gap between two bars. */
 export function bar(value: number, style: Style, width = 10): string {
   const full = Math.round((Math.min(100, Math.max(0, value)) / 100) * width);
-  return style.green('█'.repeat(full)) + style.dark('░'.repeat(width - full));
+  return style.green('▄'.repeat(full)) + style.dark('▄'.repeat(width - full));
 }
 
 /** Puts a picture next to some lines, or above them when there is no room. */

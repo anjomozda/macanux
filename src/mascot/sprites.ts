@@ -182,16 +182,18 @@ G
 `);
 
 const Z = part(`
+nnnnn
+...n.
+..n..
+.n...
+nnnnn
+`);
+
+const Z_SMALL = part(`
 nnnn
 ..n.
 .n..
 nnnn
-`);
-
-const Z_SMALL = part(`
-nnn
-.n.
-nnn
 `);
 
 const SPINNER: readonly Pixels[] = [
@@ -292,12 +294,12 @@ export const ANIMATIONS = {
   sleeping: animation(
     [900, 900, 900, 900],
     sleeping(0),
-    sleeping(1, [[Z_SMALL, 20, GROUND - 15]]),
+    sleeping(1, [[Z_SMALL, 20, GROUND - 16]]),
     sleeping(0, [
-      [Z_SMALL, 20, GROUND - 15],
-      [Z, 25, GROUND - 20],
+      [Z_SMALL, 20, GROUND - 16],
+      [Z, 26, GROUND - 22],
     ]),
-    sleeping(1, [[Z, 25, GROUND - 20]]),
+    sleeping(1, [[Z, 26, GROUND - 22]]),
   ),
   happy: animation([320, 320], sitting('happy', { tail: 0 }), sitting('happy', { tail: 1, dy: 1 })),
   angry: animation(
@@ -348,6 +350,12 @@ export const ANIMATIONS = {
     ),
   ),
 } as const satisfies Record<string, Animation>;
+
+/** He follows the pointer with his eyes. */
+export const GAZE = { left: sitting('left'), right: sitting('right') } as const;
+
+/** Leaves only what glows in the dark. */
+export const eyesOnly = (pixels: Pixels): Pixels => pixels.map((row) => row.replace(/[^GP]/g, '.'));
 
 /** The frame used wherever a picture of him has to stand still. */
 export const PORTRAIT: Pixels = sitting('open');
