@@ -1,0 +1,50 @@
+.off,
+.asleep {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  gap: 1.2rem;
+  inset: 0;
+  padding: 1rem;
+  text-align: center;
+}
+
+.asleep {
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+}
+
+:root[data-motion='full'] .asleep {
+  animation: dim 700ms ease-out;
+}
+
+.clock {
+  color: var(--green);
+  font-family: var(--bios);
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+/* His last words can still be read before the picture collapses. */
+.off > * {
+  animation: appear 900ms ease-in 2.1s both;
+}
+
+.off .eyes {
+  animation-delay: 3.4s;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}

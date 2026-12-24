@@ -1,0 +1,151 @@
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--green);
+  /* The terminal has the same padding, so the width measured here is right for it too. */
+  padding: var(--edge-y) var(--edge-x);
+}
+
+.tube {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 1.4rem;
+  font-family: var(--bios);
+  font-size: clamp(17px, 1.15rem + 0.35vw, 24px);
+  line-height: 1.25;
+}
+
+/* A cold tube starts as a line of light. */
+:root[data-motion='full'] .tube[data-lit='true'] {
+  animation: warm-up 420ms var(--ease);
+}
+
+@keyframes warm-up {
+  0% {
+    background: var(--text);
+    filter: brightness(3);
+    transform: scale(0.2, 0.003);
+  }
+
+  45% {
+    background: var(--text);
+    filter: brightness(2);
+    transform: scale(1, 0.004);
+  }
+
+  60% {
+    background: transparent;
+    filter: brightness(2.4);
+  }
+
+  100% {
+    filter: none;
+    transform: none;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.faint {
+  color: var(--muted);
+}
+
+.unlit {
+  color: var(--dark);
+}
+
+.steps {
+  margin-top: 0.6rem;
+}
+
+.step {
+  display: grid;
+  gap: 0 1ch;
+  grid-template-columns: max-content minmax(0, 30ch) minmax(0, 1fr);
+}
+
+.state {
+  color: var(--muted);
+  white-space: pre;
+}
+
+.state[data-state='ok'] {
+  color: var(--bright);
+}
+
+.state[data-state='warning'] {
+  color: var(--warning);
+}
+
+.detail {
+  color: var(--muted);
+}
+
+.footer {
+  margin-top: auto;
+}
+
+.slogan {
+  color: var(--bright);
+  opacity: 0;
+}
+
+.slogan[data-shown='true'] {
+  opacity: 1;
+}
+
+.cat {
+  position: absolute;
+  right: calc(var(--edge-x) + 2vw);
+  bottom: 0;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(
+    0 0 calc(var(--glow) * 10px) color-mix(in srgb, var(--green) 55%, transparent)
+  );
+}
+
+.body {
+  opacity: 0;
+  transition: opacity 620ms ease-in;
+}
+
+.visible {
+  opacity: 1;
+}
+
+@media (width < 700px) {
+  .step {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .detail {
+    grid-column: 2;
+  }
+
+  .detail:empty {
+    display: none;
+  }
+
+  .cat {
+    right: 50%;
+    bottom: 5.6rem;
+    transform: translateX(50%);
+  }
+}
+
+@media (height < 620px) and (width < 700px) {
+  .cat {
+    display: none;
+  }
+}

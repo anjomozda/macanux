@@ -1,0 +1,19 @@
+.panic {
+  display: grid;
+  max-width: 80ch;
+  color: #b6ffbf;
+  font: 400 16px / 1.5 var(--mono);
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.message {
+  color: #ff4545;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  color: #39ff14;
+  gap: 2ch;
+}

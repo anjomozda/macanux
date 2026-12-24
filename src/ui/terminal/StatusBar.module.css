@@ -1,0 +1,108 @@
+.bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  height: calc(var(--row) + 10px);
+  flex: none;
+  align-items: stretch;
+  border-top: 1px solid var(--dark);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 0 clamp(6px, 1.6vw, 22px);
+  white-space: nowrap;
+}
+
+.bar button {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .bar button:hover {
+    color: var(--bright);
+  }
+}
+
+.tabs {
+  display: flex;
+  min-width: 0;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: flex;
+  align-items: stretch;
+}
+
+.tab [role='tab'] {
+  padding: 0 1ch;
+}
+
+.tab [role='tab'] span {
+  display: inline-block;
+  max-width: 18ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+
+.tab[data-selected='true'] {
+  background: var(--dark);
+  color: var(--text);
+}
+
+.close {
+  padding: 0 1ch 0 0;
+}
+
+.add {
+  padding: 0 1.2ch;
+}
+
+.space {
+  flex: 1;
+}
+
+.mood,
+.clock {
+  display: flex;
+  align-items: center;
+  padding: 0 1ch;
+  white-space: pre;
+}
+
+.clock {
+  color: var(--green);
+}
+
+@media (width < 520px) {
+  .label {
+    display: none;
+  }
+
+  .tab:not([data-selected='true']) [role='tab'] span {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .bar {
+    height: 40px;
+  }
+
+  .add {
+    min-width: 40px;
+  }
+
+  .tab [role='tab'] {
+    min-width: 40px;
+  }
+
+  .close {
+    min-width: 32px;
+  }
+}

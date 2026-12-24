@@ -1,0 +1,59 @@
+.terminal {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.stage {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+}
+
+.scroller {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: var(--edge-y) var(--edge-x) 0;
+  scrollbar-gutter: stable;
+}
+
+.session {
+  position: absolute;
+  inset: 0;
+}
+
+/* Hidden, but still laid out: tabs keep their size and the place they were scrolled to. */
+.session[data-session='waiting'],
+.scroller[data-covered='true'] {
+  visibility: hidden;
+}
+
+/* The floor. Macan needs it, and the last line never touches the edge of the screen. */
+.content {
+  padding-bottom: var(--floor);
+}
+
+.ghost {
+  overflow: hidden;
+  animation: afterimage 480ms ease-out forwards;
+  color: var(--green);
+  pointer-events: none;
+}
+
+:root[data-motion='reduced'] .ghost {
+  display: none;
+}
+
+@keyframes afterimage {
+  from {
+    filter: blur(0.4px) brightness(0.8);
+    opacity: 0.45;
+  }
+
+  to {
+    filter: blur(2px) brightness(0.4);
+    opacity: 0;
+  }
+}

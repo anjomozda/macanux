@@ -1,0 +1,149 @@
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jetbrains-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jetbrains-mono-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'VT323';
+  src: url('../assets/fonts/vt323-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
+/* Colours, --fs and --row are set by App.tsx from the settings. */
+:root {
+  color-scheme: dark;
+  --mono:
+    'JetBrains Mono', 'IBM Plex Mono', 'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+  --bios: 'VT323', var(--mono);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --edge-x: clamp(10px, 2.4vw, 34px);
+  --edge-y: clamp(10px, 2.2vh, 26px);
+  /* Room for Macan below the last line. */
+  --floor: 78px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--background, #000);
+}
+
+body {
+  color: var(--text);
+  /* The row is a whole number of pixels, so that box drawing characters touch each other. */
+  font: 400 calc(var(--row) / 1.32) / var(--row) var(--mono);
+  font-variant-ligatures: none;
+  font-synthesis: none;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  height: 100%;
+}
+
+:root[data-macan='off'] {
+  --floor: var(--row);
+}
+
+button,
+input,
+textarea,
+select {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd,
+pre {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--green) 38%, transparent);
+  color: var(--text);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dark) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  background: var(--dark) content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+
+canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+:root[data-glow='on'] body {
+  text-shadow: 0 0 calc(var(--glow) * 7px) color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

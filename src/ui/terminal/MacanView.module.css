@@ -1,0 +1,28 @@
+.floor {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  height: 0;
+  inset-inline: clamp(6px, 1.4vw, 22px);
+}
+
+.cat {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  filter: drop-shadow(
+    0 0 calc(var(--glow) * 5px) color-mix(in srgb, var(--green) 45%, transparent)
+  );
+  pointer-events: none;
+  transition: transform linear;
+}
+
+/* Only the cat himself can be poked, not the air around him. */
+.cat canvas {
+  clip-path: inset(12% 20% 0 12%);
+  pointer-events: auto;
+}
+
+.mirrored {
+  transform: scaleX(-1);
+}
