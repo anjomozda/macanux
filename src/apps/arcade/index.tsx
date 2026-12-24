@@ -172,71 +172,73 @@ function Cabinet({
           score {score} best {Math.max(best, score)}
         </span>
       </div>
-      <div ref={stage} className={css.stage}>
-        <canvas
-          ref={canvas}
-          className={css.screen}
-          width={game?.width ?? 1}
-          height={game?.height ?? 1}
-          style={{ width: (game?.width ?? 1) * scale, height: (game?.height ?? 1) * scale }}
-          role="img"
-          aria-label={`${definition.title}, score ${score}`}
-        />
-        {phase !== 'playing' && (
-          <div className={css.panel}>
-            {phase === 'paused' && <p className={css.big}>Paused</p>}
-            {phase === 'over' && (
-              <div role="status">
-                <p className={css.big}>{record ? 'New record' : 'Game over'}</p>
-                <p>
-                  {score} {score === 1 ? 'point' : 'points'}
-                </p>
-              </div>
-            )}
-            {phase === 'ready' && (
-              <>
-                <p className={css.big}>{definition.title}</p>
-                <p>{definition.rules}</p>
-                {!touch && (
-                  <dl className={css.controls}>
-                    {definition.controls.map(([keys, action]) => (
-                      <div key={keys}>
-                        <dt>{keys}</dt>
-                        <dd>{action}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-              </>
-            )}
-            {phase !== 'paused' && definition.levels.length > 1 && (
-              <div className={css.levels} role="radiogroup" aria-label="Level">
-                {definition.levels.map((name, index) => (
-                  <button
-                    key={name}
-                    type="button"
-                    role="radio"
-                    aria-checked={index === level}
-                    onClick={() => setLevel(index)}
-                  >
-                    {name}
-                  </button>
-                ))}
-              </div>
-            )}
-            <button
-              type="button"
-              className={css.start}
-              disabled={!game}
-              onClick={() => (phase === 'paused' ? setPhase('playing') : play())}
-            >
-              {phase === 'paused' ? 'Go on' : phase === 'over' ? 'Again' : 'Play'}
-              {!touch && <span> [enter]</span>}
-            </button>
-          </div>
-        )}
+      <div className={css.table}>
+        <div ref={stage} className={css.stage}>
+          <canvas
+            ref={canvas}
+            className={css.screen}
+            width={game?.width ?? 1}
+            height={game?.height ?? 1}
+            style={{ width: (game?.width ?? 1) * scale, height: (game?.height ?? 1) * scale }}
+            role="img"
+            aria-label={`${definition.title}, score ${score}`}
+          />
+          {phase !== 'playing' && (
+            <div className={css.panel}>
+              {phase === 'paused' && <p className={css.big}>Paused</p>}
+              {phase === 'over' && (
+                <div role="status">
+                  <p className={css.big}>{record ? 'New record' : 'Game over'}</p>
+                  <p>
+                    {score} {score === 1 ? 'point' : 'points'}
+                  </p>
+                </div>
+              )}
+              {phase === 'ready' && (
+                <>
+                  <p className={css.big}>{definition.title}</p>
+                  <p>{definition.rules}</p>
+                  {!touch && (
+                    <dl className={css.controls}>
+                      {definition.controls.map(([keys, action]) => (
+                        <div key={keys}>
+                          <dt>{keys}</dt>
+                          <dd>{action}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                </>
+              )}
+              {phase !== 'paused' && definition.levels.length > 1 && (
+                <div className={css.levels} role="radiogroup" aria-label="Level">
+                  {definition.levels.map((name, index) => (
+                    <button
+                      key={name}
+                      type="button"
+                      role="radio"
+                      aria-checked={index === level}
+                      onClick={() => setLevel(index)}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <button
+                type="button"
+                className={css.start}
+                disabled={!game}
+                onClick={() => (phase === 'paused' ? setPhase('playing') : play())}
+              >
+                {phase === 'paused' ? 'Go on' : phase === 'over' ? 'Again' : 'Play'}
+                {!touch && <span> [enter]</span>}
+              </button>
+            </div>
+          )}
+        </div>
+        {touch && definition.touch === 'dpad' && phase === 'playing' && <Pad onAction={act} />}
       </div>
-      {touch && definition.touch === 'dpad' && phase === 'playing' && <Pad onAction={act} />}
       <Hints
         hints={[
           { keys: 'esc', label: 'leave', run: close },

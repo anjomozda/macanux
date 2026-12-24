@@ -34,6 +34,16 @@ test('a tap on a command is enough to use it', async ({ machine, page }) => {
   await expect(machine.output).toContainText('neofetch');
 });
 
+test('Snake stays large when the phone lies on its side', async ({ machine, page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await machine.open('snake kitten');
+  await page.getByRole('button', { name: 'Play' }).tap();
+  await expect(page.getByRole('button', { name: /up/i })).toBeVisible();
+  await expect
+    .poll(async () => (await page.getByRole('img', { name: /^Snake/ }).boundingBox())?.height)
+    .toBeGreaterThan(200);
+});
+
 test('Snake can be steered with a thumb', async ({ machine, page }) => {
   await machine.open('snake cat');
   await page.getByRole('button', { name: 'Play' }).tap();
