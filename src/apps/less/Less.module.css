@@ -1,0 +1,49 @@
+.page {
+  min-height: 0;
+  flex: 1;
+  outline: none;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: var(--edge-y) var(--edge-x);
+}
+
+.block {
+  contain-intrinsic-block-size: auto calc(100 * var(--row));
+  content-visibility: auto;
+}
+
+.line {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.line mark {
+  background: var(--dark);
+  color: var(--text);
+}
+
+.line mark[data-current='true'] {
+  background: var(--warning);
+  color: var(--background);
+  text-shadow: none;
+}
+
+.status {
+  color: var(--warning);
+  padding: 0 var(--edge-x);
+}
+
+.search {
+  display: flex;
+  border-top: 1px solid var(--dark);
+  color: var(--green);
+  padding: 4px var(--edge-x);
+}
+
+.search input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  color: var(--text);
+  font-size: max(16px, 1em);
+}
