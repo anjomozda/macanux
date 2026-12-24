@@ -1,0 +1,425 @@
+[
+  {
+    "id": "MX-0121",
+    "title": "Programs can get your attention",
+    "description": "A service for messages that appear in the corner, and as a real notification of the browser when the page is in the background and the person has agreed. Used by timers and alarms. `notify \"text\"` sends one by hand.",
+    "category": "terminal",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Asks for permission only when it is needed for the first time, and works without it",
+      "A list of the last 20 can be read with `notify --list`"
+    ],
+    "tests": ["With and without permission, in the background, the list"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0122",
+    "title": "`timer` counts down, even while you are away",
+    "description": "`timer 10m tea` starts one in the background and returns to the prompt. `timer` lists them, `timer --cancel 1` stops one. They survive a reload, because the end is stored and not the seconds that are left.",
+    "category": "utilities",
+    "priority": 2,
+    "dependencies": ["MX-0121"],
+    "complexity": "medium",
+    "acceptance": [
+      "Understands 90, 90s, 1h30m and 1:30:00",
+      "One that ended while the page was closed is reported at the next start"
+    ],
+    "tests": ["Reading durations, several timers, a reload, one that has ended meanwhile"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0123",
+    "title": "`todo` keeps the list in an ordinary file",
+    "description": "`todo buy tuna` adds, `todo` lists, `todo done 2` ticks off, and `todo edit` opens the file. Everything is in ~/todo.txt, one task in each line, in the format of todo.txt, so that other tools can use it.",
+    "category": "utilities",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Priorities (A) to (C) come first, and due dates that have passed stand out",
+      "Changes that were made by hand are respected"
+    ],
+    "tests": ["Adding, ticking off, priorities, a file that was changed by hand"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0124",
+    "title": "`worldclock` knows what time it is elsewhere",
+    "description": "Shows the time in several cities, sorted from west to east, with the difference to your own. `worldclock tokyo belgrade` asks for some, and `--add` remembers them.",
+    "category": "utilities",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Uses the time zones of the browser, including summer time",
+      "Finds cities by a part of their name, and suggests when it does not know one"
+    ],
+    "tests": ["Known differences in summer and in winter, unknown cities, the remembered list"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0125",
+    "title": "Macan waits with you",
+    "description": "Reactions around timers: he looks at the clock when little time is left, is suspicious of very short ones, and claims that he would have woken you up anyway.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": ["MX-0122"],
+    "complexity": "small",
+    "acceptance": [
+      "Needs a new event for timers, with a name and a duration",
+      "Quiet for people who use timers all the time"
+    ],
+    "tests": ["Short, long and ended timers, and the pause between comments"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0126",
+    "title": "`stopwatch` measures with laps",
+    "description": "Runs in the terminal until Ctrl+C. Enter or Space takes a lap, P pauses. At the end it prints a table with laps, the fastest and the slowest.",
+    "category": "utilities",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Stays exact when the page was in the background",
+      "The time is not announced every second to screen readers"
+    ],
+    "tests": ["Laps, pausing, a clock that is moved by the test"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0127",
+    "title": "`countdown` tells how long it still takes",
+    "description": "`countdown \"2027-08-08\" \"Cat Day\"` remembers a date and prints how many days are left. `countdown` lists all of them. On a screen `--live` shows the seconds.",
+    "category": "utilities",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Dates in the past say how long ago it was",
+      "The list is an ordinary file in ~/.config"
+    ],
+    "tests": ["Days across a change of the clock, the past, the list"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0128",
+    "title": "`notes` is for everything else",
+    "description": "`notes fish recipes` opens a note in the editor, `notes` lists them with their first line, and `notes --find tuna` searches in all of them. Every note is a file in ~/Documents/notes.",
+    "category": "utilities",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": ["Names become safe file names", "The newest comes first"],
+    "tests": ["Creating, listing, searching, names with strange characters"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0129",
+    "title": "`clock` fills the screen with the time",
+    "description": "Large digits in the style of the logo, with the date below. Switches to the next minute with the slow fade of an old tube. Escape closes it.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": ["MX-0028"],
+    "complexity": "small",
+    "acceptance": [
+      "As large as the window allows, also on a phone",
+      "Keeps the screen awake where the browser allows it"
+    ],
+    "tests": ["The digits, the size for several windows, the change of the minute"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0130",
+    "title": "Hangman, but the cat is in danger",
+    "description": "A game of words for the arcade. For every wrong letter Macan slides further down the curtain. Words come from several lists: computers, cats, cities, and one that is hidden.",
+    "category": "games",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Works with a keyboard and with letters on the screen",
+      "Can be played with a screen reader",
+      "Three levels change the length of the words and the number of mistakes"
+    ],
+    "tests": ["Guessing, repeated letters, winning, losing, the score"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0131",
+    "title": "`alarm` rings at a certain time",
+    "description": "`alarm 7:30 \"good morning\"` sets one for the next time it is half past seven. `--daily` repeats it. Shares the list with `timer`.",
+    "category": "utilities",
+    "priority": 3,
+    "dependencies": ["MX-0122"],
+    "complexity": "small",
+    "acceptance": [
+      "Says when it will ring, in hours and minutes from now",
+      "Honest about its limits: it can only ring while the browser runs"
+    ],
+    "tests": ["Today and tomorrow, repeating, a change of the clock"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0132",
+    "title": "`pomodoro` divides the day into tomatoes",
+    "description": "25 minutes of work, 5 of rest, and a longer break after four. The status bar shows how much is left. During the breaks Macan wants to be entertained.",
+    "category": "utilities",
+    "priority": 3,
+    "dependencies": ["MX-0122"],
+    "complexity": "medium",
+    "acceptance": [
+      "The lengths can be changed and are remembered",
+      "`pomodoro --stats` shows how many there were on each of the last seven days"
+    ],
+    "tests": ["The order of work and breaks, a reload in the middle, the statistics"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0133",
+    "title": "`todo --screen` is for long lists",
+    "description": "The same file as an app: move with the arrows, tick off with Space, move tasks up and down, filter while typing. Everything is also possible with a thumb.",
+    "category": "apps",
+    "priority": 3,
+    "dependencies": ["MX-0123"],
+    "complexity": "medium",
+    "acceptance": [
+      "Writes the file after every change, and notices when somebody else has changed it"
+    ],
+    "tests": ["Moving, ticking off, filtering, a change from another tab"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0134",
+    "title": "The machine dreams when nobody looks",
+    "description": "After a few minutes without a key the screen shows something calm: stars, snow, rain, the large clock or the logo that wanders and hopes to hit a corner. The settings decide what and when. `screensaver` starts it at once.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": ["MX-0040"],
+    "complexity": "medium",
+    "acceptance": [
+      "Any key ends it and does nothing else",
+      "Never starts while something is running or being read in an app"
+    ],
+    "tests": ["When it starts and when not, the choice, the first key"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0135",
+    "title": "Two achievements for getting things done: Tomato Farmer and Nothing Left",
+    "description": "Tomato Farmer is for 25 finished pomodoros. Nothing Left is for ticking off the last task of a list with at least five.",
+    "category": "achievements",
+    "priority": 3,
+    "dependencies": ["MX-0132", "MX-0123"],
+    "complexity": "small",
+    "acceptance": ["Skipped pomodoros do not count"],
+    "tests": ["Both conditions, and the cases that do not count"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0136",
+    "title": "`calendar` is a month you can walk through",
+    "description": "An app with a month, a week and a day. The arrows move, Enter opens a day, T returns to today. The week starts where the settings of the person say so.",
+    "category": "apps",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "large",
+    "acceptance": [
+      "Fits on a phone in portrait",
+      "Weeks, months and years change without a jump of the layout"
+    ],
+    "tests": ["Months with four, five and six weeks, leap years, the first day of the week"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0137",
+    "title": "The calendar remembers what is planned",
+    "description": "Events with a time, a title and a reminder, written like a sentence: \"vet friday 14:00\". Stored in ~/.config/calendar.ics, in the format other calendars understand, and `upload` can bring one from outside.",
+    "category": "apps",
+    "priority": 3,
+    "dependencies": ["MX-0136", "MX-0121"],
+    "complexity": "medium",
+    "acceptance": ["Yearly and weekly events", "Reminders use the same service as timers"],
+    "tests": ["Reading sentences, repeating events, an imported file, reminders"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0138",
+    "title": "Memory, with sixteen pictures of the same cat",
+    "description": "Find the pairs. All pictures show Macan, in poses that look very much alike. Counts moves and time. Larger boards on higher levels.",
+    "category": "games",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Keyboard, mouse and touch",
+      "Cards have names for screen readers, which are only spoken when they are turned"
+    ],
+    "tests": ["Pairs, moves, the end of the game, every board can be solved"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0139",
+    "title": "Notes can point at each other",
+    "description": "[[fish recipes]] in a note becomes a link to another one. `notes --links` shows which notes mention the current one. Opening a link to a note that does not exist creates it.",
+    "category": "apps",
+    "priority": 4,
+    "dependencies": ["MX-0128"],
+    "complexity": "small",
+    "acceptance": ["Renaming a note changes the links to it"],
+    "tests": ["Links, the way back, renaming, a note that does not exist"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0140",
+    "title": "Macan has suggestions for your list",
+    "description": "He comments on tasks that are ticked off and on lists that only grow. Very rarely he adds a task of his own. It is about fish, and it can be deleted.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": ["MX-0123"],
+    "complexity": "small",
+    "acceptance": [
+      "Changes the file at most once a week, and never when comments are off",
+      "Mentions it when he has written something"
+    ],
+    "tests": ["Comments, his task, that he stays away when he is told to"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0141",
+    "title": "Pong, against somebody who hits the ball only when he likes to",
+    "description": "One player against Macan, who plays well but gets distracted. Two players on one keyboard. The ball gets faster with every hit, and the angle depends on where it hits the paddle.",
+    "category": "games",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": ["Three levels of distraction", "Works with a thumb on a phone"],
+    "tests": [
+      "Bouncing, angles, points, that the ball never passes through a paddle at high speed"
+    ],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0142",
+    "title": "The status bar shows what is running out",
+    "description": "The next timer or pomodoro appears next to the clock with the time that is left. A click shows the list. On a phone it takes the place of the mood.",
+    "category": "terminal",
+    "priority": 3,
+    "dependencies": ["MX-0122"],
+    "complexity": "small",
+    "acceptance": ["Changes once in a second at most, and only while it is visible"],
+    "tests": ["The nearest of several timers, the last minute, the end"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0143",
+    "title": "`today` puts the day on one screen",
+    "description": "Events, tasks that are due, timers, the weather inside of the machine and the mood of the cat, on one page. Can be put into ~/.bashrc to greet you.",
+    "category": "utilities",
+    "priority": 3,
+    "dependencies": ["MX-0137", "MX-0123", "MX-0122"],
+    "complexity": "small",
+    "acceptance": ["Leaves out what is empty", "Works in a pipe as plain text"],
+    "tests": ["A full day, an empty day, the output in a pipe"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0144",
+    "title": "In the dark, only the eyes move",
+    "description": "A scene for the screensaver: black, with two green eyes that open somewhere, look around, follow the pointer when it moves, and close again to appear in another place. Sometimes there are four.",
+    "category": "fun",
+    "priority": 4,
+    "dependencies": ["MX-0134"],
+    "complexity": "medium",
+    "acceptance": ["Uses the sprites and the theme", "Nothing lights up suddenly"],
+    "tests": ["Places inside of the screen, the order of opening and closing"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0145",
+    "title": "Two achievements about time: Early Bird and Paper Trail",
+    "description": "Early Bird is for getting up with an alarm before seven and typing a command within five minutes. Paper Trail is for twenty notes.",
+    "category": "achievements",
+    "priority": 3,
+    "dependencies": ["MX-0131", "MX-0128"],
+    "complexity": "small",
+    "acceptance": ["Early Bird does not count when the alarm was set less than an hour before"],
+    "tests": ["Both conditions, and the cases that do not count"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0146",
+    "title": "Minesweeper, with sleeping cats instead of mines",
+    "description": "Nobody explodes, but somebody wakes up. Three sizes, the first click is always safe, and every board can be solved without guessing. Flags, chords and a timer.",
+    "category": "games",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "large",
+    "acceptance": [
+      "Keyboard, mouse and touch, where a long press sets a flag",
+      "Can be played with a screen reader, cell by cell"
+    ],
+    "tests": ["The first click, chords, the numbers, that boards can be solved by logic"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0147",
+    "title": "The third of nine lives can be found",
+    "description": "Another chapter, in `src/story/chapters/life-3.ts`, with a puzzle of a new kind that uses time: something on this machine is different when the clock says so. This file is public, so the puzzle itself is not described here.",
+    "category": "story",
+    "priority": 2,
+    "dependencies": ["MX-0101"],
+    "complexity": "large",
+    "acceptance": [
+      "Can be solved at any time of the day, for somebody who understands it",
+      "`lives` gives one hint after the second life was found",
+      "Existing disks get the new files without losing changes"
+    ],
+    "tests": ["The way to the solution step by step, and that nothing gives it away"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0148",
+    "title": "The machine reminds you to make a backup",
+    "description": "Browsers can delete the data of a page. When somebody has written something of their own and has not made a backup for a month, one quiet line at the start mentions `backup`. It also asks the browser to keep the data.",
+    "category": "system",
+    "priority": 3,
+    "dependencies": ["MX-0121"],
+    "complexity": "small",
+    "acceptance": [
+      "Can be switched off, and appears once a week at most",
+      "Never for people who have only looked around"
+    ],
+    "tests": ["When it appears and when not, the setting"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0149",
+    "title": "`arcade` is a room full of machines",
+    "description": "A menu with all games, a moving preview of each, the best scores and how often you have played. Choosing one starts it, and leaving it returns to the room.",
+    "category": "games",
+    "priority": 3,
+    "dependencies": ["MX-0130", "MX-0138"],
+    "complexity": "medium",
+    "acceptance": ["New games appear by themselves", "Keyboard, mouse and touch"],
+    "tests": ["The list, the scores, the way back from a game"],
+    "version": "0.3.0"
+  },
+  {
+    "id": "MX-0150",
+    "title": "`week` looks back",
+    "description": "What happened in the last seven days, from numbers the machine has anyway: commands, new files, finished tasks, tomatoes, games, and how often you petted the cat. With small bars for every day. Stays on this machine.",
+    "category": "utilities",
+    "priority": 4,
+    "dependencies": ["MX-0143", "MX-0132"],
+    "complexity": "medium",
+    "acceptance": [
+      "Compares with the week before, without judging",
+      "Has something to say about a week without any visits"
+    ],
+    "tests": ["A full week, an empty one, the comparison"],
+    "version": "0.3.0"
+  }
+]

@@ -1,1 +1,1775 @@
-[]
+[
+  {
+    "id": "MX-0001",
+    "title": "`calc` works out what you type",
+    "description": "A calculator for the command line: `calc 2 * (3 + 4)`, `calc sqrt(2)`, `echo \"1+1\" | calc`. The expression is read by a small parser of its own. Nothing a person types may ever be executed as code.",
+    "category": "utilities",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Understands + - * / % ^, brackets, unary minus, constants (pi, e, tau) and the usual functions",
+      "Prints 0.3 for 0.1 + 0.2, and explains what is wrong with an expression and where",
+      "Reads one expression per line from standard input when there are no arguments"
+    ],
+    "tests": ["Order of operations, functions, errors with their position, and pipes"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0002",
+    "title": "`cowsay` lets a cow say it, or the cat",
+    "description": "Draws a speech bubble around a text, with an animal below it. The cow is the classic. `--cat` lets Macan say it, drawn from his own sprite and not from a borrowed picture.",
+    "category": "fun",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Wraps long text, and draws one bubble around several lines",
+      "Reads from standard input, so that `fortune | cowsay` works",
+      "`--think` draws a thought instead of a sentence"
+    ],
+    "tests": [
+      "Bubbles for one line and for several, standard input, and that every line fits into the terminal"
+    ],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0003",
+    "title": "`dice` rolls any dice you can write down",
+    "description": "Uses the notation of tabletop games: `dice 2d6+1`, `dice d20`, `dice 4d6 d8`. Without arguments it rolls one ordinary die. All luck comes from `system.rng`, so that tests can predict it.",
+    "category": "utilities",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Shows every single die and the total",
+      "Refuses dice without sides and more than 100 dice at once, with a friendly message"
+    ],
+    "tests": ["Notation, totals, limits, and that every result is possible with these dice"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0004",
+    "title": "`tac` prints lines from the last to the first",
+    "description": "`cat` backwards. Prints the lines of files or of standard input in reverse order. With several files, each file is turned around on its own, as the original does.",
+    "category": "text",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "`tac file`, `tac a b` and `... | tac` work",
+      "Files without a newline at the end do not glue two lines together"
+    ],
+    "tests": [
+      "One file, several files, standard input, a missing newline at the end, a missing file"
+    ],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0005",
+    "title": "`purr` turns the cat into background noise",
+    "description": "Macan purrs for a while. On a screen, the line grows and fades like breathing until Ctrl+C or until he has had enough. In a pipe it prints a single \"prrr\". He only purrs when he is in the mood for it.",
+    "category": "macan",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Works with reduced motion, without moving anything",
+      "When he is angry or hungry he refuses and says why"
+    ],
+    "tests": ["The answer in a pipe, the refusal, and that Ctrl+C ends it"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0006",
+    "title": "`base64` encodes and decodes",
+    "description": "Encodes text or files to Base64 and back with `--decode`. Works on bytes, so that emoji and pictures survive the trip. `--url` uses the alphabet that is safe in addresses.",
+    "category": "developer",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "`echo hi | base64 | base64 --decode` prints hi",
+      "Reads standard input or files, and wraps at 76 characters unless `--wrap 0` is given",
+      "Says so when the input is not Base64"
+    ],
+    "tests": ["Round trips with text beyond ASCII and with binary files, wrapping, broken input"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0007",
+    "title": "`seq` counts, forwards and backwards",
+    "description": "Prints numbers from the first to the last: `seq 5`, `seq 2 10`, `seq 10 -2 0`. `--separator` changes what is between them, and `--equal-width` adds zeros in front.",
+    "category": "utilities",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Steps with decimals do not collect rounding errors: `seq 0 0.1 0.5`",
+      "A step of zero is refused, and very long sequences can be stopped with Ctrl+C"
+    ],
+    "tests": ["One, two and three numbers, decimals, width, separator, a step of zero"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0008",
+    "title": "`magic8ball` answers any question, reliably vague",
+    "description": "Ask it something and it answers. Its answers are in the voice of Macanux and not the ones of the toy. The same question on the same day gets the same answer, because it is an oracle and not a coin.",
+    "category": "fun",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Wants a question, and says so when there is none",
+      "At least 20 answers of its own: some yes, some no, some about cats"
+    ],
+    "tests": [
+      "The same question gets the same answer on the same day, and other questions get other answers"
+    ],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0009",
+    "title": "`stat` tells everything there is to know about a file",
+    "description": "Shows name, type, size, permissions as letters and as a number, owner, and when it was created and changed. `--format` prints single values for scripts, for example `stat --format %s file`.",
+    "category": "filesystem",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Works for files, directories and devices such as /dev/null",
+      "`%n %s %a %A %U %y` work in `--format`, and unknown letters are explained"
+    ],
+    "tests": ["Files, directories, a device, the format letters, a missing file"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0010",
+    "title": "Macan has an opinion about your scores",
+    "description": "A new set of reactions for the `game` event, in `src/mascot/reactions/game.ts`. He notices records, scores of zero and people who play the same game again and again.",
+    "category": "macan",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "A record gets a compliment, as far as he knows how that works",
+      "He does not comment on every game, and says nothing twice in a row"
+    ],
+    "tests": ["Records, a score of zero, and the fifth game within ten minutes"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0011",
+    "title": "`json` makes JSON readable, small, or useful",
+    "description": "Formats JSON from a file or standard input. `--compact` removes every space, `--sort` sorts the keys, and a path picks one part: `json package.json scripts.test`. On a screen, keys and values have different brightness.",
+    "category": "developer",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Says in which line and column a mistake is, and shows that line",
+      "Paths understand names and numbers: `users.0.name`",
+      "Text picked by a path is printed without quotes, so that it can be used in a pipe"
+    ],
+    "tests": ["Formatting, sorting, paths, missing paths, the position of a mistake"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0012",
+    "title": "`rev` turns every line around",
+    "description": "Prints each line with its characters in reverse order. Characters that consist of several code points stay in one piece.",
+    "category": "text",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Reads files or standard input, and keeps the order of the lines",
+      "Accents and emoji survive"
+    ],
+    "tests": ["Plain text, combined characters, empty lines, several files"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0013",
+    "title": "`coinflip` decides for you",
+    "description": "Flips a coin. `coinflip 100` flips a hundred and counts. Once in a very long time the coin lands on its edge, and then Macan has something to do with it.",
+    "category": "utilities",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Prints heads or tails for one coin, and both counts for several",
+      "The edge is rare enough that most people never see it"
+    ],
+    "tests": [
+      "One coin, many coins, the sum of the counts, the edge with a prepared random generator"
+    ],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0014",
+    "title": "`df` shows how full the disk is",
+    "description": "One line for every mounted place: the disk, /proc and /dev, with size, used, free and a bar. `--human` is the default on a screen. In pipes it prints bytes, so that numbers can be compared.",
+    "category": "filesystem",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "The numbers are the real ones of the virtual disk",
+      "Fits on a phone, where the bar is left out"
+    ],
+    "tests": ["The numbers before and after writing a file, and the output in a pipe"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0015",
+    "title": "`joke` tells one",
+    "description": "Short jokes about computers, terminals and cats, written for Macanux. They live in a file on the disk, `/usr/share/jokes/macanux`, in the format of `fortune`, so that people can read and extend them.",
+    "category": "fun",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "At least 25 jokes, none of them at the expense of people",
+      "Never tells the same joke twice in a row"
+    ],
+    "tests": ["The file has the right format, and two jokes in a row are different"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0016",
+    "title": "`uuid` makes identifiers nobody else has",
+    "description": "Prints a random UUID. `uuid 5` prints five, `--v7` makes the kind that can be sorted by time, and `uuid --check` tells whether something is a valid UUID and which version it is.",
+    "category": "developer",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Uses the random numbers for cryptography of the browser, not `Math.random`",
+      "Version 7 starts with the current time, and several in a row stay in order"
+    ],
+    "tests": ["Format and version bits, order of version 7, checking good and bad ones"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0017",
+    "title": "`cut` takes columns out of text",
+    "description": "Picks parts of every line: `cut -d , -f 1,3 file.csv` by fields, `cut -c 1-10` by characters. Ranges can be open on one side: `-f 2-`.",
+    "category": "text",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "`--fields`, `--characters`, `--delimiter` and `--only-delimited`",
+      "Lines without the delimiter are printed whole, as the original does"
+    ],
+    "tests": ["Single fields, ranges, open ranges, characters, lines without a delimiter"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0018",
+    "title": "`coffee` makes coffee, unless the machine is a teapot",
+    "description": "Brews a cup, drawn with characters, with steam that moves while it is brewing. Once in a while the machine insists that it is a teapot. The third cup within an hour gets a warning from the cat.",
+    "category": "fun",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Ctrl+C stops the brewing, and pipes get only the finished cup",
+      "Works with reduced motion"
+    ],
+    "tests": ["The cup in a pipe, the teapot with a prepared random generator, the third cup"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0019",
+    "title": "`du` shows what takes up the space",
+    "description": "Adds up the sizes in a directory. Without options it shows every directory below it, `--summarize` only the total, `--max-depth 1` one level, and `--all` files as well.",
+    "category": "filesystem",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Sizes are easy to read on a screen, and bytes in a pipe",
+      "`du | sort -n` gives the largest at the end"
+    ],
+    "tests": ["Nested directories, depth, summary, sorting in a pipe, a missing directory"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0020",
+    "title": "Macan knows what day it is",
+    "description": "When the machine starts on a special day he mentions it: New Year, Friday the 13th, 29 February, Halloween, the International Cat Day on 8 August, and the evening of 24 December. In his own way, which is not enthusiastic.",
+    "category": "macan",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Special days win over the usual greetings, but only once on that day",
+      "Uses the clock of the system, so that tests can choose the day"
+    ],
+    "tests": ["Every special day, an ordinary day, and the second start on a special day"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0021",
+    "title": "`timestamp` translates between dates and numbers",
+    "description": "Without arguments it prints the seconds since 1970. With a number it prints the date, and it notices by itself whether these are seconds or milliseconds. With a date it prints the number.",
+    "category": "developer",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Shows local time, UTC and ISO 8601 for a number",
+      "`--ms` prints milliseconds",
+      "Explains what it understands when it cannot read a date"
+    ],
+    "tests": ["Seconds, milliseconds, dates with and without a time zone, nonsense"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0022",
+    "title": "`nl` numbers the lines",
+    "description": "Puts a number in front of every line that is not empty. `--all` numbers empty ones as well, `--start` and `--width` change the numbers.",
+    "category": "text",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Numbers are aligned to the right", "Counts on across several files"],
+    "tests": ["Empty lines, start, width, several files"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0023",
+    "title": "`random` picks a number, or something from a list",
+    "description": "`random` prints a number from 1 to 100, `random 6` up to 6, `random 10 20` between two. `random tea coffee milk` picks one of the words, and `ls | random` one of the lines.",
+    "category": "utilities",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Both ends are included, and `--count` gives several",
+      "`--unique` never repeats itself, and says so when there are not enough"
+    ],
+    "tests": ["Ranges, words, lines from a pipe, unique picks, impossible requests"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0024",
+    "title": "`file` finds out what a file really is",
+    "description": "Looks at the first bytes and not at the name: PNG, JPEG, GIF, PDF, ZIP, gzip, shell scripts, JSON, CSV, text in UTF-8, plain data, empty files, directories and devices. `cat` mentions it when a file is not text.",
+    "category": "filesystem",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Shows width and height of PNG and GIF pictures",
+      "`--mime` prints the type for programs",
+      "`cat` on a binary file recommends `file`"
+    ],
+    "tests": ["One example for every type, and that a wrong file extension does not fool it"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0025",
+    "title": "`quote` says something worth remembering",
+    "description": "Quotations about computers and patience by people who really said them, with their name and the source. They live on the disk in `/usr/share/quotes/computing`. Only short ones, and only when the source is known.",
+    "category": "fun",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "At least 20 quotations, each with a person and a source",
+      "`quote <word>` finds one that contains the word"
+    ],
+    "tests": ["The format of the file, that every entry has a name and a source, and the search"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0026",
+    "title": "`tr` replaces characters",
+    "description": "`tr a-z A-Z` makes everything loud, `tr -d 0-9` deletes digits, and `tr -s ' '` turns many spaces into one. Understands ranges, classes such as [:upper:] and escapes such as \\n.",
+    "category": "text",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "`--delete`, `--squeeze` and `--complement`",
+      "A second set that is too short repeats its last character, as the original does"
+    ],
+    "tests": ["Ranges, classes, escapes, deleting, squeezing, complement"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0027",
+    "title": "`urlencode` makes text safe for addresses",
+    "description": "Turns text into percent-encoding: `urlencode \"black cat\"` prints black%20cat. `--form` uses + for spaces, and `--keep` leaves characters such as / alone.",
+    "category": "developer",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Encodes ! ' ( ) * as well, which browsers leave out",
+      "Reads lines from standard input"
+    ],
+    "tests": ["Spaces, characters beyond ASCII, the special ones, forms, standard input"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0028",
+    "title": "`banner` writes in very large letters",
+    "description": "Prints text with letters of five rows, made of block characters and in the same style as the logo. The glyphs are data in one file, so that others can use them as well.",
+    "category": "fun",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Letters, digits and common punctuation, and a box for everything else",
+      "Breaks between words when the terminal is too narrow, and never in the middle of a letter"
+    ],
+    "tests": ["One word, wrapping, unknown characters, and that all glyphs have the same height"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0029",
+    "title": "`tee` writes down what passes by",
+    "description": "Copies standard input to the screen and to files at the same time: `ls | tee list.txt`. `--append` adds to the end of a file.",
+    "category": "text",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Several files at once",
+      "A file that cannot be written is reported, and the others still get their text"
+    ],
+    "tests": ["One file, several, appending, a directory instead of a file"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0030",
+    "title": "Two achievements for people who are careful: Plan B and Clean Paws",
+    "description": "Plan B is for the first `backup`. Clean Paws is for emptying the trash with something in it. Both are common and not hidden.",
+    "category": "achievements",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Both unlock exactly once and show up in `achievements`"],
+    "tests": ["Both conditions, and that a failed command does not count"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0031",
+    "title": "`diff` shows what is different",
+    "description": "Compares two files line by line and prints the changes in unified format, with the removed lines in red and the new ones in green on a screen. Ends with status 1 when there are differences, so that scripts can use it.",
+    "category": "filesystem",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Three lines of context, `--context` changes that, and `--brief` only tells whether they differ",
+      "One of the two may be `-` for standard input",
+      "Finds the shortest set of changes, also in files with a thousand lines"
+    ],
+    "tests": [
+      "Added, removed and changed lines, equal files, context, exit status, a file without a newline at the end"
+    ],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0032",
+    "title": "`urldecode` reads what `urlencode` has written",
+    "description": "Turns percent-encoding back into text. `--query` takes a whole address apart and lists the parameters, one in each line.",
+    "category": "developer",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "A percent sign that means nothing is left alone, and reported",
+      "`urlencode \"$x\" | urldecode` always gives back the same text"
+    ],
+    "tests": ["Round trips, broken sequences, whole addresses, standard input"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0033",
+    "title": "`lorem` fills the page, with cats",
+    "description": "Placeholder text for layouts. The words are not Latin but what a cat might think: naps, windows, boxes, three in the morning. `lorem 3` prints three paragraphs, `--words 12` twelve words, `--sentences 4` four sentences.",
+    "category": "developer",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "The same seed gives the same text: `lorem --seed 9`",
+      "Sentences start with a capital letter and end with a full stop"
+    ],
+    "tests": ["Paragraphs, words, sentences, the seed"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0034",
+    "title": "`fold` breaks long lines",
+    "description": "Wraps lines at 80 characters or at `--width`. With `--spaces` it breaks at the last space, and does not cut words in half unless a word is longer than the line.",
+    "category": "text",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Reads files or standard input", "Never loses a character"],
+    "tests": [
+      "Exact width, breaking at spaces, long words, and that joining the lines gives the original"
+    ],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0035",
+    "title": "`mood` tells you why he looks at you like that",
+    "description": "Explains the mood of the cat in one or two sentences: what he feels, the reason for it and what would help. Uses the real numbers of his needs, without showing them.",
+    "category": "macan",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Every mood has its own explanation and a hint for a command that helps",
+      "`mood --short` prints one word, for prompts and scripts"
+    ],
+    "tests": ["Every mood, the short form, and that the hint is a command that exists"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0036",
+    "title": "`convert` turns miles into kilometres, and more",
+    "description": "`convert 5 mi km`, `convert 100 f c`, `convert 3 cups ml`. Knows length, weight, temperature, volume, speed, area, data and time. Units live in a table, so that adding one is a single line.",
+    "category": "utilities",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Understands singular, plural and the usual short forms",
+      "Says which units fit when two do not belong together",
+      "`convert --list` shows everything it knows"
+    ],
+    "tests": ["One example for every kind, temperatures, units that do not fit, unknown units"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0037",
+    "title": "`ascii` shows the table everybody forgets",
+    "description": "Prints the 128 characters with their numbers in decimal and hexadecimal. `ascii A` explains one character, and `ascii 65` finds the character for a number. Control characters show their name.",
+    "category": "developer",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "The table fits into 80 columns, and into two columns on a phone",
+      "Characters beyond ASCII show their code point"
+    ],
+    "tests": ["The size of the table, single characters, numbers, control characters"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0038",
+    "title": "`paste` puts files next to each other",
+    "description": "Joins the first lines of all files, then the second ones, and so on, with a tab between them. `--delimiters` changes what is between them, and `--serial` turns one file into one line.",
+    "category": "text",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Files of different length work",
+      "`-` stands for standard input, and may be used more than once"
+    ],
+    "tests": ["Two files, different lengths, several delimiters, serial, standard input twice"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0039",
+    "title": "`catnip` has side effects",
+    "description": "Give him some and he behaves strangely for a minute: he rolls, he runs, he talks nonsense, and his comments are shorter and louder. After that he sleeps. More than two portions in an hour are refused, for his own good.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "The effect ends by itself, also after a reload",
+      "Happiness goes up, energy goes down"
+    ],
+    "tests": ["The effect and its end, the third portion, and what he says meanwhile"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0040",
+    "title": "`stars` flies you through space",
+    "description": "A new app in `src/apps/sky` that draws a scene on a canvas until a key is pressed. The first scene is a flight through stars. Scenes are separate modules with `create(width, height, rng)` and `draw(...)`, because snow, rain and fire will follow.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Runs at the frame rate of the screen, and stops when the tab is hidden",
+      "With reduced motion the stars stand still and twinkle slowly",
+      "Any key or tap ends it"
+    ],
+    "tests": [
+      "The scene without a canvas: stars move towards the viewer and are replaced, and nothing leaves its limits"
+    ],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0041",
+    "title": "`binary` speaks in ones and zeros",
+    "description": "Turns numbers and text into binary and back: `binary 42`, `binary \"hi\"`, `binary --decode 01101000`. Groups the digits in eights.",
+    "category": "developer",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Numbers can also be written as 0x2a or 0o52", "Text is encoded as UTF-8"],
+    "tests": ["Numbers, text, decoding with and without spaces, input that is not binary"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0042",
+    "title": "`hex` shows the bytes behind everything",
+    "description": "`hex 255` prints ff. `hex file.bin` prints a dump with offset, bytes and readable characters, and `--decode` turns hexadecimal text back into bytes. The dump is dimmed where nothing interesting happens.",
+    "category": "developer",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "`--length` and `--skip` choose a part of the file",
+      "Works on a phone with 8 bytes in a row instead of 16"
+    ],
+    "tests": ["Numbers, a dump of known bytes, a round trip, parts of a file"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0043",
+    "title": "`snow` lets it snow, and it stays on the ground",
+    "description": "A scene for the sky app. Flakes of different size fall at different speeds, drift with a slow wind, and pile up at the bottom. When the pile is too high it slides away.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": ["MX-0040"],
+    "complexity": "small",
+    "acceptance": [
+      "The ground is uneven, and flakes come to rest in the gaps",
+      "Looks right in both orientations of a phone"
+    ],
+    "tests": ["Flakes land on the pile, the pile has a limit, the wind changes slowly"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0044",
+    "title": "`sha256sum` proves that nothing has changed",
+    "description": "Prints the SHA-256 checksum of files or standard input, using the cryptography of the browser. `--check` reads a list of checksums and tells which files are still the same. `sha1sum` and `sha512sum` are aliases.",
+    "category": "filesystem",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "The same format as on Linux, so that both can check each other's lists",
+      "Ends with status 1 when a file has changed"
+    ],
+    "tests": ["Known checksums, the three algorithms, checking good and changed files"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0045",
+    "title": "Macan notices how late it is",
+    "description": "Between one and five in the morning he comments on it after a command, but not more than twice a night. In summer he mentions the birds. After six he pretends that nothing happened.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Uses the clock of the system, and stays quiet during the day",
+      "Never tells people what to do. He is a cat and not a doctor"
+    ],
+    "tests": ["Night, day, the limit for one night"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0046",
+    "title": "`decimal` brings numbers back to earth",
+    "description": "Turns binary, octal and hexadecimal numbers into decimal ones: `decimal 0xff`, `decimal 0b1010`, `decimal --base 7 666`. Works with numbers of any size.",
+    "category": "developer",
+    "priority": 3,
+    "dependencies": ["MX-0041", "MX-0042"],
+    "complexity": "small",
+    "acceptance": [
+      "Shows the same number in all four systems on a screen, and only the result in a pipe",
+      "Bases from 2 to 36"
+    ],
+    "tests": ["Prefixes, bases, very large numbers, digits that do not exist in a base"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0047",
+    "title": "`fire` warms the terminal",
+    "description": "A scene for the sky app: the classic fire effect, in shades of green, burning along the bottom of the screen. Keys feed it: every key makes it flare up for a moment, and Escape puts it out.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": ["MX-0040"],
+    "complexity": "medium",
+    "acceptance": [
+      "Uses only colours of the current theme",
+      "The last sparks die slowly when it ends"
+    ],
+    "tests": ["Heat only moves upwards and cools down, and a flare fades"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0048",
+    "title": "`basename` and `dirname` take paths apart",
+    "description": "Two small commands for scripts. `basename /a/b.txt .txt` prints b, `dirname /a/b.txt` prints /a. Both work on text only and never look at the disk.",
+    "category": "filesystem",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Several paths at once",
+      "The same answers as the originals for /, a trailing slash and names without a slash"
+    ],
+    "tests": ["A table of paths and answers for both"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0049",
+    "title": "`fish` catches dinner",
+    "description": "A small game of patience on the command line. Throw the line, wait for the bite, press Enter in time. What you catch is written to `~/.macan/fridge` and can be given to the cat with `feed`.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Most catches are fish, some are not, and one is legendary",
+      "Can be played with a screen reader, and has a setting for people who need more time"
+    ],
+    "tests": ["Bites, being too early and too late, the fridge, feeding a catch"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0050",
+    "title": "Macan watches what you delete",
+    "description": "He reacts to `rm` and to an emptied trash: calm about one file, curious about many, offended when it was in his own directory. Uses the `exec` event.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "One comment for a whole line, however many files it deletes",
+      "Files below ~/.macan get a special answer"
+    ],
+    "tests": ["One file, many files, his own directory"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0051",
+    "title": "`color` knows every notation for a colour",
+    "description": "`color \"#39ff14\"` prints the same colour as hex, rgb, hsl and oklch, with its luminance and its contrast against black and white. Shows a real sample, for which the terminal learns 24-bit colours in its own output.",
+    "category": "developer",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Reads all notations it writes, and the names of CSS",
+      "Tells whether text in this colour is readable on the background of the current theme"
+    ],
+    "tests": ["Conversions there and back, names, contrast for known pairs, nonsense"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0052",
+    "title": "`printf` prints exactly what you ask for",
+    "description": "Formats text like the original: `printf \"%-10s %5.2f\\n\" tuna 3.5`. Supports %s %d %x %o %f %e %c %b %%, width, precision and flags, and repeats the format while there are arguments left.",
+    "category": "text",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Escapes such as \\n, \\t and \\x41 work",
+      "A number that is none is reported, and counts as zero"
+    ],
+    "tests": ["A table of formats and results, repetition, escapes, missing arguments"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0053",
+    "title": "`yes` agrees with you, endlessly",
+    "description": "Prints y, or a text of your choice, until somebody stops it. It has to stay polite: it gives the page time to breathe, ends when the pipe behind it closes, and stops at once with Ctrl+C.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "`yes | head -n 3` prints three lines and ends",
+      "The page stays responsive while it runs"
+    ],
+    "tests": ["The pipe with head, a text of your own, Ctrl+C"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0054",
+    "title": "`realpath` prints where something really is",
+    "description": "Turns any path into an absolute one without `.` and `..`. `--relative-to` prints the way from one directory to another.",
+    "category": "filesystem",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Says so when a part of the path does not exist, unless `--missing` is given"],
+    "tests": ["Relative paths, dots, missing files, ways between two directories"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0055",
+    "title": "`rain` is the ordinary kind",
+    "description": "A scene for the sky app. No characters this time, only rain: drops, small splashes on the ground, and now and then lightning far away that lights up the outline of a cat on a roof.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": ["MX-0040"],
+    "complexity": "small",
+    "acceptance": [
+      "Lightning never flashes more than once in three seconds, and not at all with reduced motion",
+      "Heavier and lighter showers follow each other"
+    ],
+    "tests": ["Drops, splashes, and the pause between two flashes"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0056",
+    "title": "`rgb` mixes light",
+    "description": "`rgb 57 255 20` shows the colour and its other names. `rgb --mix \"#000\" \"#39ff14\" 5` prints five steps between two colours. Shares everything with `color`.",
+    "category": "developer",
+    "priority": 3,
+    "dependencies": ["MX-0051"],
+    "complexity": "small",
+    "acceptance": [
+      "Steps are mixed in a way that looks even to the eye",
+      "Numbers outside of 0 to 255 are explained and not cut off silently"
+    ],
+    "tests": ["Values, mixing with a known result, numbers out of range"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0057",
+    "title": "`xargs` turns lines into arguments",
+    "description": "Reads words from standard input and runs a command with them: `find . -name \"*.tmp\" | xargs rm`. `-n` limits how many arguments one call gets, and `-I {}` puts each line where the braces are.",
+    "category": "text",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Quotes keep words together, and `--null` works with `find -print0`",
+      "Ends with an error when one of the calls did"
+    ],
+    "tests": ["Many arguments, -n, -I, quotes, a failing command, Ctrl+C"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0058",
+    "title": "`figlet` has more than one font",
+    "description": "Large letters in several styles. Three fonts drawn for Macanux to begin with: slim, tall and slanted. Fonts are data files with a simple format that is described in the documentation.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": ["MX-0028"],
+    "complexity": "medium",
+    "acceptance": [
+      "`--font` with completion, and `--list` shows a sample of each",
+      "`--center` and `--width`"
+    ],
+    "tests": ["Every font has all letters with the same height, centring, an unknown font"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0059",
+    "title": "`comm` compares two sorted lists",
+    "description": "Prints three columns: what is only in the first file, only in the second, and in both. `-1`, `-2` and `-3` leave out a column.",
+    "category": "text",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Complains when a file is not sorted, and still prints its best guess",
+      "One of the files may be `-`"
+    ],
+    "tests": ["The three columns, leaving out each one, unsorted input"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0060",
+    "title": "`friendship` tells you where you stand",
+    "description": "Ten levels, from stranger to staff member. Shows the current one, what he thinks of you, what you did together and since when. The next level is a mystery with one hint.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Uses the real history: petted, fed and played, first visit",
+      "Every level has its own name and sentence"
+    ],
+    "tests": ["The names of all levels, the numbers in the story, the hint at the highest level"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0061",
+    "title": "`factor` takes numbers apart",
+    "description": "Prints the prime factors of a number: `factor 360` gives 2 2 2 3 3 5. Works with numbers up to 18 digits without freezing the page. Macan comments on 9 and 99.",
+    "category": "utilities",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Reads numbers from arguments or standard input", "Ctrl+C stops a hard one"],
+    "tests": ["Primes, squares, a large number with two large factors, zero and one"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0062",
+    "title": "`shuf` shuffles lines",
+    "description": "Prints lines in random order. `--head-count 3` gives only three of them, `--echo` shuffles its arguments, and `--input-range 1-49` shuffles numbers.",
+    "category": "text",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Every order is equally likely", "No line gets lost, and none appears twice"],
+    "tests": ["The same lines in another order, the count, ranges, a prepared random generator"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0063",
+    "title": "`watch` runs a command again and again",
+    "description": "`watch -n 5 df` clears a part of the screen every five seconds and shows the new output, with the time of the last run. Uses the live region of the terminal, so that nothing above it moves. Ctrl+C ends it.",
+    "category": "system",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "`--differences` marks what has changed since the last time",
+      "Pauses while the browser tab is hidden"
+    ],
+    "tests": [
+      "Several runs with a clock that is moved by the test, marking changes, a command that fails"
+    ],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0064",
+    "title": "`adopt` makes it official",
+    "description": "A certificate that says who belongs to whom. It is quite clear that the cat adopts the human. Written to ~/Documents/adoption.txt with the date, and signed with a paw.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": ["MX-0060"],
+    "complexity": "small",
+    "acceptance": [
+      "Only possible from a certain level of friendship. Before that he asks for patience",
+      "The second time he reminds you that you have been adopted already, and when"
+    ],
+    "tests": ["Too early, the certificate, the second time"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0065",
+    "title": "Two achievements for the curious: Fine Print and X-Ray Eyes",
+    "description": "Fine Print is for reading five different manual pages to learn about commands you have never used. X-Ray Eyes is for finding out with `file` that a file is not what its name says.",
+    "category": "achievements",
+    "priority": 3,
+    "dependencies": ["MX-0009", "MX-0024"],
+    "complexity": "small",
+    "acceptance": [
+      "Progress of Fine Print is visible in `achievements`",
+      "Reading the same page five times does not count"
+    ],
+    "tests": ["Both conditions, and the cases that do not count"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0066",
+    "title": "`test` answers questions about files, text and numbers",
+    "description": "For scripts and for `&&`: `test -f notes.txt && cat notes.txt`. Files (-e -f -d -s -r -w -x), text (= != -z -n), numbers (-eq -ne -lt -le -gt -ge), and `!`, `-a`, `-o`. `[ ... ]` is the same command and insists on its closing bracket.",
+    "category": "system",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Only the exit status answers, nothing is printed",
+      "Mistakes end with status 2 and an explanation"
+    ],
+    "tests": ["A table of questions and answers, the bracket, mistakes"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0067",
+    "title": "`read` asks a question and remembers the answer",
+    "description": "Reads one line into a variable: `read -p \"Name? \" name`. Several names split the line into words, and the last one gets the rest. Works with the person at the keyboard and with standard input.",
+    "category": "system",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "`--silent` does not show what is typed",
+      "Ends with status 1 when there is nothing left to read"
+    ],
+    "tests": ["One variable, several, standard input in a script, the end of the input"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0068",
+    "title": "`type` tells what a word means to the shell",
+    "description": "`type ls` says whether something is a command, an alias, a script or nothing at all, and where it comes from. `--all` shows everything with that name.",
+    "category": "system",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Aliases show what they stand for",
+      "Ends with status 1 for unknown words, and suggests the closest one"
+    ],
+    "tests": ["Commands, aliases, scripts, unknown words"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0069",
+    "title": "Two achievements for the persistent: Second Opinion and Full House",
+    "description": "Second Opinion is for asking the same question of `which`, `man` and `help` about one command. Full House is for having used at least one command from every category.",
+    "category": "achievements",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Full House counts new categories by itself when they are added"],
+    "tests": ["Both conditions, and that a new category raises the goal of Full House"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0070",
+    "title": "`sl` is what you get for typing too fast",
+    "description": "When somebody types sl instead of ls, a train drives across the screen. It is drawn for Macanux, with smoke, and Macan sits on the last wagon. The correction for typos does not suggest ls any more, because the lesson would be lost.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Ctrl+C does not stop it, but it is quick, and Escape does",
+      "With reduced motion the train stands in the station"
+    ],
+    "tests": ["The picture has the same width in every row, and it ends by itself"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0071",
+    "title": "`pushd` and `popd` remember where you were",
+    "description": "`pushd /etc` goes there and puts the old directory on a pile. `popd` goes back. `dirs` shows the pile. Every terminal tab has its own.",
+    "category": "filesystem",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "`pushd` without arguments swaps the two directories on top",
+      "A directory that was deleted meanwhile is skipped with a note"
+    ],
+    "tests": ["There and back, swapping, an empty pile, a deleted directory"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0072",
+    "title": "`!!` repeats the last command",
+    "description": "Shorthand from the history, as in bash: `!!` for the last line, `!42` for one with a number, `!gre` for the last one that starts like that, and `!$` for the last word of the last line. The line that results is shown before it runs.",
+    "category": "terminal",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Not inside of single quotes, and not in scripts",
+      "`sudo !!` works, and the cat has an opinion about it",
+      "Tab expands it without running it"
+    ],
+    "tests": ["Every form, quotes, a number that does not exist, scripts"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0073",
+    "title": "`roman` counts like it is 27 BC",
+    "description": "Turns numbers into Roman numerals and back: `roman 1987` prints MCMLXXXVII. Notices numerals that are written in a strange way and still understands them.",
+    "category": "utilities",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "From 1 to 3999, and an explanation for everything else",
+      "Reads one number in each line from standard input"
+    ],
+    "tests": ["A table of numbers in both directions, strange spellings, limits"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0074",
+    "title": "Macan judges your taste",
+    "description": "He comments when the theme changes, once for every theme, and gets impatient with people who cannot decide. New themes that he does not know get a general remark.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Uses the `theme` event", "Five changes within a minute get their own comment"],
+    "tests": ["Every theme, an unknown one, somebody who cannot decide"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0075",
+    "title": "`weather` reports from inside of the machine",
+    "description": "Macanux does not talk to other servers, so it cannot know the weather outside, and says so. It reports the weather inside instead: made of real numbers such as the uptime, the disk and the mood of the cat, written like a forecast.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Never pretends to know the weather outside",
+      "A forecast for tomorrow that can be checked: based on numbers that are really there"
+    ],
+    "tests": ["Reports for a full disk, a long uptime and a bad mood"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0076",
+    "title": "Tabs can have names",
+    "description": "A double click on a tab, or `tab <name>`, gives it a name that stays. An empty name brings back the automatic one, which shows the directory or the running program.",
+    "category": "terminal",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Works with the keyboard and with a screen reader",
+      "Long names are cut off in the bar but not in the tooltip"
+    ],
+    "tests": ["Naming, the way back, a name while a program runs"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0077",
+    "title": "Your tabs are still there after a reload",
+    "description": "Remembers which tabs were open, their directories and names, and the last 200 lines of each. Programs that were running are not started again, but a line says what it was.",
+    "category": "terminal",
+    "priority": 3,
+    "dependencies": ["MX-0076"],
+    "complexity": "medium",
+    "acceptance": ["Can be switched off in the settings", "`reboot` starts with one fresh tab"],
+    "tests": ["Directories and names after a reload, the setting, a reboot"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0078",
+    "title": "The manual explains more than commands",
+    "description": "Pages about topics: `man shell` (quotes, variables, pipes, everything the shell understands), `man keys`, `man files` and `man macan`. They are text files in the source, with the same look as the other pages.",
+    "category": "docs",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Every example in `man shell` is run by a test",
+      "`man -k word` searches all pages"
+    ],
+    "tests": ["The examples, the search, and that every topic is mentioned in `help`"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0079",
+    "title": "Macan understands thank you",
+    "description": "People talk to computers. When somebody types thanks, please, hello, sorry or good night, the shell does not say that the command was not found. Macan answers instead.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Works in several common spellings, and only when the whole line consists of it",
+      "A command or alias with that name wins"
+    ],
+    "tests": ["The words, an alias with the same name, a word in a longer line"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0080",
+    "title": "`morse` sends and receives",
+    "description": "Translates text to Morse code and back. `--play` shows it as light: the power lamp of the monitor blinks. No sound yet.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Letters, digits and punctuation, and a clear mark for everything else",
+      "`--play` can be stopped, and does not blink with reduced motion"
+    ],
+    "tests": ["SOS in both directions, unknown characters, the timing of the lamp"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0081",
+    "title": "Ctrl+F finds text in what is on the screen",
+    "description": "A small search field at the top right. Marks every match, jumps from one to the next with Enter and Shift+Enter, and shows how many there are. Escape closes it and returns to the prompt.",
+    "category": "terminal",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Only searches in the current tab, and also finds what has scrolled out of sight",
+      "The search of the browser is still there with a second Ctrl+F"
+    ],
+    "tests": ["Matches across colours, jumping in both directions, no match"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0082",
+    "title": "`column` lines things up",
+    "description": "Turns messy text into a table: `column -t -s , prices.csv`. Without options it fills the width of the terminal with columns, like `ls`.",
+    "category": "text",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Text to the left, numbers to the right with `--right`",
+      "Fields that are missing do not shift the rest"
+    ],
+    "tests": ["Tables, separators, filling the width, missing fields"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0083",
+    "title": "`slug` makes names for addresses",
+    "description": "`slug \"Nine Lives, Infinite Commands!\"` prints nine-lives-infinite-commands. Replaces accents, knows letters such as đ, ß and ł, and never starts or ends with a dash.",
+    "category": "developer",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "`--separator _`, and `--max 40` cuts between words",
+      "One name for every line of standard input"
+    ],
+    "tests": ["Accents, special letters, limits, text without any letters"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0084",
+    "title": "`dmesg` remembers how the machine started",
+    "description": "Shows the messages of the last start with their real times: what was loaded, how long it took, and what went wrong. The boot sequence and /var/log/boot.log use the same source.",
+    "category": "system",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "`--level warn` only shows problems",
+      "Also works when the boot sequence is switched off"
+    ],
+    "tests": ["The order and the times, the level, a start without a disk"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0085",
+    "title": "Two achievements for coming back: Regular and Furniture",
+    "description": "Regular is for visits on seven different days. Furniture is for thirty. Not in a row: nobody is punished for having a life.",
+    "category": "achievements",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Days are counted once, by the clock of the person", "Progress is visible"],
+    "tests": ["Several visits on one day, seven days with gaps, a change of the time zone"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0086",
+    "title": "The browser tab shows what is going on",
+    "description": "The title of the page says what runs in the current terminal tab, or where it is. When something finishes while the page is in the background, the title shows it until somebody looks.",
+    "category": "terminal",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Does not blink", "The icon stays the cat"],
+    "tests": ["Titles for a directory, a running command and a finished one in the background"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0087",
+    "title": "`case` changes how names are written",
+    "description": "Turns names from one style into another: camel, pascal, snake, kebab, constant and title. `case snake \"readCatFile\"` prints read_cat_file. Splits at capital letters, digits, dashes and spaces.",
+    "category": "developer",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Acronyms stay together: parseJSONFile becomes parse-json-file",
+      "`case --all` shows every style"
+    ],
+    "tests": ["A table of names and styles, acronyms, digits"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0088",
+    "title": "`last` shows when you were here",
+    "description": "A list of your visits with start and duration, newest first, and one line for the cat, who has never left. Reads from a real log on the disk that is written when the machine starts and stops.",
+    "category": "system",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Keeps the last 100 visits",
+      "Unfinished visits are marked as crashed or still here"
+    ],
+    "tests": ["Several visits, the limit, a visit without an end"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0089",
+    "title": "Macan notices impatience",
+    "description": "Reactions to the `interrupt` event: understanding for one Ctrl+C, curiosity about three in a row, and a short speech for somebody who presses it at an empty prompt.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Not more than one comment in five minutes"],
+    "tests": ["One, three in a row, the empty prompt, the pause"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0090",
+    "title": "`art` opens a small gallery",
+    "description": "Pictures made of characters, all drawn for Macanux: the machine room, a window with rain, a fish that knows too much. `art` shows one with a title and a date, `art --list` all of them.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Every picture fits into 60 columns, and has a description for screen readers",
+      "The pictures are files on the disk, in /usr/share/art"
+    ],
+    "tests": ["The size of every picture, titles, descriptions"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0091",
+    "title": "`nano` can show line numbers",
+    "description": "Alt+N switches them on and off, and the choice is remembered. Alt+G jumps to a line. Numbers scroll with the text and do not take part in copying.",
+    "category": "apps",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Works with wrapped lines", "`nano +12 file` opens a file at a line"],
+    "tests": ["The numbers for wrapped lines, jumping, the option for the start line"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0092",
+    "title": "`less` learns to number, to cut and to follow",
+    "description": "Three options from the original: `-N` for line numbers, `-S` to cut long lines and scroll sideways, and `+G` to start at the end. The keys N and S switch them while reading.",
+    "category": "apps",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Searching still finds text in lines that are cut"],
+    "tests": ["Every option, the keys, sideways scrolling"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0093",
+    "title": "`http` explains status codes",
+    "description": "`http 418` tells what the number means, when a server should use it, and what Macan thinks about it. `http not found` searches by text, and `http 4xx` lists a whole group.",
+    "category": "developer",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "All codes that are registered, with short explanations of our own",
+      "Works without a network, because it is only a list"
+    ],
+    "tests": ["Single codes, groups, searching, a number that does not exist"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0094",
+    "title": "`who` lists everybody who is logged in",
+    "description": "Shows one line for every terminal tab with its number, the directory and since when, and one for the cat on tty0, who logged in before there was a clock. `who am i` answers for this tab.",
+    "category": "system",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["`w` is an alias and also shows what each tab is doing"],
+    "tests": ["Several tabs, a running command, `who am i`"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0095",
+    "title": "Macan yawns before he falls asleep, and stretches afterwards",
+    "description": "Two new poses with animations drawn like the others: a yawn with a very large mouth, and a stretch. They are used when he falls asleep by himself, when he wakes up, and now and then when nothing happens.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "The sprites follow the rules of the others and pass their tests",
+      "The pictures of the brand are not affected"
+    ],
+    "tests": ["The order of poses when falling asleep and when waking up"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0096",
+    "title": "`nano` keeps a draft when the page closes by accident",
+    "description": "Unsaved text is kept in ~/.cache/nano while it is being written. When the same file is opened again, nano offers to continue where it stopped. Saving or throwing away removes the draft.",
+    "category": "apps",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Drafts never overwrite a file by themselves",
+      "A file that has changed meanwhile is mentioned"
+    ],
+    "tests": ["Continue, throw away, a file that has changed"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0097",
+    "title": "`mktemp` finds a name nobody uses",
+    "description": "Creates an empty file in /tmp and prints its name. `--directory` creates a directory, and a template such as notes.XXXX decides what it looks like.",
+    "category": "filesystem",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Never overwrites something that exists",
+      "/tmp is empty after a reboot, as it should be"
+    ],
+    "tests": ["Files, directories, templates, too few X"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0098",
+    "title": "`nato` spells things out",
+    "description": "Spells text with the alphabet that is used on the radio: `nato cat` prints Charlie Alfa Tango. `--macan` uses his alphabet, which he has made up himself and in which many words mean fish.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Digits and common signs have names as well", "Reads from standard input"],
+    "tests": ["Letters, digits, unknown characters, both alphabets have every letter"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0099",
+    "title": "`passwd` cannot change what the cat has changed already",
+    "description": "Asks for the old password, and explains why it is wrong. There are no accounts in Macanux, and the command makes that clear at the end. Whatever somebody types here is never stored or shown.",
+    "category": "fun",
+    "priority": 4,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "The text says that this machine has no passwords",
+      "Nothing that was typed reaches the history, the disk or the log"
+    ],
+    "tests": ["The conversation, and that the input is nowhere to be found afterwards"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0100",
+    "title": "Two achievements about style: Interior Designer and Purist",
+    "description": "Interior Designer is for trying every theme. Purist is for switching off all effects and running ten commands like that.",
+    "category": "achievements",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Interior Designer counts new themes by itself",
+      "Purist does not count when reduced motion comes from the device"
+    ],
+    "tests": ["Both conditions, and the cases that do not count"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0101",
+    "title": "The second of nine lives can be found",
+    "description": "The next chapter of the story, in `src/story/chapters/life-2.ts`, with everything that leads to it: files on the disk, a puzzle that is fair, and a command or place that is not in any list. This file is public, so the puzzle itself is not described here.",
+    "category": "story",
+    "priority": 2,
+    "dependencies": [],
+    "complexity": "large",
+    "acceptance": [
+      "Can be solved with what is on the disk, and with commands that are explained in the manual",
+      "`lives` gives one hint after the first life was found",
+      "Existing disks get the new files without losing changes"
+    ],
+    "tests": [
+      "The way to the solution step by step, and that nothing gives it away: help, Tab, find and grep on the usual places"
+    ],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0102",
+    "title": "The digital rain has settings",
+    "description": "`matrix --speed slow`, `--density low`, `--cat off` and `--text \"WAKE UP\"`, which hides a text in the rain that can only be read for a moment.",
+    "category": "fun",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "The keys + and - change the speed while it rains",
+      "The last settings are remembered"
+    ],
+    "tests": ["The options, and that the text appears in one row and disappears again"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0103",
+    "title": "`rot13` hides the end of the film",
+    "description": "Moves every letter by 13 places. The same command brings it back. `--by 9` moves by another distance.",
+    "category": "fun",
+    "priority": 4,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Leaves digits, punctuation and other alphabets alone",
+      "Reads files or standard input"
+    ],
+    "tests": ["There and back, other distances, characters that stay"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0104",
+    "title": "The machine can have your name",
+    "description": "`hostname nebula` changes the name of the machine, in the prompt, in `neofetch` and in /etc/hostname. `hostname --reset` brings back macanux. The user can be renamed the same way with `whoami --set`.",
+    "category": "system",
+    "priority": 4,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Only letters, digits and dashes, up to 24 characters",
+      "Survives a reload and is part of a backup"
+    ],
+    "tests": ["The prompt, the file, names that are not allowed, the way back"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0105",
+    "title": "`secrets` tells how many there are, and nothing else",
+    "description": "Shows how many of the hidden things in Macanux have been found, as small lights that are on or off. No names, no hints for what is missing. Macan claims that the number is wrong.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "Counts lives, hidden achievements and hidden commands",
+      "New secrets are counted by themselves"
+    ],
+    "tests": [
+      "The numbers at the beginning and after finding something, and that nothing is given away"
+    ],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0106",
+    "title": "Thousands of lines scroll smoothly on a phone",
+    "description": "The scrollback keeps 2,000 lines, and all of them are in the page. Lines that nobody can see should cost nothing: blocks of lines with `content-visibility`, and a measurement that proves that it helps.",
+    "category": "performance",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Searching with the browser, selecting and copying still work across all lines",
+      "Printing 2,000 lines takes less than 100 milliseconds of script on a slow device"
+    ],
+    "tests": [
+      "A browser test with 2,000 lines that measures it, and one for selecting across blocks"
+    ],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0107",
+    "title": "Screen readers hear the new output, and only that",
+    "description": "The log is announced politely, but long output takes minutes to listen to. Announce the first lines, then how many follow, and let people walk through the rest line by line. The sprites and the bars have a text that says the same.",
+    "category": "accessibility",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "The output of `neofetch`, `macan` and `ls -l` makes sense without seeing it",
+      "Nothing is announced twice"
+    ],
+    "tests": ["The text that is announced for short, long and drawn output"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0108",
+    "title": "There is mail",
+    "description": "`mail` reads /var/mail/anjo. New messages arrive over time: from the system, from Macan, and from an address that does not exist. They depend on what somebody has done, and not on a calendar that has to be followed.",
+    "category": "story",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "`mail` lists, `mail 2` reads, `mail --delete 2` deletes",
+      "A line at the start says when there is something new",
+      "At least eight messages, each with a condition"
+    ],
+    "tests": ["The conditions, reading, deleting, that no message arrives twice"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0109",
+    "title": "Macan has seen how you work",
+    "description": "Reactions that look at the last ten commands: the same one again and again, only `ls` and `cd` in circles, or a long pipe that works at the first try. He is impressed by the last one, although he denies it.",
+    "category": "macan",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["Uses the history of the tab, and not more than one comment in ten minutes"],
+    "tests": ["Circles, repetition, the pipe"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0110",
+    "title": "`csv` reads tables properly",
+    "description": "Understands quotes, commas inside of quotes and line breaks inside of fields. `csv file` shows a table, `csv file 2,4` some columns, `--where \"price>3\"` some rows, and `--json` turns it into JSON.",
+    "category": "text",
+    "priority": 3,
+    "dependencies": ["MX-0082"],
+    "complexity": "medium",
+    "acceptance": [
+      "Finds out by itself whether the separator is a comma, a semicolon or a tab",
+      "The first line is the header, unless `--no-header` is given"
+    ],
+    "tests": ["Quotes, separators, columns by name and number, conditions, JSON"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0111",
+    "title": "Every theme is proven to be readable",
+    "description": "A test that goes through all themes and all colours that are used for text, and compares their contrast with WCAG 2.2: 4.5 for text, 3 for large text and symbols. Themes that fail are corrected, and new ones are checked automatically.",
+    "category": "accessibility",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["The decorative colours are listed with the reason why they do not need it"],
+    "tests": ["The test itself, with one pair that fails on purpose"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0112",
+    "title": "A machine that does nothing costs nothing",
+    "description": "Find out what still runs when nobody touches anything: timers, animations, observers. In a hidden tab nothing may run except for the clock of the system. Put the result into docs/ARCHITECTURE.md.",
+    "category": "performance",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "No animation frame is requested in a hidden tab",
+      "In a visible tab, script takes less than one percent of the time"
+    ],
+    "tests": ["A browser test that counts timers and frames for five seconds, visible and hidden"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0113",
+    "title": "The grammar of the shell is written down",
+    "description": "docs/SHELL.md describes what the shell of Macanux understands and where it differs from bash: words, quotes, expansion, pipes, redirection, control and exit status. Made from the same text as `man shell`.",
+    "category": "docs",
+    "priority": 4,
+    "dependencies": ["MX-0078"],
+    "complexity": "medium",
+    "acceptance": [
+      "Every example is run by a test",
+      "Differences to bash have a section of their own"
+    ],
+    "tests": ["The examples of the page"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0114",
+    "title": "Macan leaves paw prints",
+    "description": "Rarely, and only when nobody is typing, he leaves the status bar and walks across the text. For a while there are paw prints between the lines, which fade like an old picture on the tube.",
+    "category": "macan",
+    "priority": 4,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "Never covers a line that is being typed, and never happens in apps",
+      "Off with reduced motion and when comments are off"
+    ],
+    "tests": ["When it may happen and when not, and that the prints disappear"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0115",
+    "title": "Two achievements for Snake: Long Cat and Nine Lives Left",
+    "description": "Long Cat is for a length of 40. Nine Lives Left is hidden and for ending a game with exactly nine points, nine times.",
+    "category": "achievements",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": ["The game reports its length together with the score", "Works on every level"],
+    "tests": ["Both conditions, and that other games do not count"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0116",
+    "title": "`keys` shows every shortcut",
+    "description": "A table of all keys that the terminal and the apps understand, made from the same lists that handle them, so that it cannot be wrong. On a phone it explains the row of keys instead.",
+    "category": "terminal",
+    "priority": 3,
+    "dependencies": ["MX-0078"],
+    "complexity": "small",
+    "acceptance": [
+      "Also opens with F1, also inside of apps, where it starts with the keys of that app"
+    ],
+    "tests": ["That every key in the lists appears in the table"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0117",
+    "title": "Tabs can be moved",
+    "description": "Drag a tab to another place in the bar, or use Alt+Shift with the arrow keys. The numbers follow the order.",
+    "category": "terminal",
+    "priority": 4,
+    "dependencies": ["MX-0076"],
+    "complexity": "medium",
+    "acceptance": [
+      "Works with touch without starting to scroll",
+      "A screen reader hears the new position"
+    ],
+    "tests": ["Moving with keys, moving with the pointer, the numbers afterwards"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0118",
+    "title": "There is more to read on the disk",
+    "description": "More files for people who look around: notes in Documents, a recipe, a letter that was never sent, a log that gets strange in the middle. They are part of the world and never explain it. No secret is given away.",
+    "category": "story",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "small",
+    "acceptance": [
+      "At least eight new files, and none of them is only a joke",
+      "Existing disks get them without losing changes"
+    ],
+    "tests": ["That all of them are there after an update from the first version"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0119",
+    "title": "Things fall off the status bar",
+    "description": "Once in a while Macan sits next to the clock, looks at you, and pushes it over the edge. It falls, bounces, and is back in its place after a few seconds. He shows no regret.",
+    "category": "macan",
+    "priority": 4,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "At most once a day, and never while somebody types",
+      "The time can still be read by a screen reader"
+    ],
+    "tests": ["The conditions, and that everything is back in its place afterwards"],
+    "version": "0.2.0"
+  },
+  {
+    "id": "MX-0120",
+    "title": "Text can be copied on a phone without a fight",
+    "description": "A long press selects a line, handles extend it, and a small menu offers to copy it or to put it on the prompt. The keyboard stays closed while somebody selects.",
+    "category": "terminal",
+    "priority": 3,
+    "dependencies": [],
+    "complexity": "medium",
+    "acceptance": [
+      "The normal selection of the phone still works inside of the menu",
+      "A tap somewhere else ends it"
+    ],
+    "tests": ["A browser test with touch: selecting, copying, putting it on the prompt"],
+    "version": "0.2.0"
+  }
+]
