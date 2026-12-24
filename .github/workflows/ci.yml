@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+    permissions:
+      contents: read
+
+  deploy:
+    needs: checks
+    # GitHub Pages is only there for public repositories.
+    if: github.event_name == 'push' && github.event.repository.visibility == 'public'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT_MACANUX: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MACANUX }}

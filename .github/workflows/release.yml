@@ -1,0 +1,41 @@
+# Builds the files for a release and attaches them. `npm run release` creates the release.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+    permissions:
+      contents: read
+
+  files:
+    name: Attach the files
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          name="macanux-${TAG#v}"
+          mv dist "$name"
+          zip --quiet --recurse-paths "$name.zip" "$name"
+          sha256sum "$name.zip" > "$name.zip.sha256"
+          gh release upload "$TAG" "$name.zip" "$name.zip.sha256" --clobber

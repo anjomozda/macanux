@@ -1,0 +1,30 @@
+name: Something is broken
+description: It did something it should not do, or did nothing at all.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you type, what did you expect, and what did you get?
+    validations:
+      required: true
+  - type: textarea
+    id: system
+    attributes:
+      label: Your machine
+      description: Run `sysinfo` in Macanux and paste what it says.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again?
+      options:
+        - Every time
+        - Sometimes
+        - Only once
+        - Only when the cat is watching
+    validations:
+      required: true

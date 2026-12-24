@@ -1,0 +1,94 @@
+# Builds main once and puts the same files on both addresses. Called after the checks.
+name: Deploy
+
+on:
+  workflow_call:
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT_MACANUX:
+        required: false
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The daily train calls this with the commit it started from. Its work is on main now.
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist
+          include-hidden-files: false
+          retention-days: 3
+
+  pages:
+    name: GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  firebase:
+    name: macanux.web.app
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MACANUX }}
+    steps:
+      - name: Say why it is left out
+        if: env.ACCOUNT == ''
+        run: echo "::notice title=Firebase::There is no FIREBASE_SERVICE_ACCOUNT_MACANUX secret, so only GitHub Pages was updated. docs/DEVELOPMENT.md explains how to add it."
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.ACCOUNT != ''
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            firebase.json
+            .firebaserc
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: env.ACCOUNT != ''
+        with:
+          name: site
+          path: dist
+      - uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
+        if: env.ACCOUNT != ''
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MACANUX }}
+          projectId: macanux
+          channelId: live
+          firebaseToolsVersion: 15.24.0

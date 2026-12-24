@@ -1,0 +1,40 @@
+# Looks for known vulnerabilities and outdated packages once a week. It changes nothing:
+# updates go through a pull request like every other risky change.
+name: Dependencies
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  look:
+    name: Look for problems
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - id: look
+        run: node scripts/dependencies.ts --out dependencies.md
+      - if: steps.look.outputs.vulnerable == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list --label dependencies --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue edit "$open" --body-file dependencies.md
+          else
+            gh issue create --title "Dependencies need an update" --label dependencies --body-file dependencies.md
+          fi

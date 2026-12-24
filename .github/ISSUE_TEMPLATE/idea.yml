@@ -1,0 +1,18 @@
+name: An idea
+description: A command, a game, a secret, or something Macan should say.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Macanux be able to do?
+      description: For a command, show what you would type and what it would answer.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before you send it
+      options:
+        - label: It is not in ROADMAP.md or roadmap/backlog yet
+          required: true

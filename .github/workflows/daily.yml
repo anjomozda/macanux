@@ -1,0 +1,108 @@
+# Brings a few finished tasks from the next branch to main, every day.
+# docs/AUTOMATION.md explains it. To pause it, set the repository variable TRAIN_STATUS to
+# "paused" (no more scheduled runs) or "stopped" (no runs at all).
+name: Daily
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+    # Only does something when the first run could not reach the goal of the day.
+    - cron: '41 16 * * *'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: How many tasks. Empty means whatever is missing for today
+        type: string
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+env:
+  TZ: Europe/Belgrade
+
+jobs:
+  # Runs the code of the tasks, and may therefore only read.
+  prepare:
+    name: Check finished tasks
+    if: >-
+      github.ref == 'refs/heads/main' && vars.TRAIN_STATUS != 'stopped' &&
+      (github.event_name == 'workflow_dispatch' || vars.TRAIN_STATUS != 'paused')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.land.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - id: land
+        env:
+          COUNT: ${{ inputs.count }}
+        run: npm run train -- land --out train ${COUNT:+--count "$COUNT"}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.land.outputs.changed == 'true'
+        with:
+          name: train
+          path: train
+          retention-days: 7
+
+  # May write, and therefore never runs the code of the tasks. It looks at the result again.
+  publish:
+    name: Publish
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true' && vars.TRAIN_STATUS != 'stopped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      landed: ${{ steps.publish.outputs.landed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: train
+          path: train
+      - id: publish
+        run: node automation/train.ts publish --from train
+      - name: Ask for help when work runs out or a task keeps failing
+        if: steps.publish.outputs.attention == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list --label train --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file train/summary.md
+          else
+            gh issue create --title "The train needs you" --label train --body-file train/summary.md
+          fi
+
+  deploy:
+    needs: publish
+    if: needs.publish.outputs.landed > 0
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT_MACANUX: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MACANUX }}
