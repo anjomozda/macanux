@@ -9,6 +9,8 @@ export interface ExpansionContext {
   variable(name: string): string | undefined;
   /** Runs `$(...)` and returns what it printed. */
   substitute(source: string): Promise<string>;
+  /** Leaves `*`, `?` and `[` alone. */
+  literal?: boolean;
 }
 
 /** A piece of a field. Only unquoted pieces may act as glob patterns. */
@@ -89,6 +91,7 @@ async function splitFields(parts: WordPart[], context: ExpansionContext): Promis
 
 function glob(field: Piece[], context: ExpansionContext): string[] {
   const literal = field.map((piece) => piece.text).join('');
+  if (context.literal) return [literal];
   if (!field.some((piece) => piece.active && /[*?[]/.test(piece.text))) return [literal];
   // A quoted star is just a star: putting it in brackets makes it match only itself.
   const pattern = field

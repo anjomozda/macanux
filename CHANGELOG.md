@@ -4,6 +4,12 @@ All notable changes to Macanux are written down here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `calc` works out what you type.
+
 ## [0.1.0] First Life, 2026-12-24
 
 ### Added

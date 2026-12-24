@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 74 commands, not counting the ones nobody talks about.
+Macanux has 75 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -89,6 +89,14 @@ Reading and slicing text.
 | `tail [options] [file...]` | print the last lines | `tail -2 /var/log/cat.log` | 0.1.0 |
 | `uniq [options] [file]` | drop lines that repeat the one before | `sort -t , -k 3 Documents/groceries.csv \| uniq -c` | 0.1.0 |
 | `wc [options] [file...]` | count lines, words and characters | `wc welcome.txt` | 0.1.0 |
+
+## utilities
+
+Everyday tools.
+
+| Command | What it does | Try | Since |
+| --- | --- | --- | --- |
+| `calc [expression...]` | work something out | `calc 2 * (3 + 4)` | 0.2.0 |
 
 ## macan
 

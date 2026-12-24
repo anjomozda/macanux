@@ -123,6 +123,8 @@ export interface CommandDefinition<F extends FlagSpecs> {
   flags?: F;
   /** Unknown flags are passed on as ordinary arguments, as `echo` does. */
   passthrough?: boolean;
+  /** A star stays a star instead of becoming a list of files, so `calc 2 * 3` works. */
+  literal?: boolean;
   examples: readonly Example[];
   /** What Macan has to say about it. Printed at the end of the manual page. */
   macan?: string;

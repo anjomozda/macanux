@@ -201,7 +201,10 @@ export class Shell {
     let substituted: number = STATUS.ok;
     try {
       const expansion = this.#expansion(io, (status) => (substituted = status));
-      const words = await expandWords(command.words, expansion);
+      const words = await expandWords(command.words, {
+        ...expansion,
+        literal: this.#isLiteral(command),
+      });
       const assignments: [string, string][] = [];
       for (const { name, value } of command.assignments) {
         assignments.push([name, await expandToString(value, expansion)]);
@@ -220,6 +223,13 @@ export class Shell {
     } finally {
       for (const file of files) file.close();
     }
+  }
+
+  /** Whether this command wants its words without any files in the place of stars. */
+  #isLiteral({ words }: SimpleCommand): boolean {
+    const [part, ...rest] = words[0]?.parts ?? [];
+    if (part?.kind !== 'text' || rest.length > 0) return false;
+    return this.system.commands.get(part.value)?.literal ?? false;
   }
 
   /** `NAME=value command` sets the variable for that one command only. */

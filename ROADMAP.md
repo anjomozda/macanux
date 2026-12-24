@@ -8,7 +8,7 @@ Macanux has nine lives before it is finished. Every version from 0.1 to 0.9 is o
 
 | Milestone | Planned for | Progress | Tasks |
 | --- | --- | --- | --- |
-| 0.2.0 Second Life | January 2027 | `░░░░░░░░░░░░░░░░░░░░` | 0 of 120 |
+| 0.2.0 Second Life | January 2027 | `░░░░░░░░░░░░░░░░░░░░` | 1 of 120 |
 | 0.3.0 Third Life | February 2027 | `░░░░░░░░░░░░░░░░░░░░` | 0 of 30 |
 
 <!-- progress:end -->
