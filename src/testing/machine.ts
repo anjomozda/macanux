@@ -1,4 +1,4 @@
-import { seededRng } from '../core/random.ts';
+import { seededRng, type Rng } from '../core/random.ts';
 import { TEST_HOST, type Host } from '../core/host.ts';
 import { System } from '../core/system.ts';
 import { MemoryStorage, type Storage } from '../storage/index.ts';
@@ -48,13 +48,13 @@ const NOBODY: Input = { isTTY: true, read: async () => null };
 
 /** A complete Macanux without a screen: real disk, real commands, predictable time and luck. */
 export async function createMachine(
-  options: { storage?: Storage; host?: Partial<Host>; now?: number } = {},
+  options: { storage?: Storage; host?: Partial<Host>; now?: number; rng?: Rng } = {},
 ): Promise<Machine> {
   let now = options.now ?? NOON;
   const system = await System.create({
     storage: options.storage ?? new MemoryStorage(),
     now: () => now,
-    rng: seededRng(9),
+    rng: options.rng ?? seededRng(9),
     host: { ...TEST_HOST, ...options.host },
   });
   system.ready();
