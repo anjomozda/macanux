@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 78 commands, not counting the ones nobody talks about.
+Macanux has 79 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -113,6 +113,7 @@ The cat.
 | `nap` | send the cat to bed | `nap` | 0.1.0 |
 | `pet [whom]` | pet the cat | `pet` | 0.1.0 |
 | `play [toy]` | play with the cat | `play` | 0.1.0 |
+| `purr` | put the cat to use as background noise | `purr` | 0.2.0 |
 | `wake` | wake the cat up | `nap && wake` | 0.1.0 |
 
 ## fun
