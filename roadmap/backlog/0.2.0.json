@@ -631,7 +631,7 @@
     "description": "`hex 255` prints ff. `hex file.bin` prints a dump with offset, bytes and readable characters, and `--decode` turns hexadecimal text back into bytes. The dump is dimmed where nothing interesting happens.",
     "category": "developer",
     "priority": 3,
-    "dependencies": [],
+    "dependencies": ["MX-0006"],
     "complexity": "medium",
     "acceptance": [
       "`--length` and `--skip` choose a part of the file",
@@ -661,7 +661,7 @@
     "description": "Prints the SHA-256 checksum of files or standard input, using the cryptography of the browser. `--check` reads a list of checksums and tells which files are still the same. `sha1sum` and `sha512sum` are aliases.",
     "category": "filesystem",
     "priority": 3,
-    "dependencies": [],
+    "dependencies": ["MX-0006"],
     "complexity": "small",
     "acceptance": [
       "The same format as on Linux, so that both can check each other's lists",
@@ -895,7 +895,7 @@
   {
     "id": "MX-0060",
     "title": "`friendship` tells you where you stand",
-    "description": "Ten levels, from stranger to staff member. Shows the current one, what he thinks of you, what you did together and since when. The next level is a mystery with one hint.",
+    "description": "He keeps count of everything, and the levels have had names from the beginning. This shows your level, what he thinks of you, what you did together and since when. The next level is a mystery with one hint.",
     "category": "macan",
     "priority": 3,
     "dependencies": [],
@@ -1067,18 +1067,18 @@
   },
   {
     "id": "MX-0072",
-    "title": "`!!` repeats the last command",
-    "description": "Shorthand from the history, as in bash: `!!` for the last line, `!42` for one with a number, `!gre` for the last one that starts like that, and `!$` for the last word of the last line. The line that results is shown before it runs.",
+    "title": "`!$` repeats the last word you typed",
+    "description": "`!!`, `!42` and `!gre` bring back whole lines already. This adds their parts: `!$` for the last word of the last line, `!*` for everything after its command, and `^tuna^fish` that runs it again with one word replaced by another. The line that results is shown before it runs.",
     "category": "terminal",
     "priority": 3,
     "dependencies": [],
     "complexity": "medium",
     "acceptance": [
       "Not inside of single quotes, and not in scripts",
-      "`sudo !!` works, and the cat has an opinion about it",
-      "Tab expands it without running it"
+      "`sudo !!` gets a remark from the cat",
+      "Tab expands all of them without running the line"
     ],
-    "tests": ["Every form, quotes, a number that does not exist, scripts"],
+    "tests": ["Every form, quotes, an empty history, a word that is not in the last line, scripts"],
     "version": "0.2.0"
   },
   {
