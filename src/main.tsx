@@ -12,7 +12,7 @@ import { Panic } from './ui/power/Panic.tsx';
 
 /** Only one browser tab may write to the disk. The lock is free again when that tab closes. */
 async function claimDisk(storage: Storage): Promise<Storage> {
-  if (!storage.durable || !('locks' in navigator)) return storage;
+  if (storage.problem || !('locks' in navigator)) return storage;
   const claimed = await new Promise<boolean>((resolve) => {
     void navigator.locks.request('macanux-disk', { ifAvailable: true }, (lock) => {
       resolve(lock !== null);

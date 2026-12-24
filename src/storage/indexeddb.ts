@@ -18,7 +18,6 @@ const completed = (transaction: IDBTransaction): Promise<void> =>
   });
 
 export class IndexedDbStorage implements Storage {
-  readonly durable = true;
   readonly #db: IDBDatabase;
 
   private constructor(db: IDBDatabase) {

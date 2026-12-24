@@ -36,14 +36,9 @@ export function bootSteps(system: System, input: string): BootStep[] {
   return [
     { text: 'Loading Macanux kernel', detail: `v${version}`, wait: 260 },
     { text: 'Checking virtual memory', detail: memory, wait: 220 },
-    storage.durable
-      ? { text: 'Mounting filesystem', detail: size, wait: 260 }
-      : {
-          text: 'Mounting filesystem',
-          detail: 'in memory only, nothing will be saved',
-          wait: 700,
-          warning: true,
-        },
+    storage.problem
+      ? { text: 'Mounting filesystem', detail: 'nothing will be saved', wait: 700, warning: true }
+      : { text: 'Mounting filesystem', detail: size, wait: 260 },
     {
       text: 'Loading terminal environment',
       detail: plural(commands.list().length, 'command'),

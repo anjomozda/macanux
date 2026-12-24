@@ -5,7 +5,7 @@ import type { Storage, StoreName } from './types.ts';
  * two machines writing to the same disk would undo each other's work.
  */
 export class ReadOnlyStorage implements Storage {
-  readonly durable = false;
+  readonly problem = 'Macanux is already open in another tab. Nothing is saved in this one.';
   readonly #source: Storage;
 
   constructor(source: Storage) {

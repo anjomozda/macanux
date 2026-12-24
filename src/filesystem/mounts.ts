@@ -58,7 +58,7 @@ function mountProc(fs: FileSystem, system: System): void {
   });
   fs.mountDevice('/proc/diskinfo', {
     read: () =>
-      `used\t: ${fs.used}\ncapacity: ${fs.capacity}\nsaved\t: ${system.storage.durable ? 'yes' : 'no'}\n`,
+      `used\t: ${fs.used}\ncapacity: ${fs.capacity}\nsaved\t: ${system.storage.problem ? 'no' : 'yes'}\n`,
   });
   fs.asRoot(() => fs.mkdir('/proc/1', { volatile: true }));
   fs.mountDevice('/proc/1/cmdline', { read: () => 'macan --lives=9 --do-not-disturb\n' });

@@ -8,8 +8,8 @@ export interface WriteBatch {
 
 /** Where everything that survives a reload is kept. */
 export interface Storage {
-  /** False when the browser refused a database and data only lives until the tab closes. */
-  readonly durable: boolean;
+  /** Why nothing survives closing the tab, for humans. Missing when everything is saved. */
+  readonly problem?: string;
   get<T>(store: StoreName, key: string): Promise<T | undefined>;
   all<T>(store: StoreName): Promise<T[]>;
   write(store: StoreName, batch: WriteBatch): Promise<void>;

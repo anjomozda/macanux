@@ -2,7 +2,7 @@ import type { Storage, StoreName, WriteBatch } from './types.ts';
 
 /** Storage without a database: tests, and browsers that deny IndexedDB. */
 export class MemoryStorage implements Storage {
-  readonly durable = false;
+  readonly problem = 'This browser does not let me save anything.';
   readonly #stores: Record<StoreName, Map<string, unknown>> = {
     kv: new Map(),
     inodes: new Map(),

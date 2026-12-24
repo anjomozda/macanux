@@ -28,9 +28,9 @@ export default defineCommand({
       ['Disk used', `${humanSize(fs.used)} of ${humanSize(fs.capacity)}`],
       [
         'Files saved',
-        storage.durable
-          ? 'yes, in this browser'
-          : style.warning('no, only until you close this tab'),
+        storage.problem
+          ? style.warning('no, only until you close this tab')
+          : 'yes, in this browser',
       ],
       [
         'Browser quota',

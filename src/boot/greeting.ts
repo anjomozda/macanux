@@ -22,7 +22,7 @@ export function greeting(system: System, columns: number): string {
     '',
     // The word is a link, so that it can also be tapped.
     motd.replace("'help'", ansi.command('help', ansi.bright("'help'"))),
-    ...(storage.durable ? [] : [ansi.warning('This browser does not let me save anything.')]),
+    ...(storage.problem ? [ansi.warning(storage.problem)] : []),
     '',
     '',
   ].join('\n');
