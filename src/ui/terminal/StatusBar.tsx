@@ -13,7 +13,7 @@ export function StatusBar() {
 
   return (
     <div className={css.bar}>
-      <div className={css.tabs} role="tablist" aria-label="Terminal tabs">
+      <div className={css.tabs} role="group" aria-label="Terminal tabs">
         {open.map((session, index) => (
           <Tab
             key={session.id}
@@ -67,8 +67,7 @@ function Tab({
     <span className={css.tab} data-selected={selected}>
       <button
         type="button"
-        role="tab"
-        aria-selected={selected}
+        aria-current={selected}
         title={`${title} (Alt+${index + 1})`}
         onClick={() => sessions.activate(session)}
         onAuxClick={(event) => event.button === 1 && sessions.close(session)}

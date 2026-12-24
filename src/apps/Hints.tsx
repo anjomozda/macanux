@@ -18,8 +18,7 @@ export function Hints({ hints }: { hints: readonly Hint[] }) {
           onPointerDown={(event) => event.preventDefault()}
           onClick={run}
         >
-          {keys && <kbd>{keys}</kbd>}
-          {label && <span>{label}</span>}
+          {keys && <kbd>{keys}</kbd>} {label && <span>{label}</span>}
         </button>
       ))}
     </div>

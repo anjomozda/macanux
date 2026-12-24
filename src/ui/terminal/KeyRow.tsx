@@ -16,8 +16,8 @@ const insert = (text: string, name: string): Key => ({
 });
 
 const KEYS: readonly Key[] = [
-  { label: 'tab', name: 'Complete', press: ({ editor }) => editor.tab() },
-  { label: '^C', name: 'Stop', press: (session) => session.interrupt() },
+  { label: 'tab', name: 'Tab, complete', press: ({ editor }) => editor.tab() },
+  { label: '^C', name: '^C, stop', press: (session) => session.interrupt() },
   { label: '↑', name: 'Previous command', press: ({ editor }) => editor.history('older') },
   { label: '↓', name: 'Next command', press: ({ editor }) => editor.history('newer') },
   { label: '←', name: 'Left', press: ({ editor }) => editor.move('left') },
@@ -30,7 +30,7 @@ const KEYS: readonly Key[] = [
 
 const END: Key = {
   label: '^D',
-  name: 'End of text',
+  name: '^D, end of text',
   press: (session) => session.endOfFile(),
 };
 
