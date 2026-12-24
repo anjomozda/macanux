@@ -4,6 +4,7 @@ import {
   lazy,
   Suspense,
   useEffect,
+  useLayoutEffect,
   type ComponentType,
   type ReactNode,
 } from 'react';
@@ -29,6 +30,13 @@ export function AppHost({
 }) {
   const App = apps.get(app.id);
   const close = () => app.close();
+
+  // The terminal behind the app is inert now, but Safari lets its line keep the focus until the
+  // next frame, and with it the first key that was meant for the app.
+  useLayoutEffect(() => {
+    const focused = document.activeElement;
+    if (focused instanceof HTMLElement && focused.closest('[inert]')) focused.blur();
+  }, []);
 
   useEffect(() => {
     if (!active) return;
