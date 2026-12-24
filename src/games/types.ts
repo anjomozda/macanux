@@ -21,7 +21,7 @@ export interface Frame {
   width: number;
   height: number;
   /** Resolves a theme colour such as `green`. */
-  color(name: string): string;
+  color: (name: string) => string;
   /** Seconds since the game was opened, for small animations. */
   time: number;
   reducedMotion: boolean;
