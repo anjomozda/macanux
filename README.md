@@ -28,6 +28,10 @@
 </p>
 
 ```text
+█▄ ▄█ ▄▀▀▄ ▄▀▀▀ ▄▀▀▄ █▄ █ █▄ ▄█ ▀▄ ▄▀
+█ ▀ █ █▄▄█ █    █▄▄█ █ ▀█ █▄ ▄█   █
+█   █ █  █ ▀▄▄▄ █  █ █  █ ▀▄▄▄▀ ▄▀ ▀▄
+
 anjo@macanux:~$ cta welcome.txt
 msh: cta: command not found. Did you mean 'cat'?
 macan> That was either a typo or a spell. Neither worked.
@@ -194,8 +198,8 @@ Ideas, bug reports and pull requests are welcome, also small ones. Start with
 Made by [Anjo](https://github.com/anjomozda). Supervised by Macan.
 
 The letters are [JetBrains Mono](https://www.jetbrains.com/lp/mono/) and
-[VT323](https://fonts.google.com/specimen/VT323), both under the SIL Open Font License. The logo,
-the sprites and the sounds he makes are original. Macanux is not Linux. It only grew up next to it.
+[VT323](https://fonts.google.com/specimen/VT323), both under the SIL Open Font License. The logo
+and the sprites are original. Macanux is not Linux. It only grew up next to it.
 
 Released under the [MIT license](LICENSE).
 
