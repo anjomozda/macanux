@@ -39,6 +39,10 @@
     "coverage": "vitest run --coverage",
     "e2e": "playwright test",
     "check": "node scripts/check.ts",
+    "docs": "node scripts/docs.ts",
+    "brand": "node scripts/brand/index.ts",
+    "train": "node automation/train.ts",
+    "release": "node scripts/release.ts",
     "prepare": "node scripts/setup-hooks.ts"
   },
   "dependencies": {
