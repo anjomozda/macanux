@@ -360,7 +360,7 @@
     "description": "Looks at the first bytes and not at the name: PNG, JPEG, GIF, PDF, ZIP, gzip, shell scripts, JSON, CSV, text in UTF-8, plain data, empty files, directories and devices. `cat` mentions it when a file is not text.",
     "category": "filesystem",
     "priority": 2,
-    "dependencies": [],
+    "dependencies": ["MX-0006"],
     "complexity": "medium",
     "acceptance": [
       "Shows width and height of PNG and GIF pictures",
@@ -391,7 +391,7 @@
     "description": "`tr a-z A-Z` makes everything loud, `tr -d 0-9` deletes digits, and `tr -s ' '` turns many spaces into one. Understands ranges, classes such as [:upper:] and escapes such as \\n.",
     "category": "text",
     "priority": 2,
-    "dependencies": [],
+    "dependencies": ["MX-0001"],
     "complexity": "medium",
     "acceptance": [
       "`--delete`, `--squeeze` and `--complement`",
@@ -463,7 +463,7 @@
     "description": "Compares two files line by line and prints the changes in unified format, with the removed lines in red and the new ones in green on a screen. Ends with status 1 when there are differences, so that scripts can use it.",
     "category": "filesystem",
     "priority": 2,
-    "dependencies": [],
+    "dependencies": ["MX-0006"],
     "complexity": "medium",
     "acceptance": [
       "Three lines of context, `--context` changes that, and `--brief` only tells whether they differ",
@@ -481,7 +481,7 @@
     "description": "Turns percent-encoding back into text. `--query` takes a whole address apart and lists the parameters, one in each line.",
     "category": "developer",
     "priority": 2,
-    "dependencies": [],
+    "dependencies": ["MX-0027"],
     "complexity": "small",
     "acceptance": [
       "A percent sign that means nothing is left alone, and reported",
