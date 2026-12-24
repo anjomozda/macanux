@@ -18,8 +18,9 @@ export function registerServiceWorker(onUpdate: () => void): () => boolean {
     };
     found();
     registration.addEventListener('updatefound', () => {
-      const { installing } = registration;
-      installing?.addEventListener('statechange', found);
+      const { installing, active } = registration;
+      // The very first version replaces nothing, no matter how quickly it takes over.
+      if (active) installing?.addEventListener('statechange', found);
     });
     const check = () => {
       if (!document.hidden && navigator.onLine) registration.update().catch(() => {});
