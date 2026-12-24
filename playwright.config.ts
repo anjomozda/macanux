@@ -22,7 +22,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run preview -- --port ${PORT} --strictPort --bypass-lock`,
     url: `http://localhost:${PORT}/`,
-    reuseExistingServer: !CI,
+    // A server that is still running could show an older build, and nobody would notice.
+    reuseExistingServer: false,
   },
   projects: [
     {
