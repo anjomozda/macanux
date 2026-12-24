@@ -1,0 +1,20 @@
+{
+  "timezone": "Europe/Belgrade",
+  "dailyTarget": 5,
+  "dailyMax": 7,
+  "maxAttempts": 3,
+  "lowStockDays": 3,
+  "branches": { "main": "main", "next": "next", "parked": "parked/" },
+  "author": {
+    "name": "Anjo",
+    "email": "178470929+anjomozda@users.noreply.github.com"
+  },
+  "allowed": ["src/", "tests/", "docs/", "public/"],
+  "generated": [
+    "roadmap/progress.json",
+    "CHANGELOG.md",
+    "README.md",
+    "ROADMAP.md",
+    "docs/commands.md"
+  ]
+}
