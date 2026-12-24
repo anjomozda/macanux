@@ -1,0 +1,169 @@
+.list {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: var(--edge-y) var(--edge-x);
+}
+
+.group {
+  color: var(--bright);
+  font-weight: 700;
+}
+
+.row + .group {
+  margin-top: var(--row);
+}
+
+.row {
+  display: grid;
+  align-items: center;
+  gap: 0 3ch;
+  grid-template-columns: 16ch minmax(26ch, max-content) minmax(0, 1fr);
+  padding: 2px 0 2px 2ch;
+}
+
+.row:focus-within {
+  background: linear-gradient(90deg, var(--raised), transparent 80ch);
+}
+
+.row:focus-within .title::before {
+  position: absolute;
+  margin-left: -2ch;
+  color: var(--bright);
+  content: '>';
+}
+
+.title {
+  color: var(--green);
+}
+
+.summary {
+  color: var(--muted);
+}
+
+.choices,
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: 100%;
+}
+
+.choices label,
+.switch span {
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0 1ch;
+}
+
+.choices [data-on='true'],
+.switch [data-on='true'] {
+  background: var(--green);
+  color: var(--background);
+  text-shadow: none;
+}
+
+.choices label:hover:not([data-on='true']),
+.switch:hover span:not([data-on='true']) {
+  color: var(--bright);
+}
+
+.choices input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choices label:has(:focus-visible) {
+  outline: 2px solid var(--bright);
+  outline-offset: 1px;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  gap: 1.5ch;
+}
+
+.number output {
+  color: var(--text);
+}
+
+.number input {
+  width: 20ch;
+  height: var(--row);
+  appearance: none;
+  cursor: pointer;
+}
+
+.number input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--dark);
+}
+
+.number input::-moz-range-track {
+  height: 2px;
+  background: var(--dark);
+}
+
+.number input::-webkit-slider-thumb {
+  width: 1.2ch;
+  height: calc(var(--row) - 4px);
+  margin-top: calc((var(--row) - 6px) / -2);
+  appearance: none;
+  background: var(--green);
+}
+
+.number input::-moz-range-thumb {
+  width: 1.2ch;
+  height: calc(var(--row) - 4px);
+  border: 0;
+  border-radius: 0;
+  background: var(--green);
+}
+
+@media (width < 760px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    padding: 8px 0 8px 2ch;
+  }
+
+  .choices {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .number {
+    grid-column: 1 / -1;
+  }
+
+  .number input {
+    flex: 1;
+  }
+
+  .summary {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (pointer: coarse) {
+  .choices label,
+  .switch span {
+    display: grid;
+    min-width: 44px;
+    min-height: 40px;
+    align-content: center;
+    text-align: center;
+  }
+
+  .number input {
+    height: 44px;
+  }
+
+  .number input::-webkit-slider-thumb {
+    width: 24px;
+    height: 32px;
+    margin-top: -15px;
+  }
+}
