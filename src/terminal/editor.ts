@@ -63,6 +63,11 @@ export class LineEditor {
     this.#set(text, text.length);
   }
 
+  /** The cursor was moved with a finger or the mouse. */
+  place(cursor: number): void {
+    this.state.set((state) => ({ ...state, cursor, completion: undefined }));
+  }
+
   move(motion: Motion): void {
     const { text, cursor } = this.state.get();
     const targets: Record<Motion, () => number> = {

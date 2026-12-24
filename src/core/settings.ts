@@ -77,7 +77,7 @@ export const SETTINGS = {
     choices: ['auto', 'full', 'fast', 'off'],
     group: 'Motion',
     title: 'Boot sequence',
-    summary: 'auto shows all of it once and a short one afterwards',
+    summary: 'auto is short when you come back and complete after a reboot',
   },
   cursor: {
     type: 'choice',

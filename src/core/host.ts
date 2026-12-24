@@ -18,6 +18,8 @@ export interface Host {
   toggleFullscreen(): Promise<boolean>;
   /** Loads the page again. */
   reload(): void;
+  /** Installs a new version that has been downloaded. False when there is none. */
+  update(): boolean;
 }
 
 export interface PickedFile {
@@ -40,6 +42,7 @@ export const TEST_HOST: Host = {
   pick: async () => [],
   toggleFullscreen: async () => true,
   reload: () => {},
+  update: () => false,
 };
 
 const BROWSERS: readonly [pattern: RegExp, name: string][] = [
@@ -69,7 +72,7 @@ export function platformName(userAgent: string): string {
   return 'something unusual';
 }
 
-export function browserHost(): Host {
+export function browserHost(update: () => boolean = () => false): Host {
   const { userAgent, language, hardwareConcurrency } = navigator;
   return {
     browser: browserName(userAgent),
@@ -104,6 +107,7 @@ export function browserHost(): Host {
       return true;
     },
     reload: () => location.reload(),
+    update,
   };
 }
 

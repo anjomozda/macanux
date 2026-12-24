@@ -131,7 +131,8 @@ export class Session implements Tty {
       this.#running = undefined;
       this.#reader = undefined;
     }
-    this.#showPrompt();
+    // After a shutdown there is nobody left who could answer.
+    if (this.system.power.get() !== 'off') this.#showPrompt();
   }
 
   /** Ctrl+C. */
@@ -158,6 +159,12 @@ export class Session implements Tty {
     } else if (mode === 'prompt' && this.editor.text === '') {
       void this.run('exit');
     }
+  }
+
+  /** Ctrl+L: an empty screen, and the line that is being typed stays. */
+  wipe(): void {
+    this.screen.clear();
+    this.system.events.emit('clear', {});
   }
 
   notice(text: string, kind: LineKind = 'notice'): void {

@@ -236,7 +236,7 @@ describe('completion', () => {
     ['settings scan', ['scanlines']],
     ['theme mo', ['moss']],
     ['sudo cat wel', ['welcome.txt']],
-    ['man snak', []],
+    ['man snak', ['snake']],
     ['ll wel', ['welcome.txt']],
     ['X=1 pw', ['pwd']],
     ['cat nothing', []],

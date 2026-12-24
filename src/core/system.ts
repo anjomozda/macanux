@@ -41,6 +41,8 @@ export class System {
   /** Process id of the shells of this boot, shown as `$$`. */
   bootId = 0;
   bootedAt = 0;
+  /** Why the machine is starting. Opening the page is not worth the whole show every time. */
+  bootReason: 'visit' | 'reboot' | 'power' = 'visit';
 
   settings!: PersistedStore<Settings>;
   history!: History;
@@ -103,6 +105,8 @@ export class System {
   async reboot(): Promise<void> {
     this.events.emit('reboot', {});
     await this.flush();
+    if (this.host.update()) return;
+    this.bootReason = 'reboot';
     this.#powerUp();
   }
 
@@ -112,7 +116,6 @@ export class System {
     this.power.set('off');
   }
 
-  /** Also used to switch the machine back on after a shutdown. */
   sleep(): void {
     if (this.power.get() !== 'on') return;
     this.macan.sleep();
@@ -120,8 +123,12 @@ export class System {
     this.events.emit('sleep', {});
   }
 
+  /** Also switches the machine back on after a shutdown. */
   wake(): void {
-    if (this.power.get() === 'off') this.#powerUp();
+    if (this.power.get() === 'off') {
+      this.bootReason = 'power';
+      this.#powerUp();
+    }
     if (this.power.get() !== 'asleep') return;
     this.power.set('on');
     this.macan.wake();

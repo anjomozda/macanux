@@ -1,10 +1,10 @@
 export interface ReadableStore<T> {
-  get(): T;
-  subscribe(listener: () => void): () => void;
+  get: () => T;
+  subscribe: (listener: () => void) => () => void;
 }
 
 export interface Store<T> extends ReadableStore<T> {
-  set(next: T | ((previous: T) => T)): void;
+  set: (next: T | ((previous: T) => T)) => void;
 }
 
 /** An observable value. It is what React subscribes to, and it works without React too. */

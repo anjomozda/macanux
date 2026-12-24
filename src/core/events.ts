@@ -21,6 +21,8 @@ export interface SystemEvents {
   clear: Nothing;
   sudo: { command: string; granted: boolean };
   interrupt: Nothing;
+  /** A new version has been downloaded and waits for a reboot. */
+  update: Nothing;
 
   /** A counter in the statistics has changed. */
   stat: { name: string; value: number };
