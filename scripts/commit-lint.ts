@@ -34,7 +34,8 @@ const TRAILERS = new Set([
 ]);
 
 const HEADER = new RegExp(`^(${TYPES.join('|')})(\\([a-z0-9-]+\\))?!?: (.+)$`);
-const TRAILER = /^([A-Za-z][A-Za-z -]*[A-Za-z]): \S/;
+/** As in git: a key has no spaces. Otherwise every sentence with a colon would be one. */
+const TRAILER = /^(BREAKING CHANGE|[A-Za-z][A-Za-z-]*[A-Za-z]): \S/;
 
 /** Returns the problems found in one message. An empty list means it is fine. */
 export function lintCommit(message: string): string[] {

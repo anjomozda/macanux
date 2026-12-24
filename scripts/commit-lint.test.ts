@@ -9,6 +9,7 @@ describe('commit messages', () => {
     'feat(commands): add calc\n\nSupports + - * / and brackets.\n\nTask: MX-0001',
     'docs: explain pipes\n\nNote: this line is prose, followed by more prose\nthat keeps going.',
     'fix: x\n\nCo-authored-by: Ana <123+ana@users.noreply.github.com>',
+    'docs: add tasks\n\nFive a day for a month: small tools, and the cat.',
   ])('accepts %j', (message) => {
     expect(lintCommit(message)).toEqual([]);
   });
