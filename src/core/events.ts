@@ -1,0 +1,37 @@
+import type { Pose } from '../mascot/types.ts';
+
+type Nothing = Record<never, never>;
+
+/** Everything that can happen on this machine. Reactions, achievements and the UI listen here. */
+export interface SystemEvents {
+  /** The machine is ready. `away` is the number of seconds since the last visit. */
+  boot: { first: boolean; away: number };
+  reboot: Nothing;
+  shutdown: Nothing;
+  sleep: Nothing;
+  wake: Nothing;
+  /** Nobody has touched the machine for a while. */
+  idle: { seconds: number };
+
+  /** A command that a person started has finished. */
+  exec: { name: string; args: string[]; status: number };
+  /** A whole line that a person typed has finished. */
+  line: { text: string; status: number; commands: number };
+  unknown: { name: string; suggestion?: string };
+  clear: Nothing;
+  sudo: { command: string; granted: boolean };
+  interrupt: Nothing;
+
+  /** A counter in the statistics has changed. */
+  stat: { name: string; value: number };
+  /** One of the nine lives has been found. */
+  life: { number: number };
+  achievement: { id: string };
+  game: { id: string; score: number; record: boolean };
+  theme: { id: string };
+
+  /** Someone gave Macan attention. */
+  attention: { kind: 'call' | 'pet' | 'feed' | 'play' | 'nap' | 'wake' | 'poke'; item?: string };
+  /** Macan says something, to whoever is looking. */
+  say: { text: string; pose?: Pose };
+}
