@@ -1,5 +1,6 @@
 import milestones from '../../../roadmap/milestones.json';
 import { wrap } from '../../core/text.ts';
+import { table } from '../../terminal/layout.ts';
 import { defineCommand } from '../types.ts';
 
 const release = (version: string): number => {
@@ -20,7 +21,7 @@ export default defineCommand({
   ],
   macan: 'My plan: breakfast. After that we will see.',
   seeAlso: ['changelog', 'about'],
-  run({ args, system, print, style, columns, stderr }) {
+  run({ args, system, print, style, columns, stderr, tty }) {
     const width = Math.min(columns, 76);
     const current = release(system.version);
     const wanted = args[0];
@@ -42,11 +43,11 @@ export default defineCommand({
     );
     if (wanted === undefined && later.length > 0) {
       print();
-      for (const { version, name, theme } of later) {
-        print(
-          `${style.command(`roadmap ${version}`, style.green(version))}  ${name}. ${style.muted(theme)}`,
-        );
-      }
+      const rows = later.map(({ version, name, theme }) => [
+        style.command(`roadmap ${version}`, style.green(version)),
+        `${name}. ${style.muted(theme)}`,
+      ]);
+      for (const line of table(rows, { width: tty?.columns })) print(line);
     }
     return 0;
   },

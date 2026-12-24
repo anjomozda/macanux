@@ -1,3 +1,4 @@
+import { SLOGAN } from '../../boot/greeting.ts';
 import { closest } from '../../core/text.ts';
 import { columnize, table } from '../../terminal/layout.ts';
 import { helpText } from '../manual.ts';
@@ -24,14 +25,14 @@ export default defineCommand({
   ],
   macan: 'You asked for help. That takes courage. I would not know.',
   seeAlso: ['man', 'about'],
-  run({ args, system, print, stdout, style, columns, stderr }) {
+  run({ args, system, print, stdout, style, columns, stderr, tty }) {
     const { commands } = system;
+    const width = tty?.columns;
     const topic = args[0]?.toLowerCase();
 
     if (topic === undefined) {
-      print(
-        `${style.bright(`Macanux ${system.version}`)}  ${style.muted('Nine lives. Infinite commands.')}`,
-      );
+      const title = [style.bright(`Macanux ${system.version}`), style.muted(SLOGAN)];
+      for (const line of table([title], { width })) print(line);
       for (const category of commands.categories()) {
         print();
         print(style.command(`help ${category}`, style.bright(CATEGORIES[category])));
@@ -48,6 +49,7 @@ export default defineCommand({
       ];
       for (const line of table(
         hints.map(([key, text]) => [`  ${style.green(key!)}`, style.muted(text!)]),
+        { width },
       )) {
         print(line);
       }
@@ -65,7 +67,7 @@ export default defineCommand({
       const rows = commands
         .list({ category })
         .map(({ name, summary }) => [`  ${style.command(name, style.green(name))}`, summary]);
-      for (const line of table(rows)) print(line);
+      for (const line of table(rows, { width })) print(line);
       return 0;
     }
     const suggestion = closest(topic, [...commands.names(), ...commands.categories()]);

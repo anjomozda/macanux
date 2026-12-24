@@ -3,7 +3,7 @@ import { FsError } from '../../filesystem/errors.ts';
 import { dirname } from '../../filesystem/path.ts';
 import { formatMode, type Stat } from '../../filesystem/vfs.ts';
 import type { Style } from '../../terminal/ansi.ts';
-import { columnize, table } from '../../terminal/layout.ts';
+import { columnize, table, visibleWidth } from '../../terminal/layout.ts';
 import { quote } from '../_files.ts';
 import { defineCommand } from '../types.ts';
 
@@ -23,7 +23,7 @@ export default defineCommand({
   summary: 'list files and directories',
   since: '0.1.0',
   description:
-    'Lists what is inside a directory, or the files that are named. Names that start with a dot are hidden until you ask for them. On the screen, directories end with a slash and every name can be clicked.',
+    'Lists what is inside a directory, or the files that are named. Names that start with a dot are hidden until you ask for them. When the details do not fit on the screen, the owner and the time of day are left out. On the screen, directories end with a slash and every name can be clicked.',
   args: [{ name: 'path', optional: true, many: true, complete: 'path' }],
   flags: {
     all: { short: 'a', summary: 'also show hidden names' },
@@ -42,7 +42,7 @@ export default defineCommand({
   ],
   macan: 'Some names start with a dot. That means they are mine.',
   seeAlso: ['tree', 'find', 'cd'],
-  run({ args, flags, fs, path, print, stdout, style, columns, complain, system }) {
+  run({ args, flags, fs, path, print, stdout, style, columns, complain, system, tty }) {
     const files: { stat: Stat; shown: string }[] = [];
     const directories: { stat: Stat; shown: string }[] = [];
     for (const shown of args.length > 0 ? args : ['.']) {
@@ -66,14 +66,35 @@ export default defineCommand({
       const sorted = [...entries].sort(order);
       const names = sorted.map(({ stat, shown }) => label(stat, shown, style, stdout.isTTY));
       if (flags.long) {
-        const rows = sorted.map(({ stat }, i) => [
-          style.muted(formatMode(stat.kind, stat.mode)),
-          stat.owner,
-          flags.human ? humanSize(stat.size) : String(stat.size),
-          style.muted(shortDate(stat.mtime, system.now())),
-          names[i]!,
-        ]);
-        for (const line of table(rows, { align: ['left', 'left', 'right'] })) print(line);
+        const cells = sorted.map(({ stat }, i) => ({
+          mode: style.muted(formatMode(stat.kind, stat.mode)),
+          size: flags.human ? humanSize(stat.size) : String(stat.size),
+          date: shortDate(stat.mtime, system.now()),
+          owner: stat.owner,
+          name: names[i]!,
+        }));
+        let lines = table(
+          cells.map(({ mode, owner, size, date, name }) => [
+            mode,
+            owner,
+            size,
+            style.muted(date),
+            name,
+          ]),
+          { align: ['left', 'left', 'right'] },
+        );
+        if (tty && lines.some((line) => visibleWidth(line) > tty.columns)) {
+          lines = table(
+            cells.map(({ mode, size, date, name }) => [
+              mode,
+              size,
+              style.muted(date.slice(0, 'Jan  1'.length)),
+              name,
+            ]),
+            { align: ['left', 'right'], gap: 1 },
+          );
+        }
+        for (const line of lines) print(line);
       } else {
         const single = flags.one || !stdout.isTTY;
         for (const line of single ? names : columnize(names, columns)) print(line);

@@ -58,7 +58,7 @@ export default defineCommand({
         formatSetting(settings.get()[key]),
         style.muted(allowed(SETTINGS[key])),
       ]);
-      for (const line of table(rows)) print(line);
+      for (const line of table(rows, { width: tty?.columns })) print(line);
       return 0;
     }
     const key = SETTING_KEYS.find((known) => known.toLowerCase() === name.toLowerCase());

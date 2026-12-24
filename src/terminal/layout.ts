@@ -1,3 +1,4 @@
+import { wrap } from '../core/text.ts';
 import { stripAnsi } from './ansi.ts';
 
 const isWide = (code: number): boolean =>
@@ -45,15 +46,44 @@ export function columnize(items: readonly string[], width: number, gap = 2): str
   return [...items];
 }
 
+const ESCAPE_OR_LETTER = /\u001b(?:\[[\d;]*m|\]8;[^\u001b]*\u001b\\)|\S/gu;
+
+/** Wraps between words like `wrap`. Colours and links go on where the line was broken. */
+export function wrapStyled(text: string, width: number): string[] {
+  if (visibleWidth(text) <= width) return [text];
+  // The wrapped lines have the same letters in the same order, only without the escapes.
+  const parts = text.match(ESCAPE_OR_LETTER) ?? [];
+  let at = 0;
+  const lines = wrap(stripAnsi(text), width).map((line) => {
+    let styled = '';
+    for (const char of line) {
+      if (char === ' ') {
+        styled += char;
+        continue;
+      }
+      while (parts[at]?.startsWith('\u001b')) styled += parts[at++];
+      styled += parts[at++] ?? char;
+    }
+    return styled;
+  });
+  lines[lines.length - 1] += parts.slice(at).join('');
+  return lines;
+}
+
 export interface TableOptions {
   align?: readonly ('left' | 'right')[];
   gap?: number;
+  /** The screen it has to fit on. The last column wraps, or moves below the others. */
+  width?: number | undefined;
 }
 
-/** Aligned rows. The last column is never padded, so it can wrap freely. */
+/** With less room than this, words are more readable on a line of their own. */
+const NARROWEST = 14;
+
+/** Aligned rows. The last column is never padded. */
 export function table(
   rows: readonly (readonly string[])[],
-  { align = [], gap = 2 }: TableOptions = {},
+  { align = [], gap = 2, width = Infinity }: TableOptions = {},
 ): string[] {
   const widths: number[] = [];
   for (const row of rows) {
@@ -61,12 +91,21 @@ export function table(
       widths[i] = Math.max(widths[i] ?? 0, visibleWidth(cell));
     }
   }
-  return rows.map((row) =>
-    row
-      .map((cell, i) =>
-        i === row.length - 1 && align[i] !== 'right' ? cell : pad(cell, widths[i] ?? 0, align[i]),
-      )
-      .join(' '.repeat(gap))
-      .trimEnd(),
-  );
+  const last = widths.length - 1;
+  const indent = widths.slice(0, last).reduce((sum, column) => sum + column + gap, 0);
+  const fits = indent + (widths[last] ?? 0) <= width;
+  const below = !fits && width - indent < NARROWEST;
+
+  return rows.flatMap((row) => {
+    const cells = row.map((cell, i) =>
+      i === row.length - 1 && align[i] !== 'right' ? cell : pad(cell, widths[i] ?? 0, align[i]),
+    );
+    const line = cells.join(' '.repeat(gap)).trimEnd();
+    if (fits || row.length <= last || last === 0 || visibleWidth(line) <= width) return [line];
+    const start = cells.slice(0, last).join(' '.repeat(gap));
+    const space = ' '.repeat(below ? 4 : indent);
+    const text = wrapStyled(row[last]!, Math.max(1, width - space.length));
+    if (below) return [start.trimEnd(), ...text.map((part) => space + part)];
+    return text.map((part, i) => (i === 0 ? start + ' '.repeat(gap) : space) + part);
+  });
 }

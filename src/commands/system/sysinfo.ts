@@ -11,7 +11,7 @@ export default defineCommand({
   examples: [{ command: 'sysinfo', note: 'useful when you report a bug' }],
   macan: 'It says nothing about the temperature of the laptop. Useless.',
   seeAlso: ['neofetch', 'uname'],
-  async run({ system, fs, print, style }) {
+  async run({ system, fs, print, style, tty }) {
     const { host, stats, storage } = system;
     const estimate = await host.storage();
     const unknown = style.muted('not shared by this browser');
@@ -40,7 +40,10 @@ export default defineCommand({
       ['Boots', String(stats.get('boots'))],
       ['Commands run', String(stats.get('commands'))],
     ];
-    for (const line of table(rows.map(([label, value]) => [style.green(label), value])))
+    for (const line of table(
+      rows.map(([label, value]) => [style.green(label), value]),
+      { width: tty?.columns },
+    ))
       print(line);
   },
 });

@@ -20,7 +20,7 @@ export default defineCommand({
   ],
   macan: 'Somebody wrote all of this. The least you can do is sit on it.',
   seeAlso: ['help'],
-  run({ args, flags, system, stdout, stderr, style, columns, print }) {
+  run({ args, flags, system, stdout, stderr, style, columns, print, tty }) {
     if (flags.keyword !== undefined) {
       const word = flags.keyword.toLowerCase();
       const found = system.commands
@@ -32,7 +32,7 @@ export default defineCommand({
         style.command(`man ${name}`, style.green(name)),
         summary,
       ]);
-      for (const line of table(rows)) print(line);
+      for (const line of table(rows, { width: tty?.columns })) print(line);
       if (found.length === 0) stderr.write(`man: nothing about "${flags.keyword}"\n`);
       return found.length > 0 ? 0 : 1;
     }

@@ -34,10 +34,13 @@ describe.each(commands.map((command) => [command.name, command] as const))(
     it('has a manual page and help that fit on a phone', async () => {
       const machine = await createMachine();
       for (const line of [`man ${name}`, `${name} --help`]) {
-        const wide = await machine.run(line);
-        expect(wide).toMatchObject({ status: 0, err: '' });
-        const narrow = await machine.run(line, { tty: { columns: 38 } });
-        expect(stripAnsi(narrow.out)).toContain(command.examples[0]!.command);
+        expect(await machine.run(line)).toMatchObject({ status: 0, err: '' });
+        const narrow = await machine.run(line, { tty: { columns: 36 } });
+        const lines = stripAnsi(narrow.out).split('\n');
+        const examples = command.examples.map((example) => `  ${example.command}`);
+        expect(lines).toContain(examples[0]);
+        const wide = lines.filter((text) => text.length > 36 && !examples.includes(text));
+        expect(wide, `${line} does not fit`).toEqual([]);
       }
     });
 

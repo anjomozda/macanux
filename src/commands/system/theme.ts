@@ -1,4 +1,5 @@
 import { closest } from '../../core/text.ts';
+import { table } from '../../terminal/layout.ts';
 import { themes } from '../../themes/index.ts';
 import { defineCommand } from '../types.ts';
 
@@ -13,16 +14,15 @@ export default defineCommand({
   ],
   macan: 'Black goes with everything. I would know.',
   seeAlso: ['settings'],
-  run({ args, system, print, stderr, style }) {
+  run({ args, system, print, stderr, style, tty }) {
     const current = system.settings.get().theme;
     const [name] = args;
     if (name === undefined) {
-      for (const theme of themes) {
-        const mark = theme.id === current ? style.bright('*') : ' ';
-        print(
-          `${mark} ${style.command(`theme ${theme.id}`, style.green(theme.id.padEnd(12)))}${theme.summary}`,
-        );
-      }
+      const rows = themes.map(({ id, summary }) => [
+        `${id === current ? style.bright('*') : ' '} ${style.command(`theme ${id}`, style.green(id))}`,
+        summary,
+      ]);
+      for (const line of table(rows, { width: tty?.columns })) print(line);
       return 0;
     }
     const theme = themes.find(({ id }) => id === name.toLowerCase());

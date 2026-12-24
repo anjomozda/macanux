@@ -18,7 +18,8 @@ export function greeting(system: System, columns: number): string {
   return [
     ...name,
     '',
-    `${ansi.muted(`v${version}`)}  ${SLOGAN}`,
+    // Phones have no room for both on one line.
+    ...(columns < 45 ? [SLOGAN] : [`${ansi.muted(`v${version}`)}  ${SLOGAN}`]),
     '',
     // The word is a link, so that it can also be tapped.
     motd.replace("'help'", ansi.command('help', ansi.bright("'help'"))),

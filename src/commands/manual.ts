@@ -1,6 +1,6 @@
 import { wrap } from '../core/text.ts';
 import type { Style } from '../terminal/ansi.ts';
-import { pad } from '../terminal/layout.ts';
+import { pad, table } from '../terminal/layout.ts';
 import type { Command, FlagSpec } from './types.ts';
 
 export function usageOf(command: Command): string {
@@ -56,7 +56,7 @@ function definitionList(
 /** What `--help` prints: enough to get going. */
 export function helpText(command: Command, style: Style, columns: number): string {
   const lines = [
-    `${style.muted('Usage:')} ${usageOf(command)}`,
+    ...table([[style.muted('Usage:'), usageOf(command)]], { gap: 1, width: columns }),
     '',
     ...wrap(command.summary, columns),
     '',
@@ -71,22 +71,30 @@ export function helpText(command: Command, style: Style, columns: number): strin
   return `${lines.join('\n')}\n`;
 }
 
+/** Where the notes begin when they stand beside their examples. */
+const NOTES = 36;
+
 const exampleLines = (command: Command, style: Style, columns: number): string[] =>
   command.examples.flatMap((example) => {
     const text = `  ${style.command(example.command, style.bright(example.command))}`;
-    const width = 2 + example.command.length;
-    return width + 3 + example.note.length <= Math.max(columns, 40)
-      ? [`${pad(text, 34)}  ${style.muted(example.note)}`]
+    const start = Math.max(NOTES, 2 + example.command.length + 2);
+    return start + example.note.length <= columns && columns >= 60
+      ? [`${pad(text, start)}${style.muted(example.note)}`]
       : [text, ...wrap(example.note, columns, '      ').map(style.muted)];
   });
+
+const MANUAL = 'Macanux Manual';
 
 /** A full manual page. */
 export function manualPage(command: Command, style: Style, columns: number): string {
   const width = Math.min(columns, 78);
   const title = `${command.name.toUpperCase()}(1)`;
-  const middle = 'Macanux Manual';
-  const gap = Math.max(1, Math.floor((width - 2 * title.length - middle.length) / 2));
-  const lines = [style.muted(`${title}${' '.repeat(gap)}${middle}${' '.repeat(gap)}${title}`), ''];
+  const gap = (width - 2 * title.length - MANUAL.length) / 2;
+  const header =
+    gap >= 1
+      ? [title, MANUAL, title].join(' '.repeat(Math.floor(gap)))
+      : `${title}${MANUAL.padStart(width - title.length)}`;
+  const lines = [style.muted(header), ''];
 
   const section = (name: string, body: string[]) => {
     if (body.length > 0) lines.push(style.bright(style.bold(name)), ...body, '');
