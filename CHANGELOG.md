@@ -9,6 +9,7 @@ All notable changes to Macanux are written down here. The format follows
 ### Added
 
 - `calc` works out what you type.
+- `cowsay` lets a cow say it, or the cat.
 
 ## [0.1.0] First Life, 2026-12-24
 

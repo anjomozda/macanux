@@ -80,7 +80,7 @@ Type `help` to see them, `man <command>` to understand them, and Tab when you ar
 - **Reading and slicing text:** `cat` `grep` `head` `less` `nano` `sort` `tail` `uniq` `wc`
 - **Everyday tools:** `calc`
 - **The cat:** `feed` `lives` `macan` `meow` `nap` `pet` `play` `wake`
-- **Things without a purpose:** `fortune` `matrix`
+- **Things without a purpose:** `cowsay` `fortune` `matrix`
 - **Games:** `snake`
 
 <!-- commands:end -->
