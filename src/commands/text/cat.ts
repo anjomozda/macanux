@@ -25,7 +25,7 @@ export default defineCommand({
     let number = 0;
     for await (const { name, text } of sources(context)) {
       if (stdout.isTTY && text.includes('\0')) {
-        complain(`${name}: this is not text. Try 'file' or 'download'`);
+        complain(`${name}: this is not text. Try 'download'`);
         continue;
       }
       if (flags.number) {
