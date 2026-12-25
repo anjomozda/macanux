@@ -76,7 +76,7 @@ Type `help` to see them, `man <command>` to understand them, and Tab when you ar
 <!-- commands:start -->
 
 - **The machine itself:** `about` `achievements` `alias` `cal` `changelog` `clear` `date` `echo` `env` `exit` `export` `false` `fullscreen` `help` `history` `hostname` `man` `neofetch` `reboot` `reset` `roadmap` `settings` `shutdown` `sleep` `source` `sudo` `sysinfo` `theme` `time` `true` `unalias` `uname` `unset` `uptime` `version` `which` `whoami`
-- **Files and directories:** `backup` `cd` `chmod` `cp` `download` `find` `ls` `mkdir` `mv` `pwd` `restore` `rm` `rmdir` `touch` `trash` `tree` `upload`
+- **Files and directories:** `backup` `cd` `chmod` `cp` `download` `find` `ls` `mkdir` `mv` `pwd` `restore` `rm` `rmdir` `stat` `touch` `trash` `tree` `upload`
 - **Reading and slicing text:** `cat` `grep` `head` `less` `nano` `sort` `tac` `tail` `uniq` `wc`
 - **Everyday tools:** `calc` `dice` `seq`
 - **Developer tools:** `base64`

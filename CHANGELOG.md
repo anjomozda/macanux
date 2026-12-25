@@ -16,6 +16,7 @@ All notable changes to Macanux are written down here. The format follows
 - `base64` encodes and decodes.
 - `seq` counts, forwards and backwards.
 - `magic8ball` answers any question, reliably vague.
+- `stat` tells everything there is to know about a file.
 
 ## [0.1.0] First Life, 2026-12-24
 
