@@ -8,14 +8,20 @@ interface Toast {
   id: number;
   label: string;
   title: string;
-  text: string;
+  text?: string;
   /** Goes on the prompt when somebody clicks. */
   command: string;
 }
 
 const SECONDS = 7;
 
-/** Notes in the corner: achievements, and new versions of the system. */
+/** Runs now, or as soon as somebody can see the page again. */
+function whenSeen(run: () => void): void {
+  if (!document.hidden) run();
+  else document.addEventListener('visibilitychange', () => whenSeen(run), { once: true });
+}
+
+/** Notes in the corner: achievements, messages, and new versions of the system. */
 export function Toasts() {
   const { system, sessions } = useMachine();
   const [toasts, setToasts] = useState<readonly Toast[]>([]);
@@ -24,7 +30,8 @@ export function Toasts() {
   const show = useCallback((toast: Omit<Toast, 'id'>) => {
     const id = next.current++;
     setToasts((all) => [...all.slice(-2), { ...toast, id }]);
-    setTimeout(() => setToasts((all) => all.filter((other) => other.id !== id)), SECONDS * 1000);
+    const remove = () => setToasts((all) => all.filter((other) => other.id !== id));
+    whenSeen(() => setTimeout(remove, SECONDS * 1000));
   }, []);
 
   useEffect(() => {
@@ -39,6 +46,17 @@ export function Toasts() {
           command: 'achievements',
         });
       }),
+      system.events.on('notice', ({ title, text }) =>
+        show({ label: title, title: text, command: 'notify --list' }),
+      ),
+      system.events.on('missed', () =>
+        show({
+          label: 'Notifications',
+          title: 'That came while you were away',
+          text: 'The browser can call you next time, if you let it.',
+          command: 'notify --allow',
+        }),
+      ),
       system.events.on('update', () =>
         show({
           label: 'Update',
@@ -69,7 +87,7 @@ export function Toasts() {
           <span>
             <span className={css.label}>{toast.label}</span>
             <span className={css.title}>{toast.title}</span>
-            <span>{toast.text}</span>
+            {toast.text && <span>{toast.text}</span>}
           </span>
         </button>
       ))}

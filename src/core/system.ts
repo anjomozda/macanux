@@ -13,6 +13,7 @@ import { History } from '../terminal/history.ts';
 import { Emitter } from './emitter.ts';
 import type { SystemEvents } from './events.ts';
 import { TEST_HOST, type Host } from './host.ts';
+import { Notices } from './notices.ts';
 import type { Rng } from './random.ts';
 import { loadSettings, type Settings } from './settings.ts';
 import { Stats } from './stats.ts';
@@ -48,6 +49,7 @@ export class System {
   history!: History;
   stats!: Stats;
   lives!: Lives;
+  notices!: Notices;
   achievements!: Achievements;
   macan!: Macan;
   #disk!: DiskSync;
@@ -64,13 +66,15 @@ export class System {
   static async create(options: SystemOptions): Promise<System> {
     const system = new System(options);
     const { storage, events, fs } = system;
-    [system.settings, system.history, system.stats, system.lives] = await Promise.all([
-      loadSettings(storage),
-      History.load(storage),
-      Stats.load(storage, events),
-      Lives.load(storage, events),
-      loadDisk(fs, storage),
-    ]);
+    [system.settings, system.history, system.stats, system.lives, system.notices] =
+      await Promise.all([
+        loadSettings(storage),
+        History.load(storage),
+        Stats.load(storage, events),
+        Lives.load(storage, events),
+        Notices.load(system),
+        loadDisk(fs, storage),
+      ]);
     // From here on every change to the disk is saved, the first files included.
     system.#disk = syncDisk(fs, storage);
     await applySeed(fs, storage);
@@ -143,6 +147,7 @@ export class System {
       this.history.flush(),
       this.stats.flush(),
       this.lives.flush(),
+      this.notices.flush(),
       this.achievements.flush(),
       this.macan.flush(),
     ]);
