@@ -14,6 +14,7 @@ All notable changes to Macanux are written down here. The format follows
 - `tac` prints lines from the last to the first.
 - `purr` turns the cat into background noise.
 - `base64` encodes and decodes.
+- `seq` counts, forwards and backwards.
 
 ## [0.1.0] First Life, 2026-12-24
 
