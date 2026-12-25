@@ -38,6 +38,12 @@ export class Lives {
     return chapters.find((chapter) => chapter.keeper === name.trim().toLowerCase());
   }
 
+  /** What he lets slip about the next life, once somebody has found the one before it. */
+  get hint(): string | undefined {
+    const next = chapters.find(({ life }) => !this.found.includes(life));
+    return next && this.found.includes(next.life - 1) ? next.hint : undefined;
+  }
+
   /** Returns true when this life had not been found before. */
   unlock(chapter: Chapter): boolean {
     if (this.found.includes(chapter.life)) return false;

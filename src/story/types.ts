@@ -6,6 +6,8 @@ export interface Chapter {
   setting: string;
   /** The name he wants to hear. */
   keeper: string;
+  /** Where to begin. Shown to people who have found the life before this one. */
+  hint?: string;
   text: string;
 }
 
