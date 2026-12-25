@@ -12,6 +12,15 @@ export function seededRng(seed: number): Rng {
   };
 }
 
+/** Turns a text into a seed, so that the same text always leads to the same luck. */
+export function seedOf(text: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193) >>> 0;
+  }
+  return hash;
+}
+
 export const randomInt = (rng: Rng, min: number, max: number): number =>
   min + Math.floor(rng() * (max - min + 1));
 

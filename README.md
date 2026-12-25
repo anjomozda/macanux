@@ -81,7 +81,7 @@ Type `help` to see them, `man <command>` to understand them, and Tab when you ar
 - **Everyday tools:** `calc` `dice` `seq`
 - **Developer tools:** `base64`
 - **The cat:** `feed` `lives` `macan` `meow` `nap` `pet` `play` `purr` `wake`
-- **Things without a purpose:** `cowsay` `fortune` `matrix`
+- **Things without a purpose:** `cowsay` `fortune` `magic8ball` `matrix`
 - **Games:** `snake`
 
 <!-- commands:end -->

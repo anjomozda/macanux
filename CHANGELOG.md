@@ -15,6 +15,7 @@ All notable changes to Macanux are written down here. The format follows
 - `purr` turns the cat into background noise.
 - `base64` encodes and decodes.
 - `seq` counts, forwards and backwards.
+- `magic8ball` answers any question, reliably vague.
 
 ## [0.1.0] First Life, 2026-12-24
 
