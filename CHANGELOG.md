@@ -13,6 +13,7 @@ All notable changes to Macanux are written down here. The format follows
 - `dice` rolls any dice you can write down.
 - `tac` prints lines from the last to the first.
 - `purr` turns the cat into background noise.
+- `base64` encodes and decodes.
 
 ## [0.1.0] First Life, 2026-12-24
 

@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 79 commands, not counting the ones nobody talks about.
+Macanux has 80 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -99,6 +99,14 @@ Everyday tools.
 | --- | --- | --- | --- |
 | `calc [expression...]` | work something out | `calc 2 * (3 + 4)` | 0.2.0 |
 | `dice [throw...]` | roll any dice you can write down | `dice` | 0.2.0 |
+
+## developer
+
+Developer tools.
+
+| Command | What it does | Try | Since |
+| --- | --- | --- | --- |
+| `base64 [options] [file]` | encode and decode Base64 | `echo hello \| base64` | 0.2.0 |
 
 ## macan
 
