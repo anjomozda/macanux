@@ -22,6 +22,7 @@ All notable changes to Macanux are written down here. The format follows
 - `rev` turns every line around.
 - `coinflip` decides for you.
 - `df` shows how full the disk is.
+- `joke` tells one.
 
 ## [0.1.0] First Life, 2026-12-24
 
