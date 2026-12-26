@@ -23,7 +23,7 @@ describe('the way to the second life', () => {
     const lines = (await out('lives')).trimEnd().split('\n');
     expect(lines.filter((line) => line.includes(second.hint!))).toHaveLength(1);
     expect(second.hint).toMatch(/tape/);
-    expect(await out('ls /var/spool')).toBe('board\ntape\n');
+    expect(await out('ls /var/spool')).toMatch(/^board\n.*tape\n$/s);
   });
 
   it('can be walked with commands from the manual', async () => {

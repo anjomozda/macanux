@@ -12,6 +12,7 @@ export const DIRECTORIES: readonly string[] = [
   '/usr/share',
   '/var/log',
   '/var/spool/board',
+  '/var/spool/clock',
   '/var/spool/tape',
   HOME,
   ...['Desktop', 'Documents', 'Downloads', 'Games', 'Pictures', 'Projects'].map(
@@ -36,5 +37,8 @@ export const ATTRIBUTES: Readonly<Record<string, Attributes>> = {
   '/var/spool/board/rules.cat': { mtime: date('1993-10-02T22:31:00') },
   '/var/spool/board/note.txt': { mtime: date('1993-10-03T00:05:00') },
   '/var/spool/board/calls.log': { mtime: date('1996-11-16T23:00:00') },
+  '/var/spool/clock': { mtime: date('2001-04-01T00:00:00') },
+  '/var/spool/clock/card.txt': { mtime: date('1997-03-10T07:40:00') },
+  '/var/spool/clock/note.txt': { mtime: date('1998-01-19T17:55:00') },
   '/var/log/cat.log': { mtime: date('1991-04-30T23:59:00') },
 };

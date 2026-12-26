@@ -1,0 +1,17 @@
+RADIO ROOM, DO NOT REMOVE
+
+A point is short, a line is long.
+
+  A .-       N -.
+  B -...     O ---
+  C -.-.     P .--.
+  D -..      Q --.-
+  E .        R .-.
+  F ..-.     S ...
+  G --.      T -
+  H ....     U ..-
+  I ..       V ...-
+  J .---     W .--
+  K -.-      X -..-
+  L .-..     Y -.--
+  M --       Z --..
