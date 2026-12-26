@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 84 commands, not counting the ones nobody talks about.
+Macanux has 85 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -86,6 +86,7 @@ Reading and slicing text.
 | `head [options] [file...]` | print the first lines | `head -3 welcome.txt` | 0.1.0 |
 | `less [file...]` | read a long text page by page | `less welcome.txt` | 0.1.0 |
 | `nano <file>` | edit a text file | `nano notes.txt` | 0.1.0 |
+| `rev [file...]` | turn every line around | `echo nacam \| rev` | 0.2.0 |
 | `sort [options] [file...]` | put lines in order | `sort Documents/ideas.txt` | 0.1.0 |
 | `tac [file...]` | print lines from the last to the first | `tac /var/log/cat.log` | 0.2.0 |
 | `tail [options] [file...]` | print the last lines | `tail -2 /var/log/cat.log` | 0.1.0 |
