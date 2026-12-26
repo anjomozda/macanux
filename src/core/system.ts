@@ -18,6 +18,7 @@ import type { Rng } from './random.ts';
 import { loadSettings, type Settings } from './settings.ts';
 import { Stats } from './stats.ts';
 import { createStore, type Store } from './store.ts';
+import { Timers } from './timers.ts';
 
 export type Power = 'booting' | 'on' | 'asleep' | 'off';
 
@@ -50,6 +51,7 @@ export class System {
   stats!: Stats;
   lives!: Lives;
   notices!: Notices;
+  timers!: Timers;
   achievements!: Achievements;
   macan!: Macan;
   #disk!: DiskSync;
@@ -75,6 +77,7 @@ export class System {
         Notices.load(system),
         loadDisk(fs, storage),
       ]);
+    system.timers = await Timers.load(system);
     // From here on every change to the disk is saved, the first files included.
     system.#disk = syncDisk(fs, storage);
     await applySeed(fs, storage);
@@ -104,10 +107,12 @@ export class System {
     const away = this.macan.greet();
     this.stats.bump('boots');
     this.events.emit('boot', { first, away: first ? 0 : away });
+    this.timers.powerOn();
   }
 
   async reboot(): Promise<void> {
     this.events.emit('reboot', {});
+    this.timers.powerOff();
     await this.flush();
     if (this.host.update()) return;
     this.bootReason = 'reboot';
@@ -116,6 +121,7 @@ export class System {
 
   async shutdown(): Promise<void> {
     this.events.emit('shutdown', {});
+    this.timers.powerOff();
     await this.flush();
     this.power.set('off');
   }
@@ -148,6 +154,7 @@ export class System {
       this.stats.flush(),
       this.lives.flush(),
       this.notices.flush(),
+      this.timers.flush(),
       this.achievements.flush(),
       this.macan.flush(),
     ]);
