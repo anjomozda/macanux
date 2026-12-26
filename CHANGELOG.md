@@ -24,6 +24,7 @@ All notable changes to Macanux are written down here. The format follows
 - `df` shows how full the disk is.
 - `joke` tells one.
 - `uuid` makes identifiers nobody else has.
+- `cut` takes columns out of text.
 
 ## [0.1.0] First Life, 2026-12-24
 
