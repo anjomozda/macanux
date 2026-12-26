@@ -79,7 +79,7 @@ Type `help` to see them, `man <command>` to understand them, and Tab when you ar
 - **Files and directories:** `backup` `cd` `chmod` `cp` `download` `find` `ls` `mkdir` `mv` `pwd` `restore` `rm` `rmdir` `stat` `touch` `trash` `tree` `upload`
 - **Reading and slicing text:** `cat` `grep` `head` `less` `nano` `sort` `tac` `tail` `uniq` `wc`
 - **Everyday tools:** `calc` `dice` `seq`
-- **Developer tools:** `base64`
+- **Developer tools:** `base64` `json`
 - **The cat:** `feed` `lives` `macan` `meow` `nap` `pet` `play` `purr` `wake`
 - **Things without a purpose:** `cowsay` `fortune` `magic8ball` `matrix`
 - **Games:** `snake`

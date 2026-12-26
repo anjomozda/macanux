@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 83 commands, not counting the ones nobody talks about.
+Macanux has 84 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -109,6 +109,7 @@ Developer tools.
 | Command | What it does | Try | Since |
 | --- | --- | --- | --- |
 | `base64 [options] [file]` | encode and decode Base64 | `echo hello \| base64` | 0.2.0 |
+| `json [options] [file] [path]` | make JSON readable, small or useful | `echo '{"cat":"Macan","lives":9}' \| json` | 0.2.0 |
 
 ## macan
 
