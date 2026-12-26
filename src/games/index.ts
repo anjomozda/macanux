@@ -2,7 +2,7 @@ import { defineCommand, type Command } from '../commands/types.ts';
 import { UsageError } from '../terminal/errors.ts';
 import type { GameDefinition } from './types.ts';
 
-export type { GameDefinition } from './types.ts';
+export type { GameDefinition, PictureGame } from './types.ts';
 
 const files = import.meta.glob<GameDefinition>('./*/index.ts', {
   eager: true,
@@ -44,7 +44,7 @@ export const gameCommand = (game: GameDefinition): Command => ({
         stderr.write(`${name}: needs a screen and somebody to play\n`);
         return 1;
       }
-      await tty.open('arcade', { id: game.id, level }, signal);
+      await tty.open(game.app ?? 'arcade', { id: game.id, level }, signal);
       return 0;
     },
   }),

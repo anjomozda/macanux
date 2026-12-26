@@ -1,0 +1,222 @@
+.table {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px var(--edge-x) 8px;
+}
+
+.side {
+  display: grid;
+  width: min(100%, 60ch);
+  flex: none;
+  gap: 4px;
+  margin: 0 auto;
+}
+
+.bar {
+  display: grid;
+  align-items: center;
+  color: var(--bright);
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.bar > :last-child {
+  text-align: right;
+}
+
+.levels {
+  display: flex;
+}
+
+.levels button {
+  min-height: calc(var(--row) + 6px);
+  color: var(--muted);
+  padding: 0 1ch;
+}
+
+.levels button[aria-checked='true'] {
+  background: var(--dark);
+  color: var(--text);
+}
+
+/* Two lines, also when there is only one. What is below must not jump. */
+.news {
+  display: flex;
+  height: calc(var(--row) * 2 + 4px);
+  align-items: center;
+  justify-content: center;
+  gap: 2ch;
+  text-align: center;
+}
+
+.news button {
+  min-height: calc(var(--row) + 8px);
+  flex: none;
+  background: var(--green);
+  color: var(--background);
+  font-weight: 700;
+  padding: 0 2ch;
+  text-shadow: none;
+}
+
+.stage {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  container-type: size;
+  place-items: center;
+}
+
+.grid {
+  --room: min(
+    calc((100cqw - 1px) / var(--across) - 1px),
+    calc((100cqh - 1px) / var(--down) - 1px),
+    46px
+  );
+  --cell: var(--room);
+
+  display: grid;
+  background: var(--dark);
+  gap: 1px;
+  padding: 1px;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* Whole pixels, so that all lines are equally wide. */
+@supports (width: round(down, 1.5px, 1px)) {
+  .grid {
+    --cell: round(down, var(--room), 1px);
+  }
+}
+
+.row {
+  display: grid;
+  gap: 1px;
+  grid-auto-columns: var(--cell);
+  grid-auto-flow: column;
+  grid-auto-rows: var(--cell);
+}
+
+.row > div {
+  display: grid;
+}
+
+.row button {
+  display: grid;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--dark) 55%, var(--background));
+  box-shadow:
+    inset 1px 1px 0 var(--dark),
+    inset -1px -1px 0 var(--background);
+  font-size: calc(var(--cell) * 0.56);
+  line-height: 1;
+  place-items: center;
+}
+
+.row button[data-open] {
+  background: var(--background);
+  box-shadow: none;
+}
+
+.row button[data-awake] {
+  background: var(--dark);
+  box-shadow: inset 0 0 0 2px var(--bright);
+}
+
+.row button:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+.row svg {
+  width: 74%;
+  height: 74%;
+}
+
+.row b[data-count] {
+  color: var(--warning);
+}
+
+.row b[data-count='1'] {
+  color: var(--muted);
+}
+
+.row b[data-count='2'] {
+  color: var(--green);
+}
+
+.row b[data-count='3'] {
+  color: var(--text);
+}
+
+.row b[data-wrong] {
+  color: var(--error);
+}
+
+.grid[data-over] button {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .levels button:hover,
+  .bar button:hover {
+    color: var(--bright);
+  }
+
+  .news button:hover {
+    background: var(--bright);
+  }
+
+  .grid:not([data-over]) button:not([data-open]):hover {
+    background: var(--dark);
+  }
+}
+
+@media (pointer: coarse) {
+  .levels button,
+  .news button {
+    min-height: 44px;
+  }
+
+  .news {
+    height: max(44px, calc(var(--row) * 2 + 4px));
+  }
+}
+
+/* A phone on its side: what is said moves next to the board. */
+@media (orientation: landscape) and (height < 540px) {
+  .table {
+    flex-direction: row;
+    gap: 2ch;
+  }
+
+  .side {
+    width: 24ch;
+    align-content: start;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .levels {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+  }
+
+  .news {
+    height: calc(var(--row) * 5);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: start;
+    gap: 6px;
+    text-align: left;
+  }
+}

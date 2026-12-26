@@ -51,3 +51,27 @@ test('Snake can be steered with a thumb', async ({ machine, page }) => {
   await page.getByRole('button', { name: /up/i }).tap();
   await expect(page.getByText('Game over')).toBeVisible({ timeout: 15_000 });
 });
+
+test('a long press marks a cat, and a tap opens a field', async ({ machine, page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await machine.open('minesweeper tiger');
+  const place = page.getByRole('button', { name: 'Row 2, column 2: closed' });
+  const box = (await place.boundingBox())!;
+  expect(box.width, 'large enough for a thumb').toBeGreaterThanOrEqual(24);
+  const touch = { pointerType: 'touch', clientX: box.x + 9, clientY: box.y + 9 };
+  await place.dispatchEvent('pointerdown', touch);
+  const marked = page.getByRole('button', { name: 'Row 2, column 2: marked' });
+  await expect(marked).toBeVisible();
+  // The finger leaves, and the browser calls that a click.
+  await marked.dispatchEvent('pointerup', touch);
+  await marked.dispatchEvent('click', { detail: 1 });
+  await marked.tap();
+  await expect(marked).toBeVisible();
+
+  await page.getByRole('button', { name: 'mark', exact: true }).tap();
+  await marked.tap();
+  await expect(place).toBeVisible();
+  await page.getByRole('button', { name: 'open', exact: true }).tap();
+  await place.tap();
+  await expect(page.getByRole('button', { name: 'Row 2, column 2: nobody around' })).toBeVisible();
+});

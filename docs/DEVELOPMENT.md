@@ -37,7 +37,7 @@ src/filesystem/     the disk, and what is on it at the beginning (seed/disk)
 src/terminal/       shell, line editor, screen, sessions
 src/commands/       one file per command, in a directory per category
 src/mascot/         sprites, moods, reactions
-src/apps/           full-screen programs: nano, less, settings, calendar, matrix, arcade
+src/apps/           full-screen programs: nano, less, settings, calendar, matrix, arcade, minesweeper
 src/games/          games, which only know their own rules
 src/achievements/   one file per achievement
 src/story/          the nine lives
@@ -129,6 +129,10 @@ A game implements the `Game` interface in `src/games/types.ts`: `start`, `input`
 `draw(frame)`. It never touches the keyboard, storage or React, which makes it easy to test: feed
 it inputs, let time pass, look at the score. `src/games/snake/` is a complete example. The rules of
 old games are free to use. Their graphics, names and sounds are not, so make your own.
+
+A game made of fields and text, where every field should be a button that a screen reader can read,
+does not need the arcade. It names an app of its own instead (`app: 'minesweeper'` in place of
+`load`). The rules still live in `src/games/`, the screen in `src/apps/`.
 
 ## Adding a theme
 

@@ -22,6 +22,7 @@ for (const [command, heading] of [
   ['less welcome.txt', 'welcome.txt'],
   ['snake', 'Snake'],
   ['calendar', 'Calendar'],
+  ['minesweeper', 'Minesweeper'],
 ] as const) {
   test(`${command} too`, async ({ machine, page }) => {
     await machine.open(command);

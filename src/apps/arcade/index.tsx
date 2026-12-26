@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { games, type GameDefinition } from '../../games/index.ts';
+import { games, type PictureGame } from '../../games/index.ts';
 import type { Action, Game } from '../../games/types.ts';
 import { useMachine, useReducedMotion, useTheme, useTouch } from '../../ui/machine.ts';
 import { Hints } from '../Hints.tsx';
@@ -28,7 +28,7 @@ type Phase = 'ready' | 'playing' | 'paused' | 'over';
 /** The cabinet every game runs in: start screen, score, pause, controls and the end. */
 export default function Arcade({ params, active, close }: AppProps<{ id: string; level: number }>) {
   const definition = games.find((game) => game.id === params.id);
-  if (!definition) throw new Error(`There is no game called ${params.id}`);
+  if (!definition?.load) throw new Error(`There is no machine for ${params.id}`);
   return <Cabinet definition={definition} first={params.level} active={active} close={close} />;
 }
 
@@ -38,7 +38,7 @@ function Cabinet({
   active,
   close,
 }: {
-  definition: GameDefinition;
+  definition: PictureGame;
   first: number;
   active: boolean;
   close: () => void;
