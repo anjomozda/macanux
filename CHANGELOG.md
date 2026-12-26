@@ -20,6 +20,7 @@ All notable changes to Macanux are written down here. The format follows
 - Macan has an opinion about your scores.
 - `json` makes JSON readable, small, or useful.
 - `rev` turns every line around.
+- `coinflip` decides for you.
 
 ## [0.1.0] First Life, 2026-12-24
 
