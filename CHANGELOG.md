@@ -31,6 +31,7 @@ All notable changes to Macanux are written down here. The format follows
 - `timestamp` translates between dates and numbers.
 - `nl` numbers the lines.
 - `random` picks a number, or something from a list.
+- `file` finds out what a file really is.
 
 ## [0.1.0] First Life, 2026-12-24
 
