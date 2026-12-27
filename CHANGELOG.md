@@ -25,6 +25,7 @@ All notable changes to Macanux are written down here. The format follows
 - `joke` tells one.
 - `uuid` makes identifiers nobody else has.
 - `cut` takes columns out of text.
+- `coffee` makes coffee, unless the machine is a teapot.
 
 ## [0.1.0] First Life, 2026-12-24
 
