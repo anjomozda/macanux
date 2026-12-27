@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 91 commands, not counting the ones nobody talks about.
+Macanux has 92 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -62,6 +62,7 @@ Files and directories.
 | `cp [options] <source...>` | copy files and directories | `cp welcome.txt copy.txt` | 0.1.0 |
 | `df [options]` | show how full the disk is | `df` | 0.2.0 |
 | `download <file...>` | save a file to your real computer | `download welcome.txt` | 0.1.0 |
+| `du [options] [path...]` | show what takes up the space | `du` | 0.2.0 |
 | `find [path and tests...]` | search for files by name, type or size | `find ~ -name "*.txt"` | 0.1.0 |
 | `ls [options] [path...]` | list files and directories | `ls` | 0.1.0 |
 | `mkdir [options] <directory...>` | create a directory | `mkdir ideas` | 0.1.0 |
