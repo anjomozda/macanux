@@ -28,6 +28,7 @@ All notable changes to Macanux are written down here. The format follows
 - `coffee` makes coffee, unless the machine is a teapot.
 - `du` shows what takes up the space.
 - Macan knows what day it is.
+- `timestamp` translates between dates and numbers.
 
 ## [0.1.0] First Life, 2026-12-24
 
