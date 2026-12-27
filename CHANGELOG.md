@@ -30,6 +30,7 @@ All notable changes to Macanux are written down here. The format follows
 - Macan knows what day it is.
 - `timestamp` translates between dates and numbers.
 - `nl` numbers the lines.
+- `random` picks a number, or something from a list.
 
 ## [0.1.0] First Life, 2026-12-24
 
