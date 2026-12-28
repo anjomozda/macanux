@@ -35,6 +35,7 @@ All notable changes to Macanux are written down here. The format follows
 - `quote` says something worth remembering.
 - `tr` replaces characters.
 - `urlencode` makes text safe for addresses.
+- `banner` writes in very large letters.
 
 ## [0.1.0] First Life, 2026-12-24
 
