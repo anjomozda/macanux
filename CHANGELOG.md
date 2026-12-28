@@ -34,6 +34,7 @@ All notable changes to Macanux are written down here. The format follows
 - `file` finds out what a file really is.
 - `quote` says something worth remembering.
 - `tr` replaces characters.
+- `urlencode` makes text safe for addresses.
 
 ## [0.1.0] First Life, 2026-12-24
 
