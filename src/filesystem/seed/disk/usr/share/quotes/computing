@@ -1,0 +1,75 @@
+We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil.
+-- Donald Knuth, Structured Programming with go to Statements, 1974
+%
+Beware of bugs in the above code; I have only proved it correct, not tried it.
+-- Donald Knuth, in a memo about priority queues, 1977
+%
+Simplicity is prerequisite for reliability.
+-- Edsger W. Dijkstra, How do we tell truths that might hurt?, 1975
+%
+Program testing can be used to show the presence of bugs, but never to show their absence!
+-- Edsger W. Dijkstra, Notes on Structured Programming, 1970
+%
+The question of whether Machines Can Think... is about as relevant as the question of whether Submarines Can Swim.
+-- Edsger W. Dijkstra, The threats to computing science, 1984
+%
+The purpose of computing is insight, not numbers.
+-- Richard Hamming, Numerical Methods for Scientists and Engineers, 1962
+%
+Controlling complexity is the essence of computer programming.
+-- Brian Kernighan and P. J. Plauger, Software Tools, 1976
+%
+Everyone knows that debugging is twice as hard as writing a program in the first place. So if you're as clever as you can be when you write it, how will you ever debug it?
+-- Brian Kernighan and P. J. Plauger, The Elements of Programming Style, 1978
+%
+Adding manpower to a late software project makes it later.
+-- Fred Brooks, The Mythical Man-Month, 1975
+%
+Plan to throw one away; you will, anyhow.
+-- Fred Brooks, The Mythical Man-Month, 1975
+%
+We can only see a short distance ahead, but we can see plenty there that needs to be done.
+-- Alan Turing, Computing Machinery and Intelligence, 1950
+%
+There are two ways of constructing a software design: One way is to make it so simple that there are obviously no deficiencies, and the other way is to make it so complicated that there are no obvious deficiencies.
+-- C. A. R. Hoare, The Emperor's Old Clothes, 1980
+%
+The price of reliability is the pursuit of the utmost simplicity.
+-- C. A. R. Hoare, The Emperor's Old Clothes, 1980
+%
+A language that doesn't affect the way you think about programming, is not worth knowing.
+-- Alan Perlis, Epigrams on Programming, 1982
+%
+Simplicity does not precede complexity, but follows it.
+-- Alan Perlis, Epigrams on Programming, 1982
+%
+Programs must be written for people to read, and only incidentally for machines to execute.
+-- Harold Abelson and Gerald Jay Sussman, Structure and Interpretation of Computer Programs, 1985
+%
+The Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform.
+-- Ada Lovelace, Notes on the Analytical Engine, 1843
+%
+On two occasions I have been asked, 'Pray, Mr. Babbage, if you put into the machine wrong figures, will the right answers come out?'
+-- Charles Babbage, Passages from the Life of a Philosopher, 1864
+%
+Talk is cheap. Show me the code.
+-- Linus Torvalds, on the linux-kernel mailing list, 2000
+%
+Given enough eyeballs, all bugs are shallow.
+-- Eric S. Raymond, The Cathedral and the Bazaar, 1997
+%
+Data dominates. If you've chosen the right data structures and organized things well, the algorithms will almost always be self-evident.
+-- Rob Pike, Notes on Programming in C, 1989
+%
+Fancy algorithms are slow when n is small, and n is usually small.
+-- Rob Pike, Notes on Programming in C, 1989
+%
+Write programs that do one thing and do it well. Write programs to work together. Write programs to handle text streams, because that is a universal interface.
+-- Doug McIlroy, in The Art of Unix Programming, 2003
+%
+The first 90 percent of the code accounts for the first 90 percent of the development time. The remaining 10 percent of the code accounts for the other 90 percent of the development time.
+-- Tom Cargill, in Programming Pearls by Jon Bentley, 1985
+%
+Any sufficiently advanced technology is indistinguishable from magic.
+-- Arthur C. Clarke, Profiles of the Future, 1973
+%

@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 96 commands, not counting the ones nobody talks about.
+Macanux has 97 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -149,6 +149,7 @@ Things without a purpose.
 | `joke` | tell one | `joke` | 0.2.0 |
 | `magic8ball [question...]` | ask any question, get some answer | `magic8ball should I deploy on a Friday?` | 0.2.0 |
 | `matrix [options]` | watch it rain | `matrix` | 0.1.0 |
+| `quote [word...]` | say something worth remembering | `quote` | 0.2.0 |
 
 ## games
 
