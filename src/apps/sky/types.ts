@@ -20,12 +20,20 @@ export interface Scene {
   update(dt: number, speed: number): void;
   /** Paints the whole picture. The background is already there. */
   draw(frame: Frame): void;
+  /** A key was pressed. Only for scenes that take keys. */
+  feed?(): void;
+  /** Begins to end it. */
+  quench?(): void;
+  /** True when there is nothing left to watch. */
+  done?(): boolean;
 }
 
 /** What every file in `scenes/` exports. The name of the file is the name of the scene. */
 export interface SceneModule {
   /** For people who cannot see it. */
   label: string;
+  /** Keys then do something to it, and only Escape or a tap ends it. */
+  takesKeys?: boolean;
   /** Called again when the size changes. Sizes are in large pixels. */
   create(width: number, height: number, rng: Rng): Scene;
 }

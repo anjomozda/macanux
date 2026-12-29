@@ -89,6 +89,19 @@ test('the stars move, or twinkle where they are', async ({ machine, page }) => {
   await machine.prompt();
 });
 
+test('keys feed the fire, and Escape puts it out', async ({ machine, page }) => {
+  const fire = page.getByRole('img', { name: /fire.*Escape ends it/ });
+  await machine.open('fire');
+  await expect(fire).toBeVisible();
+  await page.waitForTimeout(300);
+  await page.keyboard.press('q');
+  await page.keyboard.press('Enter');
+  await expect(fire).toBeVisible();
+  await page.keyboard.press('Escape');
+  await machine.prompt();
+  await expect(fire).toHaveCount(0);
+});
+
 test('it stops raining when a key is pressed', async ({ machine, page }) => {
   await machine.open('matrix');
   await expect(page.locator('canvas').first()).toBeVisible();

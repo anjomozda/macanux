@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 
-const MODIFIERS = ['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock', 'Fn'];
+export const MODIFIERS = ['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock', 'Fn'];
 
 /** Any key or tap. The key does nothing else, so that "any key" never types a letter. */
 export function useAnyKey(action: () => void, delay = 0, enabled = true): void {
