@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 103 commands, not counting the ones nobody talks about.
+Macanux has 104 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -121,6 +121,7 @@ Developer tools.
 | --- | --- | --- | --- |
 | `base64 [options] [file]` | encode and decode Base64 | `echo hello \| base64` | 0.2.0 |
 | `json [options] [file] [path]` | make JSON readable, small or useful | `echo '{"cat":"Macan","lives":9}' \| json` | 0.2.0 |
+| `lorem [options] [paragraphs]` | fill a page with the thoughts of a cat | `lorem` | 0.2.0 |
 | `timestamp [options] [when...]` | translate between dates and numbers | `timestamp` | 0.2.0 |
 | `urldecode [options] [text...]` | make addresses readable again | `urldecode black%20cat` | 0.2.0 |
 | `urlencode [options] [text...]` | make text safe for addresses | `urlencode "black cat"` | 0.2.0 |

@@ -40,6 +40,7 @@ All notable changes to Macanux are written down here. The format follows
 - Two achievements for people who are careful: Plan B and Clean Paws.
 - `diff` shows what is different.
 - `urldecode` reads what `urlencode` has written.
+- `lorem` fills the page, with cats.
 
 ## [0.1.0] First Life, 2026-12-24
 
