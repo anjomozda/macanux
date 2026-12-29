@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 104 commands, not counting the ones nobody talks about.
+Macanux has 105 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -87,6 +87,7 @@ Reading and slicing text.
 | --- | --- | --- | --- |
 | `cat [options] [file...]` | print files | `cat welcome.txt` | 0.1.0 |
 | `cut [options] [file...]` | take columns out of text | `cut -d , -f 1,3 ~/Documents/groceries.csv` | 0.2.0 |
+| `fold [options] [file...]` | break long lines | `fortune \| fold -s -w 30` | 0.2.0 |
 | `grep [options] <pattern> [file...]` | find lines that match a pattern | `grep cat welcome.txt` | 0.1.0 |
 | `head [options] [file...]` | print the first lines | `head -3 welcome.txt` | 0.1.0 |
 | `less [file...]` | read a long text page by page | `less welcome.txt` | 0.1.0 |
