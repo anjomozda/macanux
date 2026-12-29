@@ -37,6 +37,7 @@ All notable changes to Macanux are written down here. The format follows
 - `urlencode` makes text safe for addresses.
 - `banner` writes in very large letters.
 - `tee` writes down what passes by.
+- Two achievements for people who are careful: Plan B and Clean Paws.
 
 ## [0.1.0] First Life, 2026-12-24
 
