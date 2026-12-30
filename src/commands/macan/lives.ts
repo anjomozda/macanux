@@ -17,7 +17,7 @@ export default defineCommand({
   macan: 'Some things are hidden for a reason. Look closer.',
   seeAlso: ['macan'],
   run({ args, system, print, style, stderr, columns }) {
-    const { found } = system.lives;
+    const { found, hint } = system.lives;
     if (args[0] !== undefined) {
       const number = Number(args[0]);
       if (!Number.isInteger(number) || number < 1 || number > LIVES) {
@@ -48,6 +48,10 @@ export default defineCommand({
           ? `${style.bright('●')} ${style.command(`lives ${number}`, `Life ${number}`)}  ${chapter.title}`
           : `${style.dark('○')} ${style.muted(`Life ${number}  ${chapter ? 'he has left a trace' : 'not remembered yet'}`)}`,
       );
+    }
+    if (hint) {
+      print();
+      for (const line of wrap(hint, columns)) print(style.muted(line));
     }
     return 0;
   },
