@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 107 commands, not counting the ones nobody talks about.
+Macanux has 108 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -114,6 +114,7 @@ Everyday tools.
 | `notify [options] [text...]` | get your own attention | `notify "the tea is ready"` | 0.3.0 |
 | `random [options] [choice...]` | pick a number, or one of several things | `random 1 6` | 0.2.0 |
 | `seq [options] <first step last...>` | count, forwards or backwards | `seq 5` | 0.2.0 |
+| `todo [options] [task...]` | remember what has to be done | `todo buy tuna` | 0.3.0 |
 
 ## developer
 
