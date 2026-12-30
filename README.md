@@ -80,7 +80,7 @@ Type `help` to see them, `man <command>` to understand them, and Tab when you ar
 - **Reading and slicing text:** `cat` `cut` `fold` `grep` `head` `less` `nano` `nl` `rev` `sort` `tac` `tail` `tee` `tr` `uniq` `wc`
 - **Everyday tools:** `calc` `coinflip` `dice` `random` `seq`
 - **Developer tools:** `base64` `json` `lorem` `timestamp` `urldecode` `urlencode` `uuid`
-- **The cat:** `feed` `lives` `macan` `meow` `nap` `pet` `play` `purr` `wake`
+- **The cat:** `feed` `lives` `macan` `meow` `mood` `nap` `pet` `play` `purr` `wake`
 - **Things without a purpose:** `banner` `coffee` `cowsay` `fortune` `joke` `magic8ball` `matrix` `quote`
 - **Games:** `snake`
 

@@ -42,6 +42,7 @@ All notable changes to Macanux are written down here. The format follows
 - `urldecode` reads what `urlencode` has written.
 - `lorem` fills the page, with cats.
 - `fold` breaks long lines.
+- `mood` tells you why he looks at you like that.
 
 ## [0.1.0] First Life, 2026-12-24
 
