@@ -46,6 +46,7 @@ All notable changes to Macanux are written down here. The format follows
 - The second of nine lives can be found.
 - Programs can get your attention.
 - `todo` keeps the list in an ordinary file.
+- `notes` is for everything else.
 
 ## [0.1.0] First Life, 2026-12-24
 
