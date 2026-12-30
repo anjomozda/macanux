@@ -300,7 +300,8 @@ export class Shell {
 
     const status = await this.#invoke(command, name, argv, io);
     if (this.interactive) {
-      this.system.events.emit('exec', { name: command.name, args: argv, status });
+      const { cwd, home } = this;
+      this.system.events.emit('exec', { name: command.name, args: argv, status, cwd, home });
     }
     return status;
   }

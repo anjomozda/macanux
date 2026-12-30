@@ -14,7 +14,7 @@ export interface SystemEvents {
   idle: { seconds: number };
 
   /** A command that a person started has finished. */
-  exec: { name: string; args: string[]; status: number };
+  exec: { name: string; args: string[]; status: number; cwd: string; home: string };
   /** A whole line that a person typed has finished. */
   line: { text: string; status: number; commands: number };
   unknown: { name: string; suggestion?: string };
