@@ -29,6 +29,10 @@ export interface SystemEvents {
   /** One of the nine lives has been found. */
   life: { number: number };
   achievement: { id: string };
+  /** A message for the person, from a timer or from themselves. */
+  notice: { title: string; text: string };
+  /** One came while nobody was looking, and the browser has not been asked whether it may call. */
+  missed: Nothing;
   game: { id: string; score: number; record: boolean };
   theme: { id: string };
 

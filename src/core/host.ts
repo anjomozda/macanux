@@ -16,11 +16,22 @@ export interface Host {
   pick(options: { accept?: string; many?: boolean }, signal: AbortSignal): Promise<PickedFile[]>;
   /** Returns whether the page fills the screen afterwards. */
   toggleFullscreen(): Promise<boolean>;
+  /** The person is looking at something else at the moment. */
+  away(): boolean;
+  notifications: {
+    permission(): Permission;
+    /** Lets the browser ask the person. */
+    ask(): Promise<Permission>;
+    show(title: string, text: string): void;
+  };
   /** Loads the page again. */
   reload(): void;
   /** Installs a new version that has been downloaded. False when there is none. */
   update(): boolean;
 }
+
+/** `default` means that nobody has been asked, `missing` that the browser cannot do it. */
+export type Permission = NotificationPermission | 'missing';
 
 export interface PickedFile {
   name: string;
@@ -41,6 +52,8 @@ export const TEST_HOST: Host = {
   save: () => {},
   pick: async () => [],
   toggleFullscreen: async () => true,
+  away: () => false,
+  notifications: { permission: () => 'missing', ask: async () => 'missing', show: () => {} },
   reload: () => {},
   update: () => false,
 };
@@ -106,10 +119,33 @@ export function browserHost(update: () => boolean = () => false): Host {
       await document.documentElement.requestFullscreen();
       return true;
     },
+    away: () => document.hidden || !document.hasFocus(),
+    notifications: browserNotifications,
     reload: () => location.reload(),
     update,
   };
 }
+
+const browserNotifications: Host['notifications'] = {
+  permission: () => ('Notification' in globalThis ? Notification.permission : 'missing'),
+  ask: async () => ('Notification' in globalThis ? Notification.requestPermission() : 'missing'),
+  show(title, body) {
+    const options = { body, icon: './icon-192.png' };
+    try {
+      const note = new Notification(title, options);
+      note.addEventListener('click', () => {
+        window.focus();
+        note.close();
+      });
+    } catch {
+      // Browsers on Android only show them through the service worker.
+      void navigator.serviceWorker
+        ?.getRegistration()
+        .then((registration) => registration?.showNotification(title, options))
+        .catch(() => {});
+    }
+  },
+};
 
 function pickFiles(
   options: { accept?: string; many?: boolean },
