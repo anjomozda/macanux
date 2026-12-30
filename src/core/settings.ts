@@ -109,6 +109,14 @@ export const SETTINGS = {
     title: 'Show Macan',
     summary: 'He is still there when you turn this off. You just cannot see him',
   },
+  fishing: {
+    type: 'choice',
+    default: 'normal',
+    choices: ['normal', 'long', 'endless'],
+    group: 'Macan',
+    title: 'Time to pull',
+    summary: 'How long a fish waits on the hook',
+  },
   voice: {
     type: 'choice',
     default: 'chatty',
