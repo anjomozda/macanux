@@ -13,6 +13,12 @@ function classOf({ style }: Segment): string | undefined {
   return names.join(' ') || undefined;
 }
 
+/** Colours that no theme has a name for. */
+const paintOf = ({ style }: Segment) =>
+  style.rgb || style.backgroundRgb
+    ? { color: style.rgb, background: style.backgroundRgb }
+    : undefined;
+
 /**
  * Commands inside the output are plain text with a `data-fill` attribute, so that they can be
  * selected and copied. TerminalView listens for clicks on them. Whoever uses the keyboard
@@ -21,12 +27,14 @@ function classOf({ style }: Segment): string | undefined {
 export function Segments({ segments }: { segments: readonly Segment[] }) {
   return segments.map((segment, index) => {
     const className = classOf(segment);
+    const paint = paintOf(segment);
     const { link, text } = segment;
     if (link?.startsWith('cmd:')) {
       return (
         <span
           key={index}
           className={`${css.command} ${className ?? ''}`}
+          style={paint}
           data-fill={link.slice('cmd:'.length)}
         >
           {text}
@@ -39,6 +47,7 @@ export function Segments({ segments }: { segments: readonly Segment[] }) {
           key={index}
           tabIndex={-1}
           className={`${css.link} ${className ?? ''}`}
+          style={paint}
           href={link}
           target="_blank"
           rel="noreferrer"
@@ -47,8 +56,8 @@ export function Segments({ segments }: { segments: readonly Segment[] }) {
         </a>
       );
     }
-    return className ? (
-      <span key={index} className={className}>
+    return className || paint ? (
+      <span key={index} className={className} style={paint}>
         {text}
       </span>
     ) : (

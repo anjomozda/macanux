@@ -8,6 +8,9 @@ export type Color = 'text' | 'bright' | 'green' | 'muted' | 'dark' | 'error' | '
 export interface TextStyle {
   color?: Color;
   background?: Color;
+  /** A 24-bit colour as `#rrggbb`. It takes the place of `color`. */
+  rgb?: string;
+  backgroundRgb?: string;
   bold?: true;
   dim?: true;
   italic?: true;
@@ -35,6 +38,9 @@ export interface Style extends Record<Color, Paint> {
   /** Paints the background. Only pictures use it. */
   on(color: Color, text: string): string;
   link(target: string, text?: string): string;
+  /** Any colour, given as `#rrggbb`. Only for showing colours, the theme has its own names. */
+  rgb(hex: string, text: string): string;
+  onRgb(hex: string, text: string): string;
   /** A command the reader can click or tap to put it on the prompt. */
   command(line: string, text?: string): string;
 }
@@ -48,6 +54,11 @@ const paint =
 
 const osc = (target: string, text: string): string =>
   `${ESC}]8;;${target}${ESC}\\${text}${ESC}]8;;${ESC}\\`;
+
+const trueColor = (layer: 38 | 48, hex: string, text: string): string => {
+  const [r, g, b] = [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
+  return `${ESC}[${layer};2;${r};${g};${b}m${text}${ESC}[${layer + 1}m`;
+};
 
 const BACKGROUNDS: Record<Color, number> = {
   dark: 40,
@@ -75,6 +86,8 @@ export const ansi: Style = {
   inverse: paint(7, 27),
   on: (color, text) => paint(BACKGROUNDS[color], 49)(text),
   link: (target, text = target) => osc(target, text),
+  rgb: (hex, text) => trueColor(38, hex, text),
+  onRgb: (hex, text) => trueColor(48, hex, text),
   command: (line, text = line) => osc(`cmd:${line}`, text),
 };
 
@@ -97,6 +110,8 @@ export const plain: Style = {
   inverse: same,
   on: (_color, text) => text,
   link: (target, text = target) => text,
+  rgb: (_hex, text) => text,
+  onRgb: (_hex, text) => text,
   command: (line, text = line) => text,
 };
 
@@ -145,11 +160,34 @@ export class AnsiParser {
       const [, codes, final, link] = match;
       if (link !== undefined) this.#link = SAFE_LINK.test(link) ? link : undefined;
       else if (final === 'm') {
-        for (const code of (codes || '0').split(';')) this.#apply(Number(code));
+        const all = (codes || '0').split(';').map(Number);
+        for (let i = 0; i < all.length; i++) {
+          const code = all[i]!;
+          if (code !== 38 && code !== 48) this.#apply(code);
+          else {
+            // `38;2;r;g;b` is one colour. Its numbers must not be read as codes of their own.
+            if (all[i + 1] === 2) this.#applyRgb(code, all.slice(i + 2, i + 5));
+            i += all[i + 1] === 2 ? 4 : all[i + 1] === 5 ? 2 : all.length;
+          }
+        }
       }
     }
     push(text.slice(last));
     return segments;
+  }
+
+  #applyRgb(code: 38 | 48, parts: number[]): void {
+    if (parts.length !== 3 || parts.some((part) => !(part >= 0 && part <= 255))) return;
+    const hex = `#${parts.map((part) => part.toString(16).padStart(2, '0')).join('')}`;
+    const style: TextStyle = { ...this.#style };
+    if (code === 38) {
+      delete style.color;
+      style.rgb = hex;
+    } else {
+      delete style.background;
+      style.backgroundRgb = hex;
+    }
+    this.#style = style;
   }
 
   #apply(code: number): void {
@@ -194,14 +232,19 @@ export class AnsiParser {
         break;
       case 39:
         delete style.color;
+        delete style.rgb;
         break;
       case 49:
         delete style.background;
+        delete style.backgroundRgb;
         break;
       default: {
         const background = (code >= 40 && code <= 47) || (code >= 100 && code <= 107);
         const next = COLORS[background ? code - 10 : code];
-        if (next) style[background ? 'background' : 'color'] = next;
+        if (next) {
+          style[background ? 'background' : 'color'] = next;
+          delete style[background ? 'backgroundRgb' : 'rgb'];
+        }
       }
     }
     this.#style = style;
