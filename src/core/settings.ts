@@ -5,7 +5,7 @@ import { DEFAULT_THEME, themes } from '../themes/index.ts';
 interface SpecBase {
   title: string;
   summary: string;
-  group: 'Screen' | 'Motion' | 'Terminal' | 'Macan';
+  group: 'Screen' | 'Motion' | 'Terminal' | 'Calendar' | 'Macan';
 }
 
 export type SettingSpec = SpecBase &
@@ -93,6 +93,14 @@ export const SETTINGS = {
     group: 'Terminal',
     title: 'Suggestions',
     summary: 'Grey text that completes the line from your history',
+  },
+  weekStart: {
+    type: 'choice',
+    default: 'auto',
+    choices: ['auto', 'monday', 'sunday', 'saturday'],
+    group: 'Calendar',
+    title: 'Week starts on',
+    summary: 'auto follows the language of your browser',
   },
   macan: {
     type: 'toggle',

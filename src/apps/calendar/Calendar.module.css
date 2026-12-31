@@ -1,0 +1,252 @@
+.head {
+  display: grid;
+  flex: none;
+  align-items: center;
+  color: var(--green);
+  grid-template-columns: 44px 44px minmax(0, 1fr) 44px 44px;
+  margin: 0 auto;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.head h2 {
+  overflow: hidden;
+  width: 20ch;
+  max-width: 100%;
+  color: var(--bright);
+  font-weight: 700;
+  justify-self: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.head button {
+  min-height: calc(var(--row) + 8px);
+}
+
+/* All three views fill the same space, so nothing around them ever moves. */
+.page {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 0 var(--edge-x) 8px;
+}
+
+.month {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: auto repeat(6, minmax(0, 1fr));
+}
+
+.names,
+.row {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.names {
+  color: var(--muted);
+  padding-bottom: 2px;
+}
+
+.names span {
+  padding-left: calc(0.5ch + 1px);
+}
+
+.row > div {
+  display: grid;
+  min-height: 0;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.cell {
+  overflow: hidden;
+  border: 1px solid transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.month .cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top-color: var(--dark);
+  padding: 0 0.5ch;
+}
+
+.cell b {
+  flex: none;
+  font-weight: 400;
+}
+
+.cell[data-other] {
+  color: var(--muted);
+}
+
+.cell[data-today] b {
+  background: var(--green);
+  box-shadow: 0 0 0 2px var(--green);
+  color: var(--background);
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.cell[data-selected] {
+  border-color: var(--bright);
+  background: var(--raised);
+}
+
+.cell:focus-visible {
+  outline: 1px solid var(--bright);
+  outline-offset: -2px;
+}
+
+.month .cell span {
+  overflow: hidden;
+  max-width: 100%;
+  flex: none;
+  color: var(--green);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.month .cell i {
+  display: none;
+  color: var(--green);
+  font-style: normal;
+}
+
+.week {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  list-style: none;
+}
+
+.week li {
+  display: grid;
+  min-height: 0;
+}
+
+.week .cell {
+  display: grid;
+  align-items: center;
+  border-top-color: var(--dark);
+  gap: 2ch;
+  grid-template-columns: 3ch 2ch minmax(0, 1fr);
+  padding: 0 1ch;
+}
+
+.week .cell[data-selected] {
+  border-color: var(--bright);
+}
+
+.week .cell b {
+  text-align: right;
+}
+
+.week .cell span:first-child {
+  color: var(--muted);
+}
+
+.week .cell span:last-child {
+  overflow: hidden;
+  color: var(--green);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day {
+  display: flex;
+  overflow: hidden auto;
+  width: min(100%, 60ch);
+  flex-direction: column;
+  border-top: 1px solid var(--dark);
+  gap: calc(var(--row) / 2);
+  justify-self: center;
+  outline: none;
+  overflow-wrap: anywhere;
+  padding: var(--row) 1ch;
+}
+
+.big {
+  color: var(--bright);
+  font-family: var(--bios);
+  font-size: 2.6em;
+  line-height: 1.1;
+}
+
+.day ul {
+  list-style: none;
+}
+
+.day li {
+  color: var(--green);
+}
+
+.day li b {
+  color: var(--bright);
+}
+
+.help {
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .head button:hover {
+    color: var(--bright);
+  }
+
+  .cell:hover:not([data-selected]) {
+    background: var(--surface);
+  }
+}
+
+@media (pointer: coarse) {
+  .head button {
+    min-height: 44px;
+  }
+}
+
+@media (width < 760px), (height < 480px) {
+  .month .cell {
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .names span {
+    padding: 0;
+    text-align: center;
+  }
+
+  .month .cell span {
+    display: none;
+  }
+
+  .month .cell i {
+    display: block;
+    height: 0;
+    font-size: 0.6em;
+    line-height: 1.4;
+  }
+}
+
+@media (height < 480px) {
+  /* There is no room below the number. */
+  .month .cell {
+    flex-direction: row;
+  }
+
+  .month .cell i {
+    width: 0;
+    height: auto;
+    text-indent: 1ch;
+  }
+
+  .day {
+    padding-block: 4px;
+  }
+}

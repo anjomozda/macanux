@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 109 commands, not counting the ones nobody talks about.
+Macanux has 110 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -109,6 +109,7 @@ Everyday tools.
 | Command | What it does | Try | Since |
 | --- | --- | --- | --- |
 | `calc [expression...]` | work something out | `calc 2 * (3 + 4)` | 0.2.0 |
+| `calendar [date]` | walk through days, weeks and months | `calendar` | 0.3.0 |
 | `coinflip [times]` | let a coin decide | `coinflip` | 0.2.0 |
 | `dice [throw...]` | roll any dice you can write down | `dice` | 0.2.0 |
 | `notes [options] [name...]` | write down everything else | `notes fish recipes` | 0.3.0 |
