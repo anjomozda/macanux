@@ -48,6 +48,7 @@ All notable changes to Macanux are written down here. The format follows
 - `todo` keeps the list in an ordinary file.
 - `notes` is for everything else.
 - `calendar` is a month you can walk through.
+- `timer` counts down, even while you are away.
 
 ## [0.1.0] First Life, 2026-12-24
 
