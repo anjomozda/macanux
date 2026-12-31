@@ -1,6 +1,7 @@
 import { pick, type Rng } from '../../core/random.ts';
+import { HEAD, HEAD_BLINK } from '../art.ts';
 import type { Action, Frame, Game } from '../types.ts';
-import { FISH, HEAD, HEAD_BLINK, stamp, VASE, YARN } from './art.ts';
+import { FISH, stamp, VASE, YARN } from './art.ts';
 
 export const COLUMNS = 20;
 export const ROWS = 20;

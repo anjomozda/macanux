@@ -1,6 +1,6 @@
 export type Action = 'up' | 'down' | 'left' | 'right' | 'a' | 'b';
 
-export interface GameDefinition {
+interface Described {
   /** Also the name of its command and of its directory. */
   id: string;
   title: string;
@@ -13,8 +13,21 @@ export interface GameDefinition {
   touch: 'dpad' | 'none';
   levels: readonly string[];
   macan?: string;
-  load(): Promise<{ default: () => Game }>;
 }
+
+/** A game that draws a picture and moves by itself. It plays in the arcade. */
+export interface PictureGame extends Described {
+  load(): Promise<{ default: () => Game }>;
+  app?: never;
+}
+
+/** A game made of buttons and text has an app of its own, in `src/apps/`. */
+export interface BoardGame extends Described {
+  app: string;
+  load?: never;
+}
+
+export type GameDefinition = PictureGame | BoardGame;
 
 export interface Frame {
   context: CanvasRenderingContext2D;

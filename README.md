@@ -82,7 +82,7 @@ Type `help` to see them, `man <command>` to understand them, and Tab when you ar
 - **Developer tools:** `base64` `json` `lorem` `timestamp` `urldecode` `urlencode` `uuid`
 - **The cat:** `feed` `lives` `macan` `meow` `mood` `nap` `pet` `play` `purr` `wake`
 - **Things without a purpose:** `banner` `coffee` `cowsay` `fortune` `joke` `magic8ball` `matrix` `quote`
-- **Games:** `snake`
+- **Games:** `minesweeper` `snake`
 
 <!-- commands:end -->
 

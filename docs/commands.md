@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 111 commands, not counting the ones nobody talks about.
+Macanux has 112 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -171,4 +171,5 @@ Games.
 
 | Command | What it does | Try | Since |
 | --- | --- | --- | --- |
+| `minesweeper [level]` | find the sleeping cats, and do not wake them | `minesweeper` | 0.3.0 |
 | `snake [level]` | a cat that gets longer with every fish | `snake` | 0.1.0 |

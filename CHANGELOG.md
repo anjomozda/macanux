@@ -50,6 +50,7 @@ All notable changes to Macanux are written down here. The format follows
 - `calendar` is a month you can walk through.
 - `timer` counts down, even while you are away.
 - The third of nine lives can be found.
+- Minesweeper, with sleeping cats instead of mines.
 
 ## [0.1.0] First Life, 2026-12-24
 
