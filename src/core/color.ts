@@ -46,6 +46,12 @@ const NAMES = new Map(
     .flatMap((word, index, words) => (index % 2 === 0 ? [[word, words[index + 1]!] as const] : [])),
 );
 
+/** Every name that CSS has for exactly this colour. */
+export function namesOf(color: Rgb): string[] {
+  const digits = toHex(color).slice(1);
+  return [...NAMES].filter(([, value]) => value === digits).map(([name]) => name);
+}
+
 const clamp = (value: number): number => Math.min(1, Math.max(0, value));
 
 function fromHex(digits: string): Rgb | undefined {
@@ -133,6 +139,26 @@ function fromOklch(lightness: number, chroma: number, hue: number): Parsed {
   const clipped = parts.some((part) => part < -0.001 || part > 1.001);
   const color = parts.map((part) => clamp(gamma(clamp(part)))) as unknown as Rgb;
   return { color, clipped };
+}
+
+/**
+ * The colour that lies `part` of the way from one to the other, where 0 is the first and 1 the
+ * second. Mixed in Oklab, so that equal parts look like equal steps.
+ */
+export function mix(from: Rgb, to: Rgb, part: number): Rgb {
+  const flat = (color: Rgb) => {
+    const [lightness, chroma, hue] = toOklch(color);
+    const angle = (hue * Math.PI) / 180;
+    return [lightness, chroma * Math.cos(angle), chroma * Math.sin(angle)] as const;
+  };
+  const start = flat(from);
+  const end = flat(to);
+  const [lightness, a, b] = start.map((value, i) => value + (end[i]! - value) * part) as [
+    number,
+    number,
+    number,
+  ];
+  return fromOklch(lightness, Math.hypot(a, b), (Math.atan2(b, a) * 180) / Math.PI).color;
 }
 
 type Reader = (first: string, second: string, third: string) => Parsed | undefined;
