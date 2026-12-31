@@ -1,4 +1,5 @@
 import type { System } from '../core/system.ts';
+import { speakingClock } from '../story/clock.ts';
 import type { FileSystem } from './vfs.ts';
 
 const TREES = ['/bin', '/dev', '/proc', '/tmp'];
@@ -43,6 +44,7 @@ function mountDevices(fs: FileSystem, system: System): void {
     read: () =>
       `${Array.from({ length: 64 }, () => Math.floor(system.rng() * 16).toString(16)).join('')}\n`,
   });
+  fs.mountDevice('/dev/clock', { read: () => speakingClock(system.now()) });
   fs.mountDevice('/dev/cat0', { read: () => `${system.macan.mood}\n` });
 }
 
