@@ -22,6 +22,7 @@ export default defineCommand({
     '-size <+n|-n>: larger or smaller than n bytes, or n with k, M or G',
     '-empty: nothing in it',
     '-maxdepth <n>: do not go deeper',
+    '-print0: end each name with a zero byte, for xargs -0',
   ].join('\n'),
   passthrough: true,
   args: [{ name: 'path and tests', optional: true, many: true, complete: 'path' }],
@@ -32,11 +33,12 @@ export default defineCommand({
   ],
   macan: 'Looking for me? Try the warmest directory.',
   seeAlso: ['tree', 'grep', 'ls'],
-  run({ args, fs, path, print, complain, style }) {
+  run({ args, fs, path, stdout, print, complain, style }) {
     const roots: string[] = [];
     const tests: Test[] = [];
     let maxDepth = Number.POSITIVE_INFINITY;
     const rest = [...args];
+    let zero = false;
     while (rest[0] !== undefined && !rest[0].startsWith('-')) roots.push(rest.shift()!);
 
     while (rest.length > 0) {
@@ -84,6 +86,9 @@ export default defineCommand({
           maxDepth = Number(value());
           if (!Number.isInteger(maxDepth)) throw new UsageError('-maxdepth needs a whole number');
           break;
+        case '-print0':
+          zero = true;
+          break;
         default:
           throw new UsageError(`unknown test ${test}`);
       }
@@ -98,7 +103,8 @@ export default defineCommand({
           const below = stat.path.slice(top === '/' ? 0 : top.length);
           const shown = stat.path === top ? root : root.replace(/\/$/, '') + below;
           const open = `${stat.kind === 'dir' ? 'cd' : 'cat'} ${quote(stat.path)}`;
-          print(style.command(open, shown));
+          if (zero) stdout.write(`${shown}\0`);
+          else print(style.command(open, shown));
         }
       } catch (error) {
         if (!(error instanceof FsError)) throw error;
