@@ -78,7 +78,7 @@ Type `help` to see them, `man <command>` to understand them, and Tab when you ar
 - **The machine itself:** `about` `achievements` `alias` `cal` `changelog` `clear` `date` `echo` `env` `exit` `export` `false` `fullscreen` `help` `history` `hostname` `man` `neofetch` `reboot` `reset` `roadmap` `settings` `shutdown` `sleep` `source` `sudo` `sysinfo` `theme` `time` `true` `unalias` `uname` `unset` `uptime` `version` `which` `whoami`
 - **Files and directories:** `backup` `cd` `chmod` `cp` `df` `diff` `download` `du` `file` `find` `ls` `mkdir` `mv` `pwd` `restore` `rm` `rmdir` `stat` `touch` `trash` `tree` `upload`
 - **Reading and slicing text:** `cat` `cut` `fold` `grep` `head` `less` `nano` `nl` `rev` `sort` `tac` `tail` `tee` `tr` `uniq` `wc`
-- **Everyday tools:** `calc` `calendar` `coinflip` `dice` `notes` `notify` `random` `seq` `timer` `todo`
+- **Everyday tools:** `calc` `calendar` `coinflip` `convert` `dice` `notes` `notify` `random` `seq` `timer` `todo`
 - **Developer tools:** `base64` `json` `lorem` `timestamp` `urldecode` `urlencode` `uuid`
 - **The cat:** `feed` `lives` `macan` `meow` `mood` `nap` `pet` `play` `purr` `wake`
 - **Things without a purpose:** `banner` `coffee` `cowsay` `fortune` `joke` `magic8ball` `matrix` `quote`
