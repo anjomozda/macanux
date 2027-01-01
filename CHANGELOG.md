@@ -53,6 +53,7 @@ All notable changes to Macanux are written down here. The format follows
 - Minesweeper, with sleeping cats instead of mines.
 - `convert` turns miles into kilometres, and more.
 - `ascii` shows the table everybody forgets.
+- `paste` puts files next to each other.
 
 ## [0.1.0] First Life, 2026-12-24
 
