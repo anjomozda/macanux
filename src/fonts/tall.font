@@ -1,0 +1,47 @@
+ink: █
+height: 7
+
+A    B    C    D    E    F    G    H    I   J    K    L
+ oo  ooo   ooo ooo  oooo oooo  oo  o  o ooo   oo o  o o
+o  o o  o o    o  o o    o    o  o o  o  o     o o  o o
+o  o o  o o    o  o o    o    o    o  o  o     o o o  o
+oooo ooo  o    o  o ooo  ooo  o oo oooo  o     o oo   o
+o  o o  o o    o  o o    o    o  o o  o  o     o o o  o
+o  o o  o o    o  o o    o    o  o o  o  o  o  o o  o o
+o  o ooo   ooo ooo  oooo o     oo  o  o ooo  oo  o  o oooo
+
+M     N    O    P    Q    R    S    T     U    V     W
+o   o o  o  oo  ooo   oo  ooo   ooo ooooo o  o o   o o   o
+oo oo oo o o  o o  o o  o o  o o      o   o  o o   o o   o
+o o o oo o o  o o  o o  o o  o o      o   o  o o   o o   o
+o o o o oo o  o ooo  o  o ooo   oo    o   o  o o   o o o o
+o   o o oo o  o o    o oo o o     o   o   o  o  o o  o o o
+o   o o  o o  o o    o  o o  o    o   o   o  o  o o  oo oo
+o   o o  o  oo  o     ooo o  o ooo    o    oo    o   o   o
+
+X    Y     Z    0    1   2    3    4    5    6    7    8
+o  o o   o oooo  oo   o   oo  ooo    o  oooo  oo  oooo  oo
+o  o o   o    o o  o oo  o  o    o  oo  o    o       o o  o
+ oo   o o    o  o oo  o     o    o o o  o    o       o o  o
+ oo    o    o   oo o  o    o   oo  o o  ooo  ooo    o   oo
+ oo    o   o    o  o  o   o      o oooo    o o  o  o   o  o
+o  o   o   o    o  o  o  o       o   o     o o  o  o   o  o
+o  o   o   oooo  oo  ooo oooo ooo    o  ooo   oo   o    oo
+
+9    . ,  ! ?    : ;  -   _    ' "   (   )   [  ]  /    \
+ oo       o  oo                o o o   o o   oo oo    o o
+o  o      o o  o               o o o  o   o  o   o    o o
+o  o      o    o o  o                o     o o   o   o   o
+ ooo      o   o       ooo            o     o o   o   o   o
+   o      o  o                       o     o o   o  o     o
+   o    o        o  o                 o   o  o   o o       o
+ oo  o o  o  o     o      oooo         o o   oo oo o       o
+
+| +     =    *     <    >    #     %     &     @     $
+o                     o o     o o  oo  o  oo    ooo    o
+o   o        o o o   o   o    o o  oo o  o  o  o   o  oooo
+o   o   oooo  ooo   o     o  ooooo    o  o o   o ooo o o
+o ooooo      ooooo o       o  o o    o    o    o o o  ooo
+o   o   oooo  ooo   o     o  ooooo  o    o o o o ooo   o o
+o   o        o o o   o   o    o o   o oo o  o  o     oooo
+o                     o o     o o  o  oo  oo o  oooo   o

@@ -5,20 +5,20 @@ import type { Style } from '../../terminal/ansi.ts';
 import { inputLines } from '../_files.ts';
 import { defineCommand } from '../types.ts';
 
-/** Breaks a text so that no line is wider than `width` pixels. Letters are never cut. */
-export function breakLarge(text: string, width: number): string[] {
+/** Breaks a text so that no line is wider than `width`, as `measure` counts it. */
+export function breakLarge(text: string, width: number, measure = widthOf): string[] {
   const lines: string[] = [];
   let line = '';
   for (const word of text.split(/\s+/).filter(Boolean)) {
     const longer = line ? `${line} ${word}` : word;
-    if (widthOf(longer) <= width) {
+    if (measure(longer) <= width) {
       line = longer;
       continue;
     }
     if (line) lines.push(line);
     line = '';
     for (const char of word) {
-      if (line && widthOf(line + char) > width) {
+      if (line && measure(line + char) > width) {
         lines.push(line);
         line = '';
       }
