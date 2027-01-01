@@ -55,6 +55,7 @@ All notable changes to Macanux are written down here. The format follows
 - `ascii` shows the table everybody forgets.
 - `paste` puts files next to each other.
 - `binary` speaks in ones and zeros.
+- `hex` shows the bytes behind everything.
 
 ## [0.1.0] First Life, 2026-12-24
 

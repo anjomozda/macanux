@@ -24,7 +24,7 @@ export default defineCommand({
     { command: 'binary --decode 0b101010', note: 'which number is it?' },
   ],
   macan: 'There are two states: asleep and not yet asleep.',
-  seeAlso: ['ascii', 'base64'],
+  seeAlso: ['hex', 'ascii', 'base64'],
   async run(context) {
     const { args, flags, print, complain } = context;
 
