@@ -52,6 +52,7 @@ All notable changes to Macanux are written down here. The format follows
 - The third of nine lives can be found.
 - Minesweeper, with sleeping cats instead of mines.
 - `convert` turns miles into kilometres, and more.
+- `ascii` shows the table everybody forgets.
 
 ## [0.1.0] First Life, 2026-12-24
 
