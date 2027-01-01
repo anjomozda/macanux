@@ -4,6 +4,7 @@ import { defineCommand } from '../types.ts';
 /** Purring is not a service. In these moods he has something else on his mind. */
 const REFUSALS: Partial<Record<Mood, string>> = {
   annoyed: 'No. You know what you did.',
+  wild: 'NO TIME. THE WALL.',
   hungry: 'An engine does not run on nothing. Try: feed fish',
   bored: 'It takes a reason. Try: pet',
 };

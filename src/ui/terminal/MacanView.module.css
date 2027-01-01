@@ -18,8 +18,10 @@
 }
 
 /* Only the cat himself can be poked, not the air around him. */
-.cat canvas {
-  clip-path: inset(12% 20% 0 12%);
+.cat::after {
+  position: absolute;
+  content: '';
+  inset: 12% 20% 0 12%;
   pointer-events: auto;
 }
 

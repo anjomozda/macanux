@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 117 commands, not counting the ones nobody talks about.
+Macanux has 118 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -144,6 +144,7 @@ The cat.
 
 | Command | What it does | Try | Since |
 | --- | --- | --- | --- |
+| `catnip` | open the jar, and stand back | `catnip` | 0.2.0 |
 | `feed [food]` | give the cat something to eat | `feed fish` | 0.1.0 |
 | `lives [number]` | see which of his nine lives you know about | `lives` | 0.1.0 |
 | `macan` | see how the cat is doing | `macan` | 0.1.0 |

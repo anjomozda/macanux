@@ -13,6 +13,8 @@ export const POSES = [
   'confused',
   'typing',
   'playing',
+  'running',
+  'rolling',
   'loading',
   'error',
   'hiding',

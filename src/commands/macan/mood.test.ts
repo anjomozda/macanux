@@ -41,6 +41,7 @@ describe('mood', () => {
     ['sleepy', () => macan().change({ energy: -60 })],
     ['purring', () => macan().change({ happiness: 40 })],
     ['bored', () => macan().change({ happiness: -40 })],
+    ['wild', () => void macan().catnip({})],
     [
       'annoyed',
       () => {

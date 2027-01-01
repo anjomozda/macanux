@@ -13,6 +13,8 @@ export interface Act {
 
 /** Pixels per second. He is never in a hurry. */
 const SPEED = 42;
+/** Except after catnip. */
+const WILD_SPEED = 330;
 
 const CHOICES: readonly (readonly [pose: Pose, weight: number])[] = [
   ['idle', 5],
@@ -50,4 +52,20 @@ export function nextAct(previous: Act, room: number, rng: Rng, still = false): A
     default:
       return { ...here, pose: 'idle', duration: randomInt(rng, 3000, 9000) };
   }
+}
+
+/** What he does after catnip: from one side to the other, and over and over. */
+export function goWild(previous: Act, room: number, rng: Rng): Act {
+  const x = Math.min(previous.x, room);
+  const target = x > room / 2 ? randomInt(rng, 0, room * 0.3) : randomInt(rng, room * 0.7, room);
+  const distance = Math.abs(target - x);
+  if (distance < 40 || (previous.pose === 'running' && rng() < 0.5)) {
+    return { ...previous, x, pose: 'rolling', duration: randomInt(rng, 1200, 2400) };
+  }
+  return {
+    pose: 'running',
+    x: target,
+    facing: target > x ? 1 : -1,
+    duration: (distance / WILD_SPEED) * 1000,
+  };
 }

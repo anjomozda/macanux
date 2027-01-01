@@ -16,6 +16,10 @@ export const EXPLANATIONS: Readonly<Record<Mood, Explanation>> = {
         : 'Macan is asleep. He needs it, so walk quietly.',
     hint: ({ energy }) => (energy >= 80 ? 'wake' : 'macan'),
   },
+  wild: {
+    why: () => 'Macan is not himself. There was catnip, and it is over when it is over.',
+    hint: () => 'sleep 60',
+  },
   hungry: {
     why: ({ hunger }) =>
       hunger >= 85

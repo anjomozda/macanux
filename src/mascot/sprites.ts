@@ -149,6 +149,13 @@ oXo
 ooo
 `);
 
+const PAW_UP = part(`
+.oo.
+oXXo
+oXXo
+oXXo
+`);
+
 const KEYBOARD = part(`
 ooooooooooooooooo
 owXwXwXwXwXwXwXwo
@@ -252,6 +259,20 @@ const sleeping = (breath: 0 | 1, extra: readonly Layer[] = []): Pixels =>
     ...extra,
   ]);
 
+const lying = (eyes: Eyes): Pixels =>
+  compose([[LOAF, 11, GROUND - 9], ...head(eyes, 4, GROUND - 12)]);
+
+const upsideDown = (pixels: Pixels): Pixels => [...pixels].reverse();
+
+/** He is on his back, and his paws are looking for the ground. */
+const onHisBack = (eyes: Eyes, front: number, back: number): Pixels =>
+  compose([
+    [PAW_UP, 17, GROUND - 9 - front],
+    [PAW_UP, 24, GROUND - 9 - back],
+    [upsideDown(LOAF), 11, GROUND - 9],
+    [upsideDown(compose(head(eyes, 0, 0), 15, 11)), 4, GROUND - 11],
+  ]);
+
 const walking = (step: number, eyes: Eyes = 'open'): Pixels => {
   const bob = step % 2 === 0 ? 0 : 1;
   return compose([
@@ -335,6 +356,17 @@ export const ANIMATIONS = {
     sitting('right', { tail: 1, extra: [[BALL, 29, GROUND - 8]] }),
     sitting('wide', { tail: 2, extra: [[BALL, 28, GROUND - 12]] }),
     sitting('right', { tail: 1, extra: [[BALL, 27, GROUND - 8]] }),
+  ),
+  /** Only after catnip. */
+  running: animation(65, ...[0, 1, 2, 1].map((step) => walking(step, 'wide'))),
+  rolling: animation(
+    [170, 170, 170, 170, 170, 170],
+    lying('wide'),
+    onHisBack('happy', 4, 2),
+    onHisBack('wide', 2, 4),
+    onHisBack('happy', 4, 2),
+    onHisBack('wide', 2, 4),
+    lying('happy'),
   ),
   loading: animation(140, ...SPINNER.map((frame) => sitting('half', { extra: [[frame, 27, 4]] }))),
   error: animation(

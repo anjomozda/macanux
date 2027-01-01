@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { ANIMATIONS, GAZE, HEIGHT, WIDTH } from '../../mascot/sprites.ts';
 import type { Pose } from '../../mascot/types.ts';
-import { nextAct, type Act } from '../../mascot/wander.ts';
+import { goWild, nextAct, type Act } from '../../mascot/wander.ts';
 import type { Session } from '../../terminal/session.ts';
 import { useMachine, useReducedMotion, useStore } from '../machine.ts';
 import { Sprite } from '../Sprite.tsx';
@@ -10,6 +10,9 @@ import css from './MacanView.module.css';
 const START: Act = { pose: 'idle', x: Number.MAX_SAFE_INTEGER, facing: 1, duration: 3000 };
 /** Poses in which he has time to look at the pointer. */
 const CALM: readonly Pose[] = ['idle', 'sitting'];
+/** Poses in which he is on his way to somewhere else. */
+const MOVING: readonly Pose[] = ['walking', 'running'];
+const WILD: readonly Pose[] = ['running', 'rolling'];
 
 /** Macan on the status bar. He walks around, sits, sleeps, and reacts to what happens. */
 export function MacanView({ session }: { session: Session }) {
@@ -44,14 +47,22 @@ function Cat() {
 
   const space = Math.max(0, room - WIDTH * scale);
   const directed = pose !== undefined || asleep;
+  const wild = mood === 'wild' && !reduced;
   useEffect(() => {
     if (directed || space === 0) return;
+    // Catnip does not wait until he has finished what he was doing, and neither does its end.
+    const wait = wild === WILD.includes(act.pose) ? act.duration : 0;
     const timer = setTimeout(
-      () => setAct((previous) => nextAct(previous, space, system.rng, reduced)),
-      act.duration,
+      () =>
+        setAct((previous) =>
+          wild
+            ? goWild(previous, space, system.rng)
+            : nextAct(previous, space, system.rng, reduced),
+        ),
+      wait,
     );
     return () => clearTimeout(timer);
-  }, [act, directed, space, system, reduced]);
+  }, [act, directed, space, system, reduced, wild]);
 
   // Poses end by themselves, and his mood changes even when nobody types.
   useEffect(() => {
@@ -60,7 +71,7 @@ function Cat() {
   }, [macan]);
 
   const shown: Pose = asleep ? 'sleeping' : (pose ?? act.pose);
-  const walking = shown === 'walking';
+  const moving = MOVING.includes(shown);
   const x = Math.min(act.x, space);
   return (
     <div ref={floor} className={css.floor}>
@@ -72,15 +83,17 @@ function Cat() {
           width: WIDTH * scale,
           height: HEIGHT * scale,
           transform: `translateX(${x}px)`,
-          transitionDuration: walking ? `${act.duration}ms` : '0ms',
+          transitionDuration: moving ? `${act.duration}ms` : '0ms',
         }}
+        // The keyboard stays where it is, so that the next word is typed and not lost.
+        onMouseDown={(event) => event.preventDefault()}
         onClick={() => system.events.emit('attention', { kind: 'poke' })}
       >
         <Sprite
           animation={ANIMATIONS[shown]}
           still={CALM.includes(shown) ? gaze && GAZE[gaze] : undefined}
           scale={scale}
-          className={act.facing === -1 && walking ? css.mirrored : undefined}
+          className={act.facing === -1 && moving ? css.mirrored : undefined}
         />
       </button>
     </div>

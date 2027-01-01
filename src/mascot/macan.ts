@@ -3,6 +3,7 @@ import { pick } from '../core/random.ts';
 import { createStore, type Store } from '../core/store.ts';
 import type { System } from '../core/system.ts';
 import type { PersistedStore } from '../storage/persisted.ts';
+import { CATNIP_LINES, isWild, untilCatnip } from './catnip.ts';
 import {
   applyEffect,
   moodOf,
@@ -22,6 +23,8 @@ export interface Body {
 
 /** Pets he puts up with within half a minute. */
 const PATIENCE = 6;
+/** Milliseconds between two remarks that nobody has asked for, after catnip. */
+const BABBLE = 11_000;
 
 /** Macan himself: what he remembers, how he feels and when he comments. */
 export class Macan {
@@ -36,6 +39,9 @@ export class Macan {
   #annoyedUntil = 0;
   /** Set when somebody sent him to bed. Then typing does not wake him. */
   #tuckedIn = false;
+  /** The catnip worked when somebody looked the last time. */
+  #wasWild = false;
+  #babbleAt = 0;
 
   constructor(
     system: System,
@@ -65,7 +71,13 @@ export class Macan {
   }
 
   get mood(): Mood {
-    return moodOf(this.memory, { asleep: this.body.get().asleep, annoyed: this.annoyed });
+    const { asleep } = this.body.get();
+    return moodOf(this.memory, { asleep, wild: this.wild, annoyed: this.annoyed });
+  }
+
+  /** Under the influence of catnip, and awake. */
+  get wild(): boolean {
+    return !this.body.get().asleep && isWild(this.#memory.get(), this.#system.now());
   }
 
   get annoyed(): boolean {
@@ -96,8 +108,25 @@ export class Macan {
     this.#refresh();
   }
 
-  /** Strikes a pose for a moment. */
+  /** Gives him catnip. When he has had enough, it returns the seconds until he may have more. */
+  catnip(effect: Effect): number {
+    const now = this.#system.now();
+    const wait = untilCatnip(this.memory, now);
+    if (wait > 0) return wait / 1000;
+    this.wake();
+    const { memory } = this;
+    this.#memory.set({
+      ...applyEffect(memory, effect),
+      catnipAt: now,
+      catnipBefore: memory.catnipAt,
+    });
+    this.#refresh();
+    return 0;
+  }
+
+  /** Strikes a pose for a moment. After catnip he does not listen. */
   strike(pose: Pose, seconds = 4): void {
+    if (this.wild) return;
     this.#poseUntil = this.#system.now() + seconds * 1000;
     this.body.set((body) => ({ ...body, pose }));
   }
@@ -107,8 +136,9 @@ export class Macan {
     this.#system.events.emit('say', pose ? { text, pose } : { text });
   }
 
-  /** One of the lines, but not the one he said last. */
-  choose(lines: readonly string[]): string {
+  /** One of the lines, but not the one he said last. After catnip it is none of them. */
+  choose(suggested: readonly string[]): string {
+    const lines = this.wild ? CATNIP_LINES : suggested;
     const fresh = lines.filter((line) => line !== this.#lastLine);
     const line = pick(this.#system.rng, fresh.length > 0 ? fresh : lines);
     this.#lastLine = line;
@@ -134,6 +164,8 @@ export class Macan {
   }
 
   wake(): void {
+    // The end of the catnip may be news to him. He must not fall asleep because of it later.
+    this.#soberUp();
     this.#tuckedIn = false;
     this.#setAsleep(false);
   }
@@ -146,6 +178,10 @@ export class Macan {
   /** Forgets finished poses and updates the mood. The UI calls this now and then. */
   tick(): void {
     this.#refresh();
+    const now = this.#system.now();
+    if (!this.wild || now < this.#babbleAt) return;
+    this.#babbleAt = now + BABBLE;
+    if (this.#system.settings.get().voice === 'chatty') this.say(this.choose(CATNIP_LINES));
   }
 
   #setAsleep(asleep: boolean): void {
@@ -156,11 +192,24 @@ export class Macan {
   }
 
   #refresh(): void {
+    this.#soberUp();
     const { mood } = this;
     this.body.set((body) => {
       const pose = this.#system.now() < this.#poseUntil ? body.pose : undefined;
       return body.mood === mood && body.pose === pose ? body : { ...body, mood, pose };
     });
+  }
+
+  /** Every party ends. He sleeps it off, and typing does not wake him. */
+  #soberUp(): void {
+    const now = this.#system.now();
+    const wild = isWild(this.#memory.get(), now);
+    if (wild === this.#wasWild) return;
+    this.#wasWild = wild;
+    if (wild) {
+      this.#poseUntil = 0;
+      this.#babbleAt = now + BABBLE;
+    } else if (!this.body.get().asleep) this.sleep(true);
   }
 
   #notice(type: Trigger, payload: unknown): void {
@@ -186,7 +235,9 @@ export class Macan {
       const mayTalk = voice === 'chatty' || (voice === 'quiet' && reaction.direct);
       if (!mayTalk || !reaction.say) return;
       const line =
-        typeof reaction.say === 'function' ? reaction.say(context) : this.choose(reaction.say);
+        typeof reaction.say === 'function' && !this.wild
+          ? reaction.say(context)
+          : this.choose(typeof reaction.say === 'function' ? CATNIP_LINES : reaction.say);
       if (line) this.say(line, reaction.pose);
       return;
     }

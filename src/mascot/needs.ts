@@ -11,9 +11,13 @@ export interface MacanMemory {
   happiness: number;
   /** Only ever grows. He keeps count. */
   friendship: number;
+  /** When he had his latest portion of catnip, and the one before. 0 is never. */
+  catnipAt: number;
+  catnipBefore: number;
 }
 
-export type Mood = 'napping' | 'hungry' | 'sleepy' | 'annoyed' | 'purring' | 'content' | 'bored';
+export type Mood =
+  'napping' | 'wild' | 'annoyed' | 'hungry' | 'sleepy' | 'purring' | 'content' | 'bored';
 
 const HOUR = 3_600_000;
 const clamp = (value: number, min = 0, max = 100) => Math.min(max, Math.max(min, value));
@@ -26,6 +30,8 @@ export const newMemory = (now: number): MacanMemory => ({
   hunger: 30,
   happiness: 55,
   friendship: 0,
+  catnipAt: 0,
+  catnipBefore: 0,
 });
 
 /**
@@ -61,8 +67,12 @@ export const applyEffect = (memory: MacanMemory, effect: Effect): MacanMemory =>
   friendship: Math.max(0, memory.friendship + (effect.friendship ?? 0)),
 });
 
-export function moodOf(memory: MacanMemory, state: { asleep: boolean; annoyed: boolean }): Mood {
+export function moodOf(
+  memory: MacanMemory,
+  state: { asleep: boolean; wild: boolean; annoyed: boolean },
+): Mood {
   if (state.asleep) return 'napping';
+  if (state.wild) return 'wild';
   if (state.annoyed) return 'annoyed';
   if (memory.hunger >= 60) return 'hungry';
   if (memory.energy <= 25) return 'sleepy';

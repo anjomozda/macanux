@@ -37,7 +37,10 @@ export interface SystemEvents {
   theme: { id: string };
 
   /** Someone gave Macan attention. */
-  attention: { kind: 'call' | 'pet' | 'feed' | 'play' | 'nap' | 'wake' | 'poke'; item?: string };
+  attention: {
+    kind: 'call' | 'pet' | 'feed' | 'play' | 'nap' | 'wake' | 'poke' | 'catnip';
+    item?: string;
+  };
   /** Macan says something, to whoever is looking. */
   say: { text: string; pose?: Pose };
 }

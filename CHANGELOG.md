@@ -56,6 +56,7 @@ All notable changes to Macanux are written down here. The format follows
 - `paste` puts files next to each other.
 - `binary` speaks in ones and zeros.
 - `hex` shows the bytes behind everything.
+- `catnip` has side effects.
 
 ## [0.1.0] First Life, 2026-12-24
 
