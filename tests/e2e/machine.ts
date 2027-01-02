@@ -1,4 +1,8 @@
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
+import { REMARKS } from '../../src/mascot/reactions/late.ts';
+
+/** At night he adds a remark after a command. It is not part of what the command has printed. */
+const UNASKED = new Set(REMARKS.map((line) => `macan> ${line}`));
 
 /** Macanux, as somebody in front of the screen would use it. */
 export class Machine {
@@ -71,6 +75,7 @@ export class Machine {
     return lines
       .slice(lines.findLastIndex(({ kind }) => kind === 'prompt') + 1)
       .map(({ text }) => text)
+      .filter((text) => !UNASKED.has(text))
       .join('\n')
       .trimEnd();
   }

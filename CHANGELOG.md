@@ -60,6 +60,7 @@ All notable changes to Macanux are written down here. The format follows
 - `stars` flies you through space.
 - `snow` lets it snow, and it stays on the ground.
 - `sha256sum` proves that nothing has changed.
+- Macan notices how late it is.
 
 ## [0.1.0] First Life, 2026-12-24
 
