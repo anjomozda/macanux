@@ -1,4 +1,4 @@
-import { identify, type FileType } from '../../filesystem/filetype.ts';
+import { belies, identify, type FileType } from '../../filesystem/filetype.ts';
 import { table } from '../../terminal/layout.ts';
 import { attempt, textOf } from '../_files.ts';
 import { defineCommand } from '../types.ts';
@@ -22,7 +22,7 @@ export default defineCommand({
   macan: 'I look at the box and not at the label. Then I sit in it.',
   seeAlso: ['stat', 'ls', 'cat'],
   run(context) {
-    const { args, flags, fs, path, print, style } = context;
+    const { args, flags, fs, path, print, style, shell, system } = context;
     const rows: string[][] = [];
     for (const name of args) {
       attempt(context, name, () => {
@@ -33,6 +33,9 @@ export default defineCommand({
         else {
           const data = fs.readBytes(path(name));
           type = identify(data, textOf(data));
+          if (shell.interactive && belies(name, type.mime)) {
+            system.events.emit('disguise', { path: path(name) });
+          }
         }
         const answer = flags.mime ? type.mime : type.name;
         rows.push(flags.brief ? [answer] : [`${name}:`, style.green(answer)]);

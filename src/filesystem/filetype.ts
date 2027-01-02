@@ -101,3 +101,37 @@ export function identify(data: Uint8Array, text: string | undefined): FileType {
   }
   return identifyText(text);
 }
+
+/** What the ending of a name promises. */
+const PROMISES: Record<string, string> = {
+  png: 'image/png',
+  gif: 'image/gif',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  wav: 'audio/wav',
+  pdf: 'application/pdf',
+  zip: 'application/zip',
+  gz: 'application/gzip',
+  json: 'application/json',
+  sh: 'text/x-shellscript',
+  txt: 'text/',
+  md: 'text/',
+  csv: 'text/',
+  log: 'text/',
+};
+
+/**
+ * Whether the content is something else than the name says. Names without a known ending
+ * promise nothing, and neither does an empty file.
+ */
+export function belies(name: string, mime: string): boolean {
+  const ending = /\.([^./]+)$/.exec(name)?.[1]?.toLowerCase() ?? '';
+  const promised = Object.hasOwn(PROMISES, ending) ? PROMISES[ending]! : undefined;
+  if (promised === undefined || mime === 'inode/x-empty') return false;
+  // Text is text, whether it looks like a table or like data for programs.
+  if (promised === 'text/') return !mime.startsWith('text/') && mime !== 'application/json';
+  // A script does not need a first line that says so, and the shell of this machine is one too.
+  if (ending === 'sh') return ![promised, 'text/x-script.msh', 'text/plain'].includes(mime);
+  return mime !== promised;
+}

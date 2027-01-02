@@ -19,6 +19,10 @@ export interface SystemEvents {
   line: { text: string; status: number; commands: number };
   unknown: { name: string; suggestion?: string };
   clear: Nothing;
+  /** A person has been shown the manual page of a command. */
+  manual: { name: string };
+  /** `file` has shown a person that a file is not what its name says. */
+  disguise: { path: string };
   sudo: { command: string; granted: boolean };
   interrupt: Nothing;
   /** A new version has been downloaded and waits for a reboot. */

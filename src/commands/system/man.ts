@@ -20,7 +20,7 @@ export default defineCommand({
   ],
   macan: 'Somebody wrote all of this. The least you can do is sit on it.',
   seeAlso: ['help'],
-  run({ args, flags, system, stdout, stderr, style, columns, print, tty }) {
+  run({ args, flags, system, shell, stdout, stderr, style, columns, print, tty }) {
     if (flags.keyword !== undefined) {
       const word = flags.keyword.toLowerCase();
       const found = system.commands
@@ -50,6 +50,10 @@ export default defineCommand({
       return 1;
     }
     stdout.write(manualPage(command, style, columns));
+    // The page about `man` is no news to somebody who is using it.
+    if (shell.interactive && command.name !== 'man') {
+      system.events.emit('manual', { name: command.name });
+    }
     return 0;
   },
 });

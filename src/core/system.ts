@@ -181,6 +181,12 @@ export class System {
       stats.bump(`command.${name}`);
     });
     events.on('unknown', () => stats.bump('commands.unknown'));
+    events.on('manual', ({ name }) => {
+      // Only a page about something new counts, and only the first time.
+      if (stats.get(`command.${name}`) > 0 || stats.get(`manual.page.${name}`) > 0) return;
+      stats.bump(`manual.page.${name}`);
+      stats.bump('manual.unused');
+    });
     events.on('attention', ({ kind }) => stats.bump(`macan.${kind}`));
     events.on('life', () => stats.raise('lives', this.lives.found.length));
     events.on('game', ({ id, score }) => {
