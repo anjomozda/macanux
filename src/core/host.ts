@@ -18,6 +18,8 @@ export interface Host {
   toggleFullscreen(): Promise<boolean>;
   /** The person is looking at something else at the moment. */
   away(): boolean;
+  /** The page cannot be seen at all: another browser tab is in front, or it is minimised. */
+  hidden(): boolean;
   notifications: {
     permission(): Permission;
     /** Lets the browser ask the person. */
@@ -53,6 +55,7 @@ export const TEST_HOST: Host = {
   pick: async () => [],
   toggleFullscreen: async () => true,
   away: () => false,
+  hidden: () => false,
   notifications: { permission: () => 'missing', ask: async () => 'missing', show: () => {} },
   reload: () => {},
   update: () => false,
@@ -120,6 +123,7 @@ export function browserHost(update: () => boolean = () => false): Host {
       return true;
     },
     away: () => document.hidden || !document.hasFocus(),
+    hidden: () => document.hidden,
     notifications: browserNotifications,
     reload: () => location.reload(),
     update,
