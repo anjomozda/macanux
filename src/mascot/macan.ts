@@ -108,6 +108,12 @@ export class Macan {
     this.#refresh();
   }
 
+  /** Remembers the day on which he adopted his human. It happens once. */
+  adopt(): void {
+    if (this.#memory.get().adoptedAt > 0) return;
+    this.#memory.set({ ...this.memory, adoptedAt: this.#system.now() });
+  }
+
   /** Gives him catnip. When he has had enough, it returns the seconds until he may have more. */
   catnip(effect: Effect): number {
     const now = this.#system.now();

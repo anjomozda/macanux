@@ -14,6 +14,8 @@ export interface MacanMemory {
   /** When he had his latest portion of catnip, and the one before. 0 is never. */
   catnipAt: number;
   catnipBefore: number;
+  /** When he made it official. 0 is never. */
+  adoptedAt: number;
 }
 
 export type Mood =
@@ -32,6 +34,7 @@ export const newMemory = (now: number): MacanMemory => ({
   friendship: 0,
   catnipAt: 0,
   catnipBefore: 0,
+  adoptedAt: 0,
 });
 
 /**
