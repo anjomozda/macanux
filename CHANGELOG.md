@@ -57,6 +57,7 @@ All notable changes to Macanux are written down here. The format follows
 - `binary` speaks in ones and zeros.
 - `hex` shows the bytes behind everything.
 - `catnip` has side effects.
+- `stars` flies you through space.
 
 ## [0.1.0] First Life, 2026-12-24
 

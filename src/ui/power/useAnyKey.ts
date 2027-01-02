@@ -3,9 +3,10 @@ import { useEffect, useEffectEvent } from 'react';
 const MODIFIERS = ['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock', 'Fn'];
 
 /** Any key or tap. The key does nothing else, so that "any key" never types a letter. */
-export function useAnyKey(action: () => void, delay = 0): void {
+export function useAnyKey(action: () => void, delay = 0, enabled = true): void {
   const run = useEffectEvent(action);
   useEffect(() => {
+    if (!enabled) return;
     const ready = performance.now() + delay;
     const press = (event: Event) => {
       if (event instanceof KeyboardEvent) {
@@ -23,5 +24,5 @@ export function useAnyKey(action: () => void, delay = 0): void {
       window.removeEventListener('keydown', press, { capture: true });
       window.removeEventListener('pointerup', press);
     };
-  }, [delay]);
+  }, [delay, enabled]);
 }

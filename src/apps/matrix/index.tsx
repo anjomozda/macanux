@@ -21,12 +21,12 @@ const SITTING = PORTRAIT;
 const BLINK: Pixels = ANIMATIONS.blinking.frames[1]!;
 const LOOKS: readonly Pixels[] = [SITTING, SITTING, ...ANIMATIONS.looking.frames];
 
-export default function Matrix({ params, close }: AppProps<{ speed: number }>) {
+export default function Matrix({ params, active, close }: AppProps<{ speed: number }>) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const { system } = useMachine();
   const theme = useTheme();
   const reduced = useReducedMotion();
-  useAnyKey(close, 250);
+  useAnyKey(close, 250, active);
 
   useEffect(() => {
     const element = canvas.current!;

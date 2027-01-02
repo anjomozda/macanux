@@ -37,7 +37,8 @@ src/filesystem/     the disk, and what is on it at the beginning (seed/disk)
 src/terminal/       shell, line editor, screen, sessions
 src/commands/       one file per command, in a directory per category
 src/mascot/         sprites, moods, reactions
-src/apps/           full-screen programs: nano, less, settings, calendar, matrix, arcade, minesweeper
+src/apps/           full-screen programs: nano, less, settings, calendar, matrix, sky, arcade ...
+                    (sky draws the scenes in sky/scenes, one file each)
 src/games/          games, which only know their own rules
 src/achievements/   one file per achievement
 src/story/          the nine lives

@@ -62,6 +62,33 @@ test('Snake starts, pauses, ends and keeps the score', async ({ machine, page })
   await machine.prompt();
 });
 
+for (const command of ['matrix', 'stars']) {
+  test(`${command} waits in its tab while somebody types in another one`, async ({
+    machine,
+    page,
+  }) => {
+    await machine.open(command);
+    await expect(page.locator('[data-app] canvas')).toBeVisible();
+    await page.keyboard.press('Alt+t');
+    await machine.prompt();
+    expect(await machine.run('echo here')).toBe('here');
+    await page.keyboard.press('Alt+1');
+    await expect(page.locator('[data-session=active] [data-app] canvas')).toBeVisible();
+  });
+}
+
+test('the stars move, or twinkle where they are', async ({ machine, page }) => {
+  const sky = page.getByRole('img', { name: /stars.*Any key/ });
+  await machine.open('stars');
+  await expect(sky).toBeVisible();
+  const picture = () => sky.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+  const before = await picture();
+  await expect.poll(picture).not.toBe(before);
+  await page.waitForTimeout(300);
+  await page.keyboard.press('q');
+  await machine.prompt();
+});
+
 test('it stops raining when a key is pressed', async ({ machine, page }) => {
   await machine.open('matrix');
   await expect(page.locator('canvas').first()).toBeVisible();
