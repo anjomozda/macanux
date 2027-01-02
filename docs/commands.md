@@ -2,7 +2,7 @@
 
 <!-- Written by `npm run docs`. Change the commands, not this page. -->
 
-Macanux has 120 commands, not counting the ones nobody talks about.
+Macanux has 121 commands, not counting the ones nobody talks about.
 Inside the terminal, `help` lists them, `man <command>` explains one of them completely, and
 `help --all` shows their aliases.
 
@@ -73,6 +73,7 @@ Files and directories.
 | `restore [options] [file]` | bring back a backup | `restore` | 0.1.0 |
 | `rm [options] <path...>` | remove files and directories | `touch old.txt && rm old.txt` | 0.1.0 |
 | `rmdir <directory...>` | remove an empty directory | `mkdir box && rmdir box` | 0.1.0 |
+| `sha256sum [options] [file...]` | prove that nothing has changed | `sha256sum welcome.txt` | 0.2.0 |
 | `stat [options] <file...>` | tell everything there is to know about a file | `stat welcome.txt` | 0.2.0 |
 | `touch <file...>` | create an empty file, or make one look fresh | `touch notes.txt` | 0.1.0 |
 | `trash [action] [entry...]` | look through the things you removed | `trash` | 0.1.0 |
