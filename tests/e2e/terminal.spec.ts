@@ -78,3 +78,14 @@ test('Macan answers, and remembers that he was petted', async ({ machine }) => {
   await machine.run('pet');
   expect(await machine.run('macan')).toMatch(/Petted\s+1 time/);
 });
+
+test('read -s does not show what is typed', async ({ machine, page }) => {
+  await machine.open('read -s -p "Secret: " word');
+  await expect(machine.line).toHaveAccessibleName('Text for the running command');
+  await page.keyboard.type('tuna');
+  await expect(page.locator('[data-mode=reading]')).not.toContainText('tuna');
+  await page.keyboard.press('Enter');
+  await machine.prompt();
+  await expect(machine.output).not.toContainText('tuna');
+  expect(await machine.run('echo "$word"')).toBe('tuna');
+});

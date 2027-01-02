@@ -16,6 +16,13 @@ export interface Input {
   readonly isTTY: boolean;
   /** The next chunk of text, or null at the end. */
   read(): Promise<string | null>;
+  /** Puts back what was read too far, so that the next reader gets it. */
+  unread?(text: string): void;
+  /**
+   * Only a keyboard has this: a question and one line as the answer. Null means Ctrl+D.
+   * With `silent` the answer is not shown.
+   */
+  ask?(question: string, options: { silent: boolean }): Promise<string | null>;
 }
 
 const HIGH_WATER = 64 * 1024;
@@ -73,6 +80,12 @@ export class Pipe implements Output, Input {
     this.#wakeWriter?.();
     this.#wakeWriter = undefined;
     return text;
+  }
+
+  unread(text: string): void {
+    if (text === '' || this.#cancelled) return;
+    this.#chunks.unshift(text);
+    this.#size += text.length;
   }
 }
 
@@ -167,6 +180,28 @@ export class TextInput implements Input {
     this.#text = null;
     return text;
   }
+
+  unread(text: string): void {
+    if (text !== '') this.#text = text + (this.#text ?? '');
+  }
+}
+
+/**
+ * One line without its end, or null when there is nothing left. The rest stays where it was.
+ * A keyboard hands over one line at a time, other inputs need `unread` for that.
+ */
+export async function readLine(input: Input): Promise<string | null> {
+  let line = '';
+  for (let chunk = await input.read(); chunk !== null; chunk = await input.read()) {
+    const end = chunk.indexOf('\n');
+    if (end === -1) {
+      line += chunk;
+      continue;
+    }
+    input.unread?.(chunk.slice(end + 1));
+    return line + chunk.slice(0, end);
+  }
+  return line === '' ? null : line;
 }
 
 export async function readAll(input: Input): Promise<string> {

@@ -29,12 +29,15 @@ export function InputLine({
   session,
   mode,
   prompt,
+  secret,
   onKeyDown,
   onInput,
 }: {
   session: Session;
   mode: SessionState['mode'];
   prompt: string;
+  /** Draws nothing of what is typed. */
+  secret: boolean;
   onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
   onInput: () => void;
 }) {
@@ -84,20 +87,22 @@ export function InputLine({
   }, [session, editor, onInput]);
 
   const visible = mode !== 'running';
-  const under = text[cursor];
+  const shown = secret ? '' : text;
+  const at = secret ? 0 : cursor;
+  const under = shown[at];
   return (
     <div className={css.wrapper} data-mode={mode}>
       <div className={css.line}>
         {visible && (
           <span aria-hidden="true">
             <AnsiText text={label} />
-            {text.slice(0, cursor)}
+            {shown.slice(0, at)}
             {/* The key restarts the blinking, so the cursor never hides while you type. */}
             <span key={`${cursor}:${text.length}`} className={css.cursor} data-shape={shape}>
               {under === undefined || under === '\n' ? ' ' : under}
             </span>
             {under === '\n' && '\n'}
-            {text.slice(cursor + 1)}
+            {shown.slice(at + 1)}
             <span className={css.suggestion}>{editor.suggestion}</span>
           </span>
         )}

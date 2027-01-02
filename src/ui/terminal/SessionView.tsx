@@ -21,7 +21,7 @@ import css from './TerminalView.module.css';
 export function SessionView({ session, active }: { session: Session; active: boolean }) {
   const { system } = useMachine();
   const { lines, cleared } = useStore(session.screen);
-  const { mode, prompt, app } = useStore(session.state);
+  const { mode, prompt, secret, app } = useStore(session.state);
   const scroller = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const [follow] = useState(createFollower);
@@ -63,6 +63,7 @@ export function SessionView({ session, active }: { session: Session; active: boo
             session={session}
             mode={mode}
             prompt={prompt}
+            secret={secret}
             onKeyDown={onKeyDown}
             onInput={follow.toEnd}
           />

@@ -23,6 +23,8 @@ export interface SessionState {
   mode: 'prompt' | 'running' | 'reading';
   /** Text in front of the line that is being typed. */
   prompt: string;
+  /** What is being typed must not be shown, because a command has asked for a secret. */
+  secret: boolean;
   title: string;
   app: OpenApp | undefined;
 }
@@ -65,6 +67,7 @@ export class Session implements Tty {
     this.state = createStore<SessionState>({
       mode: 'running',
       prompt: '',
+      secret: false,
       title: '~',
       app: undefined,
     });
@@ -89,7 +92,7 @@ export class Session implements Tty {
     if (mode === 'running') return;
     if (mode === 'reading') {
       const text = this.editor.take();
-      this.screen.line(this.state.get().prompt + text);
+      this.#echo(text);
       this.#answer(text);
       return;
     }
@@ -143,7 +146,7 @@ export class Session implements Tty {
       this.screen.line(`${prompt}${this.editor.take()}^C`, 'prompt');
       return;
     }
-    if (mode === 'reading') this.screen.line(`${prompt}${this.editor.take()}^C`);
+    if (mode === 'reading') this.#echo(this.editor.take(), '^C');
     else if (!this.state.get().app) this.screen.line('^C');
     this.#running?.abort();
     this.system.events.emit('interrupt', {});
@@ -151,10 +154,10 @@ export class Session implements Tty {
 
   /** Ctrl+D: the end of the text, or of the session. */
   endOfFile(): void {
-    const { mode, prompt } = this.state.get();
+    const { mode } = this.state.get();
     if (mode === 'reading') {
       const rest = this.editor.take();
-      if (rest !== '') this.screen.line(prompt + rest);
+      if (rest !== '') this.#echo(rest);
       this.#answer(rest === '' ? null : rest, true);
     } else if (mode === 'prompt' && this.editor.text === '') {
       void this.run('exit');
@@ -216,6 +219,7 @@ export class Session implements Tty {
     let ended = false;
     const stdin: Input = {
       isTTY: true,
+      ask: (question, { silent }) => this.#read(question, signal, silent),
       read: async () => {
         if (ended) return null;
         const line = await this.#read('', signal);
@@ -229,18 +233,26 @@ export class Session implements Tty {
 
   #lastWasEnd = false;
 
-  #read(prompt: string, signal: AbortSignal): Promise<string | null> {
+  /** Leaves the question and the answer on the screen, without a secret answer. */
+  #echo(text: string, mark = ''): void {
+    const { prompt, secret } = this.state.get();
+    this.screen.line(`${prompt}${secret ? '' : text}${mark}`);
+  }
+
+  #read(prompt: string, signal: AbortSignal, secret = false): Promise<string | null> {
     return new Promise((resolve) => {
       const finish = (line: string | null) => {
         signal.removeEventListener('abort', stop);
         this.#reader = undefined;
-        if (this.state.get().mode === 'reading') this.#patch({ mode: 'running', prompt: '' });
+        if (this.state.get().mode === 'reading') {
+          this.#patch({ mode: 'running', prompt: '', secret: false });
+        }
         resolve(line);
       };
       const stop = () => finish(null);
       signal.addEventListener('abort', stop, { once: true });
       this.#reader = finish;
-      this.#patch({ mode: 'reading', prompt });
+      this.#patch({ mode: 'reading', prompt, secret });
     });
   }
 
