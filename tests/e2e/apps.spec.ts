@@ -62,7 +62,7 @@ test('Snake starts, pauses, ends and keeps the score', async ({ machine, page })
   await machine.prompt();
 });
 
-for (const command of ['matrix', 'stars']) {
+for (const command of ['matrix', 'stars', 'snow']) {
   test(`${command} waits in its tab while somebody types in another one`, async ({
     machine,
     page,

@@ -58,6 +58,7 @@ All notable changes to Macanux are written down here. The format follows
 - `hex` shows the bytes behind everything.
 - `catnip` has side effects.
 - `stars` flies you through space.
+- `snow` lets it snow, and it stays on the ground.
 
 ## [0.1.0] First Life, 2026-12-24
 
